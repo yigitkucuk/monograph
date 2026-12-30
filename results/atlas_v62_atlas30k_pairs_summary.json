@@ -1,0 +1,24 @@
+{
+  "schema": "atlas30k_pairs_v1",
+  "generated_utc": "2026-12-29T10:11:19Z",
+  "status": "audit_only_ok",
+  "schema_pair_polarity": "positive_only_same_continuous_surface",
+  "schema_note": "ATLAS-30K pairs are positive same-continuous-surface pairs ONLY (surface_a, surface_b, distance_mm). No negative touching-sheet labels exist in ATLAS-30K README; touching_separated_pct and wrongly_merged_pct are intentionally null (use KOLLEMA v1.2 for negative touching-sheet separation).",
+  "compliance": {
+    "has_3dink_prize_allowed_column": false,
+    "reserved_z_guard": "fail_closed get_reserved_z_range(scroll) on box_max_xyz[2] * 2**scan_level",
+    "surface_shards_cached": 1,
+    "total_rows": 555,
+    "allowed_rows": 555,
+    "excluded_rows": 0,
+    "total_pairs_global": 587529,
+    "pairs_both_endpoints_allowed_in_cache": 567,
+    "scrolls_available": {
+      "PHerc0125": {
+        "allowed_patches": 555,
+        "allowed_pairs": 567
+      }
+    }
+  },
+  "elapsed_s": 0.12
+}

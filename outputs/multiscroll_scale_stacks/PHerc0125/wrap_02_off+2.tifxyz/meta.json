@@ -1,0 +1,35 @@
+{
+  "format": "tifxyz",
+  "type": "seg",
+  "scale": [
+    0.062496662216288384,
+    0.062496662216288384
+  ],
+  "scroll": "PHerc0125",
+  "volume_id": "20261223220532",
+  "voxel_um": 9.362,
+  "mode": "slabbed_multiscroll_isosurface_geometry_only",
+  "ink_detection": "none",
+  "recto_snap_version": "5.0.0",
+  "layer_index": 2,
+  "layer_offset": 2,
+  "phase_level": -2.300908808708191,
+  "area_cm2": 2.9898357130118,
+  "bbox": [
+    [
+      5120.22998046875,
+      4095.28955078125,
+      6148.28515625
+    ],
+    [
+      6123.98095703125,
+      4744.923828125,
+      9861.5556640625
+    ]
+  ],
+  "shape_hw": [
+    233,
+    173
+  ],
+  "valid_count": 13857
+}

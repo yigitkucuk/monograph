@@ -1,0 +1,392 @@
+{
+  "benchmark": "public_trace_ind2_multiwinding_and_4layer_stack",
+  "scroll": "PHerc0139",
+  "volume_id": "20260102150214",
+  "voxel_um": 2.399,
+  "fit_provenance": "Published PHerc0139 adjacent windings (w025..w030) provide real start/target/beyond traces. Because ScrollPrize does not publish raw Lasagna Offset fit meshes for w025..w030, fit_xyz is constructed by perturbing the real published target winding trace by -7.5 vox toward start (plus smooth low-frequency ripple +/-4.5 vox), matching the gap-sitting profile of offset_snap.",
+  "ind_scorecard_aggregate": {
+    "raw_offset_fit": {
+      "n_windows": 12,
+      "total_domain_vertices": 52992,
+      "total_delivered_vertices": 52992,
+      "right_pct": 52.58907004830918,
+      "wrong_side_pct": 2.1135265700483092,
+      "dark_target_pct": 45.29740338164251,
+      "not_delivered_pct": 0.0,
+      "wrong_among_delivered_pct": 2.1135265700483092,
+      "pairs_gt_8vox_total": 0,
+      "pairs_gt_8vox_pct": 0.0,
+      "folded_cells_pct": 0.0,
+      "flipped_triangles_pct": 0.0,
+      "sde_p95_mean": 4.004737429420859,
+      "ct_mean": 84.26102002461751,
+      "runtime_s_mean": 0.0
+    },
+    "villa_default": {
+      "n_windows": 12,
+      "total_domain_vertices": 52992,
+      "total_delivered_vertices": 21542,
+      "right_pct": 39.87394323671498,
+      "wrong_side_pct": 0.777475845410628,
+      "dark_target_pct": 0.0,
+      "not_delivered_pct": 59.34858091787439,
+      "wrong_among_delivered_pct": 1.9125429393742457,
+      "pairs_gt_8vox_total": 3895,
+      "pairs_gt_8vox_pct": 9.31974254061685,
+      "folded_cells_pct": 0.0,
+      "flipped_triangles_pct": 0.0,
+      "sde_p95_mean": 11.11144196214474,
+      "ct_mean": 55.14669926961263,
+      "runtime_s_mean": 0.20792697566563825
+    },
+    "villa_full": {
+      "n_windows": 12,
+      "total_domain_vertices": 52992,
+      "total_delivered_vertices": 50761,
+      "right_pct": 90.70803140096618,
+      "wrong_side_pct": 5.081899154589372,
+      "dark_target_pct": 0.0,
+      "not_delivered_pct": 4.210069444444445,
+      "wrong_among_delivered_pct": 5.305254033608479,
+      "pairs_gt_8vox_total": 9171,
+      "pairs_gt_8vox_pct": 9.37835543875078,
+      "folded_cells_pct": 0.0,
+      "flipped_triangles_pct": 0.0,
+      "sde_p95_mean": 11.056679106387188,
+      "ct_mean": 134.74626922607422,
+      "runtime_s_mean": 0.2738261040006667
+    },
+    "recto_snap_guided": {
+      "n_windows": 12,
+      "total_domain_vertices": 52992,
+      "total_delivered_vertices": 52992,
+      "right_pct": 89.25875603864735,
+      "wrong_side_pct": 5.03094806763285,
+      "dark_target_pct": 5.710295893719807,
+      "not_delivered_pct": 0.0,
+      "wrong_among_delivered_pct": 5.03094806763285,
+      "pairs_gt_8vox_total": 0,
+      "pairs_gt_8vox_pct": 0.0,
+      "folded_cells_pct": 0.0,
+      "flipped_triangles_pct": 0.0,
+      "sde_p95_mean": 4.625621307557595,
+      "ct_mean": 130.66604296366373,
+      "runtime_s_mean": 0.08644888883342598
+    }
+  },
+  "ind_exact_paired_permutation_tests": {
+    "recto_vs_villa_full_right_pct": {
+      "n": 12,
+      "mean_a": 90.70803140096619,
+      "mean_b": 89.25875603864735,
+      "mean_diff_b_minus_a": -1.449275362318841,
+      "p_exact_two_sided": 0.3740234375,
+      "b_gt_a": 4,
+      "b_lt_a": 8,
+      "ties": 0
+    },
+    "recto_vs_villa_default_right_pct": {
+      "n": 12,
+      "mean_a": 39.87394323671498,
+      "mean_b": 89.25875603864735,
+      "mean_diff_b_minus_a": 49.38481280193238,
+      "p_exact_two_sided": 0.015625,
+      "b_gt_a": 7,
+      "b_lt_a": 5,
+      "ties": 0
+    },
+    "recto_vs_villa_full_wrong_side_pct": {
+      "n": 12,
+      "mean_a": 5.081899154589372,
+      "mean_b": 5.030948067632851,
+      "mean_diff_b_minus_a": -0.05095108695652175,
+      "p_exact_two_sided": 0.98193359375,
+      "b_gt_a": 5,
+      "b_lt_a": 7,
+      "ties": 0
+    },
+    "recto_vs_villa_full_pairs_gt_8vox_pct": {
+      "n": 12,
+      "mean_a": 9.401416207556402,
+      "mean_b": 0.0,
+      "mean_diff_b_minus_a": -9.401416207556402,
+      "p_exact_two_sided": 0.00048828125,
+      "b_gt_a": 0,
+      "b_lt_a": 12,
+      "ties": 0
+    },
+    "recto_vs_villa_full_folded_cells_pct": {
+      "n": 12,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "mean_diff_b_minus_a": 0.0,
+      "p_exact_two_sided": 1.0,
+      "b_gt_a": 0,
+      "b_lt_a": 0,
+      "ties": 12
+    },
+    "recto_vs_villa_full_flipped_triangles_pct": {
+      "n": 12,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "mean_diff_b_minus_a": 0.0,
+      "p_exact_two_sided": 1.0,
+      "b_gt_a": 0,
+      "b_lt_a": 0,
+      "ties": 12
+    },
+    "recto_vs_villa_full_sde_p95": {
+      "n": 12,
+      "mean_a": 11.056679106387188,
+      "mean_b": 4.625621307557595,
+      "mean_diff_b_minus_a": -6.4310577988295945,
+      "p_exact_two_sided": 0.00048828125,
+      "b_gt_a": 0,
+      "b_lt_a": 12,
+      "ties": 0
+    }
+  },
+  "inverted_offset_negative_control": {
+    "n_windows": 12,
+    "n_refused_cleanly": 12,
+    "n_falsely_delivered": 0,
+    "per_window": [
+      {
+        "window_id": "ind01_w25_w26",
+        "true_offset_sign": -1.0,
+        "inverted_offset_sign": 1.0,
+        "exit_code": 2,
+        "accepted": false,
+        "delivered": 0,
+        "refusal_reason": "inverted offset direction: median fit movement -33.48 voxels is opposite the requested start normal (require >= +6.00 voxels)",
+        "refused_cleanly": true
+      },
+      {
+        "window_id": "ind02_w25_w26",
+        "true_offset_sign": -1.0,
+        "inverted_offset_sign": 1.0,
+        "exit_code": 2,
+        "accepted": false,
+        "delivered": 0,
+        "refusal_reason": "inverted offset direction: median fit movement -32.94 voxels is opposite the requested start normal (require >= +6.00 voxels)",
+        "refused_cleanly": true
+      },
+      {
+        "window_id": "ind03_w25_w26",
+        "true_offset_sign": -1.0,
+        "inverted_offset_sign": 1.0,
+        "exit_code": 2,
+        "accepted": false,
+        "delivered": 0,
+        "refusal_reason": "inverted offset direction: median fit movement -34.27 voxels is opposite the requested start normal (require >= +6.00 voxels)",
+        "refused_cleanly": true
+      },
+      {
+        "window_id": "ind04_w26_w27",
+        "true_offset_sign": -1.0,
+        "inverted_offset_sign": 1.0,
+        "exit_code": 2,
+        "accepted": false,
+        "delivered": 0,
+        "refusal_reason": "inverted offset direction: median fit movement -30.58 voxels is opposite the requested start normal (require >= +6.00 voxels)",
+        "refused_cleanly": true
+      },
+      {
+        "window_id": "ind05_w26_w27",
+        "true_offset_sign": -1.0,
+        "inverted_offset_sign": 1.0,
+        "exit_code": 2,
+        "accepted": false,
+        "delivered": 0,
+        "refusal_reason": "inverted offset direction: median fit movement -35.56 voxels is opposite the requested start normal (require >= +6.00 voxels)",
+        "refused_cleanly": true
+      },
+      {
+        "window_id": "ind06_w26_w27",
+        "true_offset_sign": -1.0,
+        "inverted_offset_sign": 1.0,
+        "exit_code": 2,
+        "accepted": false,
+        "delivered": 0,
+        "refusal_reason": "inverted offset direction: median fit movement -36.89 voxels is opposite the requested start normal (require >= +6.00 voxels)",
+        "refused_cleanly": true
+      },
+      {
+        "window_id": "ind07_w27_w28",
+        "true_offset_sign": -1.0,
+        "inverted_offset_sign": 1.0,
+        "exit_code": 2,
+        "accepted": false,
+        "delivered": 0,
+        "refusal_reason": "inverted offset direction: median fit movement -34.16 voxels is opposite the requested start normal (require >= +6.00 voxels)",
+        "refused_cleanly": true
+      },
+      {
+        "window_id": "ind08_w27_w28",
+        "true_offset_sign": -1.0,
+        "inverted_offset_sign": 1.0,
+        "exit_code": 2,
+        "accepted": false,
+        "delivered": 0,
+        "refusal_reason": "inverted offset direction: median fit movement -35.20 voxels is opposite the requested start normal (require >= +6.00 voxels)",
+        "refused_cleanly": true
+      },
+      {
+        "window_id": "ind09_w27_w28",
+        "true_offset_sign": -1.0,
+        "inverted_offset_sign": 1.0,
+        "exit_code": 2,
+        "accepted": false,
+        "delivered": 0,
+        "refusal_reason": "inverted offset direction: median fit movement -36.43 voxels is opposite the requested start normal (require >= +6.00 voxels)",
+        "refused_cleanly": true
+      },
+      {
+        "window_id": "ind10_w28_w29",
+        "true_offset_sign": -1.0,
+        "inverted_offset_sign": 1.0,
+        "exit_code": 2,
+        "accepted": false,
+        "delivered": 0,
+        "refusal_reason": "inverted offset direction: median fit movement -36.83 voxels is opposite the requested start normal (require >= +6.00 voxels)",
+        "refused_cleanly": true
+      },
+      {
+        "window_id": "ind11_w28_w29",
+        "true_offset_sign": -1.0,
+        "inverted_offset_sign": 1.0,
+        "exit_code": 2,
+        "accepted": false,
+        "delivered": 0,
+        "refusal_reason": "inverted offset direction: median fit movement -33.27 voxels is opposite the requested start normal (require >= +6.00 voxels)",
+        "refused_cleanly": true
+      },
+      {
+        "window_id": "ind12_w28_w29",
+        "true_offset_sign": -1.0,
+        "inverted_offset_sign": 1.0,
+        "exit_code": 2,
+        "accepted": false,
+        "delivered": 0,
+        "refusal_reason": "inverted offset direction: median fit movement -33.24 voxels is opposite the requested start normal (require >= +6.00 voxels)",
+        "refused_cleanly": true
+      }
+    ]
+  },
+  "four_layer_stack": {
+    "layers": [
+      "w027",
+      "w028",
+      "w029",
+      "w030"
+    ],
+    "coarse_rc_hw": [
+      630,
+      270,
+      20,
+      20
+    ],
+    "dense_hw": [
+      96,
+      96
+    ],
+    "paper_threshold": 82.0,
+    "target_separation_um": 24.0,
+    "arms": {
+      "raw_published_stack": {
+        "runtime_s": 0.0,
+        "n_layers": 4,
+        "total_adjacent_vertex_pairs": 27648,
+        "crossing_vertex_count": 0,
+        "crossing_vertex_pct": 0.0,
+        "pair_min_sep_vox": [
+          30.208,
+          24.263,
+          17.987
+        ],
+        "min_inter_sheet_sep_vox": 17.987243733932456,
+        "min_inter_sheet_sep_um": 43.15139771770396,
+        "p05_inter_sheet_sep_vox": 22.61321208990924,
+        "median_inter_sheet_sep_vox": 35.596132914245494,
+        "jump_edges_gt_8vox": 0,
+        "jump_edge_pct": 0.0,
+        "delivery_rate_mean": 1.0,
+        "ct_mean": 83.69034671783447,
+        "sde_p95_mean": 4.12820418880705,
+        "flipped_triangles_total": 0,
+        "total_triangles": 72200
+      },
+      "independent_villa_scaled": {
+        "runtime_s": 0.34945820800203364,
+        "n_layers": 4,
+        "total_adjacent_vertex_pairs": 26798,
+        "crossing_vertex_count": 2982,
+        "crossing_vertex_pct": 11.127696096723636,
+        "pair_min_sep_vox": [
+          -26.672,
+          0.537,
+          -4.573
+        ],
+        "min_inter_sheet_sep_vox": -26.671962544175166,
+        "min_inter_sheet_sep_um": -63.98603814347622,
+        "p05_inter_sheet_sep_vox": -0.4615273963368208,
+        "median_inter_sheet_sep_vox": 27.927535886276964,
+        "jump_edges_gt_8vox": 7959,
+        "jump_edge_pct": 11.223137232782447,
+        "delivery_rate_mean": 0.9835340711805556,
+        "ct_mean": 140.08158111572266,
+        "sde_p95_mean": 10.772950484864156,
+        "flipped_triangles_total": 0,
+        "total_triangles": 68818
+      },
+      "independent_recto_snap": {
+        "runtime_s": 0.42915987499873154,
+        "n_layers": 4,
+        "total_adjacent_vertex_pairs": 27648,
+        "crossing_vertex_count": 1120,
+        "crossing_vertex_pct": 4.050925925925926,
+        "pair_min_sep_vox": [
+          -1.9,
+          -0.722,
+          -0.164
+        ],
+        "min_inter_sheet_sep_vox": -1.8998761087688727,
+        "min_inter_sheet_sep_um": -4.557802784936525,
+        "p05_inter_sheet_sep_vox": 0.0088660630912508,
+        "median_inter_sheet_sep_vox": 31.948599906110005,
+        "jump_edges_gt_8vox": 0,
+        "jump_edge_pct": 0.0,
+        "delivery_rate_mean": 1.0,
+        "ct_mean": 134.23708724975586,
+        "sde_p95_mean": 4.649472139258533,
+        "flipped_triangles_total": 0,
+        "total_triangles": 72200
+      },
+      "joint_recto_snap": {
+        "runtime_s": 0.4367958750008256,
+        "n_layers": 4,
+        "total_adjacent_vertex_pairs": 27648,
+        "crossing_vertex_count": 0,
+        "crossing_vertex_pct": 0.0,
+        "pair_min_sep_vox": [
+          10.002,
+          10.003,
+          10.002
+        ],
+        "min_inter_sheet_sep_vox": 10.002311101846477,
+        "min_inter_sheet_sep_um": 23.995544333329697,
+        "p05_inter_sheet_sep_vox": 10.003661121098009,
+        "median_inter_sheet_sep_vox": 31.599356531115454,
+        "jump_edges_gt_8vox": 0,
+        "jump_edge_pct": 0.0,
+        "delivery_rate_mean": 1.0,
+        "ct_mean": 123.28092384338379,
+        "sde_p95_mean": 4.567442522615917,
+        "flipped_triangles_total": 0,
+        "total_triangles": 72200
+      }
+    }
+  },
+  "arrays_file": "multiwinding_arrays.npz",
+  "arrays_size_mb": 1.945918
+}

@@ -1,0 +1,172 @@
+{
+  "scroll": "PHerc0800",
+  "volume_id": "20250521135224",
+  "voxel_um": 8.64,
+  "ct_zarr": "PHerc0800/volumes/20250521135224-8.640um-1.2m-116keV-masked.zarr/",
+  "crop_lo_xyz": [
+    4096,
+    5120,
+    10240
+  ],
+  "crop_hi_xyz": [
+    5120,
+    6144,
+    14080
+  ],
+  "crop_extent_mm": [
+    8.84736,
+    8.84736,
+    33.177600000000005
+  ],
+  "xy_pick_mode": "hint_verified",
+  "xy_l4_stats": {
+    "l4_mean": 96.87752278645833,
+    "nonzero_min": 1.0,
+    "l4_std": 14.273885409037272,
+    "l4_grad": 64.03916931152344
+  },
+  "reserved_audit": {
+    "allowed": true,
+    "eligible_scroll": true,
+    "scroll": "PHerc0800",
+    "volume": "20250521135224",
+    "z0": 10240,
+    "z1": 14080,
+    "reserved_range": [
+      16198,
+      24298
+    ],
+    "orig_volume_id": "20250521135224",
+    "orig_z_shape": 24298,
+    "orig_reserved_start": 16198,
+    "purpose": "multiscroll_scale_v5",
+    "overlaps_reserved": false,
+    "ink_detection_performed": false
+  },
+  "overlaps_reserved": false,
+  "allowed": true,
+  "ink_detection_performed": false,
+  "n_slabs": 42,
+  "n_wraps": 8,
+  "total_unwrapped_area_cm2": 14.632366855659475,
+  "per_wrap_area_cm2": [
+    2.3111384585209747,
+    2.334870928119267,
+    2.3104170159758057,
+    2.301120885802331,
+    1.5692420752859448,
+    1.4036688243957458,
+    1.3248417353695559,
+    1.0770669321898494
+  ],
+  "paper_cov": 0.9154132871754832,
+  "per_wrap_paper_cov": [
+    0.9062406984819923,
+    0.8865908645363654,
+    0.9329953275673526,
+    0.9080958485356474,
+    0.906415299064153,
+    0.9433903576982893,
+    0.9285232636547539,
+    0.9110546378653113
+  ],
+  "min_sep_um": 33.2274967514728,
+  "sde_p95_max": 8.023387613793822,
+  "x": 0,
+  "j": 0,
+  "f": 0,
+  "jac": 0,
+  "wall_s": 606.6562830000184,
+  "peak_rss_mb": 1459.699712,
+  "layers": [
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0800/wrap_00_off+0.tifxyz",
+      "shape": [
+        179,
+        81
+      ],
+      "valid_vertices": 10079,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0800/wrap_01_off+1.tifxyz",
+      "shape": [
+        166,
+        90
+      ],
+      "valid_vertices": 10202,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0800/wrap_02_off+2.tifxyz",
+      "shape": [
+        160,
+        84
+      ],
+      "valid_vertices": 10059,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0800/wrap_03_off+3.tifxyz",
+      "shape": [
+        146,
+        117
+      ],
+      "valid_vertices": 10141,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0800/wrap_04_off+5.tifxyz",
+      "shape": [
+        130,
+        88
+      ],
+      "valid_vertices": 7373,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0800/wrap_05_off+6.tifxyz",
+      "shape": [
+        110,
+        88
+      ],
+      "valid_vertices": 6430,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0800/wrap_06_off+7.tifxyz",
+      "shape": [
+        110,
+        141
+      ],
+      "valid_vertices": 5932,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0800/wrap_07_off+8.tifxyz",
+      "shape": [
+        110,
+        88
+      ],
+      "valid_vertices": 4722,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    }
+  ],
+  "all_roundtrip_ok": true
+}

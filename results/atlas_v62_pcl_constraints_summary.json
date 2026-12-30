@@ -1,0 +1,361 @@
+{
+  "schema": "atlas_v62_pcl_constraints_summary",
+  "generated_utc": "2026-12-30T16:42:52Z",
+  "plan": {
+    "mode": "pcl-eval",
+    "p139_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v62_downloads/PHerc0139/PHerc0139",
+    "p4_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v62_downloads/PHercParis4/PHercParis4",
+    "p139_pcl": null,
+    "p4_pcl": null,
+    "protocol": "SpiraFolia/bench/pcl.py verbatim rule (PHerc0139 traces <=8 vox; PHercParis4 hand-made segments <=8 vox & <=3 vox along normal) + VC3D tifxyz schema check (villa/lasagna/tifxyz_format.md + certificate.tif)",
+    "out": "/Users/yigitkucuk/Documents/marrow/vesuvius-challenge/tracks/progress-prize/results/atlas_v62_pcl_constraints_summary.json"
+  },
+  "scrolls": {
+    "PHerc0139": {
+      "status": "ok",
+      "tifxyz_validation": {
+        "bundle_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v62_downloads/PHerc0139/PHerc0139",
+        "windings_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v62_downloads/PHerc0139/PHerc0139/windings",
+        "n_surfaces": 150,
+        "n_valid_tifxyz": 150,
+        "n_invalid": 0,
+        "n_with_certificate": 150,
+        "certificate_all_present": true,
+        "certificate_scales_seen": [
+          "0..1",
+          "0..100"
+        ],
+        "certificate_mean_normalized": 0.0305,
+        "coord_dtypes_seen": [
+          "float32"
+        ],
+        "tifxyz_schema_ok": true,
+        "sample_errors": []
+      },
+      "pcl_schema": {
+        "pcl_path": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v62_downloads/PHerc0139/PHerc0139/relative_windings.json",
+        "status": "ok",
+        "detected_format": "vc_pointcollections_v1",
+        "vc_pointcollections_json_version": "1",
+        "n_collections": 10,
+        "n_points": 30,
+        "n_pairs": 20,
+        "n_bad_entries": 0,
+        "n_nonfinite": 0,
+        "n_negative_steps": 0,
+        "n_steps_gt_1": 0,
+        "schema_ok": true
+      },
+      "pcl_pair_accuracy": {
+        "status": "ok",
+        "pairs_total": 20,
+        "pairs_checked": 1,
+        "exact_pct": 100.0,
+        "within_one_pct": 100.0,
+        "sign_aligned_exact_pct": 100.0,
+        "sign_aligned_within_one_pct": 100.0,
+        "dominant_sign_relative_to_sense_minus1": 1,
+        "step_1_count": 1,
+        "step_1_exact_pct": 100.0,
+        "step_gt1_count": 0,
+        "step_gt1_exact_pct": null,
+        "spirafolia_0.5.0_ref": {
+          "pairs_total": 153769,
+          "pairs_checked": 54280,
+          "exact_pct": 91.6,
+          "within_one_pct": 99.35
+        }
+      },
+      "diagnostic_min_cert_40": {
+        "min_cert": 40.0,
+        "umbilicus_used": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v62_downloads/PHerc0139/PHerc0139/umbilicus.json",
+        "note": "Diagnostic sensitivity check only (bundle native min_cert=90.0 untouched): 0.45 seam-penalty cap placed unanimous recounts at [32.4..45.0].",
+        "export_meta": {
+          "out_path": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas15k_cache/p139_relative_windings_mincert40_diag.json",
+          "vc_pointcollections_json_version": "1",
+          "n_collections": 8601,
+          "n_points": 32764,
+          "n_pairs": 24163,
+          "n_cut_duplicates_merged": 1209,
+          "min_cert": 40.0,
+          "min_run_len": 3,
+          "pitch_eff_vox": 17.894,
+          "min_step_dist_vox": 12.526,
+          "max_step_dist_vox": 33.103,
+          "z_step": 64,
+          "n_rays": 32,
+          "windings_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v62_downloads/PHerc0139/PHerc0139/windings",
+          "tool_requested": "scrollfoliate",
+          "tool_detected": "scrollfoliate",
+          "n_windings_loaded": 150,
+          "skipped_dirs": [],
+          "cert_from_file_count": 150,
+          "cert_defaulted_count": 0,
+          "cert_defaulted_windings": [],
+          "certificate_default_used": false,
+          "certificate_default_value": 100.0
+        },
+        "pcl_schema": {
+          "pcl_path": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas15k_cache/p139_relative_windings_mincert40_diag.json",
+          "status": "ok",
+          "detected_format": "vc_pointcollections_v1",
+          "vc_pointcollections_json_version": "1",
+          "n_collections": 8601,
+          "n_points": 32764,
+          "n_pairs": 24163,
+          "n_bad_entries": 0,
+          "n_nonfinite": 0,
+          "n_negative_steps": 0,
+          "n_steps_gt_1": 0,
+          "schema_ok": true
+        },
+        "pcl_pair_accuracy": {
+          "status": "ok",
+          "pairs_total": 24163,
+          "pairs_checked": 2406,
+          "exact_pct": 95.64,
+          "within_one_pct": 99.54,
+          "sign_aligned_exact_pct": 95.64,
+          "sign_aligned_within_one_pct": 99.54,
+          "dominant_sign_relative_to_sense_minus1": 1,
+          "step_1_count": 2406,
+          "step_1_exact_pct": 95.64,
+          "step_gt1_count": 0,
+          "step_gt1_exact_pct": null,
+          "spirafolia_0.5.0_ref": {
+            "pairs_total": 153769,
+            "pairs_checked": 54280,
+            "exact_pct": 91.6,
+            "within_one_pct": 99.35
+          }
+        }
+      },
+      "certificate_valid_stats": {
+        "n_valid_verts": 86299223,
+        "mean": 36.143,
+        "percentiles": {
+          "p0": 0.0,
+          "p10": 0.0,
+          "p25": 37.483,
+          "p50": 40.982,
+          "p75": 43.008,
+          "p90": 43.906,
+          "p95": 44.528,
+          "p99": 97.346,
+          "p100": 100.0
+        },
+        "thresholds_pct": {
+          ">=20": 82.97,
+          ">=30": 82.49,
+          ">=35": 80.72,
+          ">=40": 58.6,
+          ">=45": 4.71,
+          ">=50": 4.64,
+          ">=60": 4.5,
+          ">=70": 4.23,
+          ">=80": 3.43,
+          ">=85": 3.32,
+          ">=90": 1.63
+        },
+        "per_winding_scale_audit": {
+          "n_windings": 150,
+          "max_eq_0": 1,
+          "max_in_0_1": 0,
+          "max_gt_1": 149
+        },
+        "umbilicus_offset_vs_ref_at_z5420": {
+          "bundle_xy": [
+            3111.2,
+            3000.3
+          ],
+          "ref_xy": [
+            2969.5,
+            3579.0
+          ],
+          "inner20_windings_mean_xy_z5400": [
+            3072.9,
+            3546.8
+          ],
+          "delta_xy_bundle_minus_ref": [
+            141.7,
+            -578.7
+          ]
+        }
+      }
+    },
+    "PHercParis4": {
+      "status": "ok",
+      "tifxyz_validation": {
+        "bundle_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v62_downloads/PHercParis4/PHercParis4",
+        "windings_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v62_downloads/PHercParis4/PHercParis4/windings",
+        "n_surfaces": 161,
+        "n_valid_tifxyz": 161,
+        "n_invalid": 0,
+        "n_with_certificate": 161,
+        "certificate_all_present": true,
+        "certificate_scales_seen": [
+          "0..1",
+          "0..100"
+        ],
+        "certificate_mean_normalized": 0.0319,
+        "coord_dtypes_seen": [
+          "float32"
+        ],
+        "tifxyz_schema_ok": true,
+        "sample_errors": []
+      },
+      "pcl_schema": {
+        "pcl_path": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v62_downloads/PHercParis4/PHercParis4/relative_windings.json",
+        "status": "ok",
+        "detected_format": "vc_pointcollections_v1",
+        "vc_pointcollections_json_version": "1",
+        "n_collections": 1,
+        "n_points": 3,
+        "n_pairs": 2,
+        "n_bad_entries": 0,
+        "n_nonfinite": 0,
+        "n_negative_steps": 0,
+        "n_steps_gt_1": 0,
+        "schema_ok": true
+      },
+      "pcl_pair_accuracy": {
+        "n_hand_segments_loaded": 25,
+        "spirafolia_0.5.0_ref": {
+          "z13824_14592": {
+            "pairs_total": 37306,
+            "pairs_checked": 4686,
+            "exact_pct": 97.0,
+            "within_one_pct": 99.96
+          },
+          "z15232_16000": {
+            "pairs_total": 34723,
+            "pairs_checked": 6104,
+            "exact_pct": 99.0,
+            "within_one_pct": 99.97
+          }
+        },
+        "by_range": {
+          "all": {
+            "pairs_total": 2,
+            "pairs_checked": 0,
+            "exact_pct": null,
+            "within_one_pct": null
+          },
+          "z13824_14592": {
+            "pairs_total": 0,
+            "pairs_checked": 0,
+            "exact_pct": null,
+            "within_one_pct": null
+          },
+          "z15232_16000": {
+            "pairs_total": 0,
+            "pairs_checked": 0,
+            "exact_pct": null,
+            "within_one_pct": null
+          }
+        }
+      },
+      "diagnostic_min_cert_40": {
+        "min_cert": 40.0,
+        "note": "Diagnostic sensitivity check only (bundle native min_cert=90.0 untouched): 0.45 seam-penalty cap placed unanimous recounts at [32.4..45.0].",
+        "export_meta": {
+          "out_path": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas15k_cache/p4_relative_windings_mincert40_diag.json",
+          "vc_pointcollections_json_version": "1",
+          "n_collections": 3142,
+          "n_points": 11975,
+          "n_pairs": 8833,
+          "n_cut_duplicates_merged": 857,
+          "min_cert": 40.0,
+          "min_run_len": 3,
+          "pitch_eff_vox": 17.753,
+          "min_step_dist_vox": 12.427,
+          "max_step_dist_vox": 32.844,
+          "z_step": 64,
+          "n_rays": 32,
+          "windings_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v62_downloads/PHercParis4/PHercParis4/windings",
+          "tool_requested": "scrollfoliate",
+          "tool_detected": "scrollfoliate",
+          "n_windings_loaded": 161,
+          "skipped_dirs": [],
+          "cert_from_file_count": 161,
+          "cert_defaulted_count": 0,
+          "cert_defaulted_windings": [],
+          "certificate_default_used": false,
+          "certificate_default_value": 100.0
+        },
+        "pcl_schema": {
+          "pcl_path": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas15k_cache/p4_relative_windings_mincert40_diag.json",
+          "status": "ok",
+          "detected_format": "vc_pointcollections_v1",
+          "vc_pointcollections_json_version": "1",
+          "n_collections": 3142,
+          "n_points": 11975,
+          "n_pairs": 8833,
+          "n_bad_entries": 0,
+          "n_nonfinite": 0,
+          "n_negative_steps": 0,
+          "n_steps_gt_1": 0,
+          "schema_ok": true
+        },
+        "pcl_pair_accuracy": {
+          "n_hand_segments_loaded": 25,
+          "spirafolia_0.5.0_ref": {
+            "z13824_14592": {
+              "pairs_total": 37306,
+              "pairs_checked": 4686,
+              "exact_pct": 97.0,
+              "within_one_pct": 99.96
+            },
+            "z15232_16000": {
+              "pairs_total": 34723,
+              "pairs_checked": 6104,
+              "exact_pct": 99.0,
+              "within_one_pct": 99.97
+            }
+          },
+          "by_range": {
+            "all": {
+              "pairs_total": 8833,
+              "pairs_checked": 220,
+              "exact_pct": 96.36,
+              "within_one_pct": 99.55,
+              "sign_aligned_exact_pct": 96.36,
+              "sign_aligned_within_one_pct": 99.55,
+              "dominant_sign_relative_to_sense_plus1": 1,
+              "step_1_count": 220,
+              "step_1_exact_pct": 96.36,
+              "step_gt1_count": 0,
+              "step_gt1_exact_pct": null
+            },
+            "z13824_14592": {
+              "pairs_total": 2698,
+              "pairs_checked": 32,
+              "exact_pct": 96.88,
+              "within_one_pct": 100.0,
+              "sign_aligned_exact_pct": 96.88,
+              "sign_aligned_within_one_pct": 100.0,
+              "dominant_sign_relative_to_sense_plus1": 1,
+              "step_1_count": 32,
+              "step_1_exact_pct": 96.88,
+              "step_gt1_count": 0,
+              "step_gt1_exact_pct": null
+            },
+            "z15232_16000": {
+              "pairs_total": 2447,
+              "pairs_checked": 85,
+              "exact_pct": 96.47,
+              "within_one_pct": 100.0,
+              "sign_aligned_exact_pct": 96.47,
+              "sign_aligned_within_one_pct": 100.0,
+              "dominant_sign_relative_to_sense_plus1": 1,
+              "step_1_count": 85,
+              "step_1_exact_pct": 96.47,
+              "step_gt1_count": 0,
+              "step_gt1_exact_pct": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

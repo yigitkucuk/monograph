@@ -1,0 +1,31 @@
+Fail-closed guard checks: {'reserved_z_crop_blocked': True, 'unregistered_alt_volume_blocked': True}
+
+=== DEC 23 TRANSFER: PHerc0211 (20250821151803 -> 20261223201402, 9.362 um) ===
+  Reserved checks PASSED: orig z=[7825,8278) dec23 z=[7777,8326)
+  Loaded orig (453, 254, 1349) & dec23 (549, 350, 1445) (.vcd3d.zarr) in 2.75s
+  [PHerc0211_dec23_w0] dz=+21.0v | UNAL cov=0.701 r=0.119 | AFF cov=0.735 r=0.405 | AFF+VS cov=0.828 jumps=825 | AFF+RS cov=0.959 r=0.765 jumps=0 sde95=4.62
+  [PHerc0211_dec23_w1] dz=+20.9v | UNAL cov=0.683 r=0.057 | AFF cov=0.671 r=0.337 | AFF+VS cov=0.796 jumps=1262 | AFF+RS cov=0.952 r=0.682 jumps=0 sde95=4.61
+  [PHerc0211_dec23_w2] dz=+20.9v | UNAL cov=0.697 r=0.040 | AFF cov=0.708 r=0.406 | AFF+VS cov=0.782 jumps=1324 | AFF+RS cov=0.951 r=0.720 jumps=0 sde95=4.62
+  [PHerc0211_dec23_w3] dz=+20.9v | UNAL cov=0.718 r=0.077 | AFF cov=0.735 r=0.329 | AFF+VS cov=0.824 jumps=848 | AFF+RS cov=0.974 r=0.717 jumps=0 sde95=4.56
+
+=== DEC 23 TRANSFER: PHerc1447 (20250521151220 -> 20261223155235, 8.640 um) ===
+  Reserved checks PASSED: orig z=[12751,13203) dec23 z=[12703,13251)
+  Loaded orig (452, 228, 1361) & dec23 (548, 324, 1457) (.vcd3d.zarr) in 2.87s
+  [PHerc1447_dec23_w0] dz=-33.5v | UNAL cov=0.392 r=0.045 | AFF cov=0.618 r=0.219 | AFF+VS cov=0.919 jumps=332 | AFF+RS cov=0.995 r=0.798 jumps=0 sde95=4.46
+  [PHerc1447_dec23_w1] dz=-33.6v | UNAL cov=0.489 r=-0.046 | AFF cov=0.524 r=0.176 | AFF+VS cov=0.904 jumps=340 | AFF+RS cov=0.978 r=0.701 jumps=0 sde95=4.55
+  [PHerc1447_dec23_w2] dz=-33.6v | UNAL cov=0.514 r=0.059 | AFF cov=0.501 r=0.222 | AFF+VS cov=0.896 jumps=553 | AFF+RS cov=0.950 r=0.650 jumps=0 sde95=4.65
+  [PHerc1447_dec23_w3] dz=-33.7v | UNAL cov=0.590 r=0.047 | AFF cov=0.473 r=0.213 | AFF+VS cov=0.905 jumps=705 | AFF+RS cov=0.963 r=0.681 jumps=0 sde95=4.58
+
+=== DEC 23 TRANSFER: PHerc0139 (20250728140407 -> 20261223220525, 9.362 um) ===
+  Loaded orig (485, 282, 1395) & dec23 (581, 378, 1491) (.vcd3d.zarr) in 3.55s
+  [PHerc0139_dec23_w0] dz=+8.1v | UNAL cov=0.545 r=0.069 | AFF cov=0.568 r=0.222 | AFF+VS cov=0.901 jumps=571 | AFF+RS cov=0.974 r=0.735 jumps=0 sde95=4.54
+  [PHerc0139_dec23_w1] dz=+8.2v | UNAL cov=0.433 r=0.036 | AFF cov=0.486 r=0.171 | AFF+VS cov=0.914 jumps=776 | AFF+RS cov=0.933 r=0.692 jumps=0 sde95=4.60
+  [PHerc0139_dec23_w2] dz=+8.2v | UNAL cov=0.462 r=0.004 | AFF cov=0.532 r=0.187 | AFF+VS cov=0.889 jumps=651 | AFF+RS cov=0.951 r=0.717 jumps=0 sde95=4.60
+  [PHerc0139_dec23_w3] dz=+8.3v | UNAL cov=0.501 r=0.126 | AFF cov=0.500 r=0.221 | AFF+VS cov=0.888 jumps=659 | AFF+RS cov=0.943 r=0.715 jumps=0 sde95=4.61
+
+=== AGGREGATE DEC 23 TRANSFER ACROSS 3 SCROLLS / 12 WINDOWS ===
+  unaligned_direct    : deliv=1.0000 cov=0.5604 r_orig=0.053 sobel=18.31 jumps=    0 (0.0000) sde95=4.00
+  affine_only         : deliv=1.0000 cov=0.5875 r_orig=0.259 sobel=18.36 jumps=    0 (0.0000) sde95=4.00
+  affine_villa_scaled : deliv=0.8710 cov=0.8706 r_orig=0.527 sobel=11.72 jumps= 8846 (0.0337) sde95=6.70
+  affine_recto_snap   : deliv=1.0000 cov=0.9603 r_orig=0.714 sobel=14.83 jumps=    0 (0.0000) sde95=4.58
+  orig_recto_snap     : deliv=1.0000 cov=0.9614 r_orig=1.000 sobel=12.48 jumps=    0 (0.0000) sde95=4.58

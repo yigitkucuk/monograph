@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Compiled native library (built locally via `recto-snap-build-native`)
+recto_snap/*.so
+recto_snap/*.dylib
+recto_snap/*.dll
+
+# Locks & OS metadata
+.*.lock
+*.lock
+.DS_Store
+Thumbs.db

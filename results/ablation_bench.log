@@ -1,0 +1,45 @@
+
+=== ABLATION: PHerc1667_1um (1.129 um) ===
+  [PHerc1667_1um] done 3 windows x 6 arms
+
+=== ABLATION: PHerc1667_2um (2.399 um) ===
+  [PHerc1667_2um] done 3 windows x 6 arms
+
+=== ABLATION: PHerc0139_2um (2.399 um) ===
+  Loaded surface-prediction zarr crop: shape=(525, 244, 1322) mean=34.44
+  [PHerc0139_2um] done 3 windows x 6 arms + surfpred
+
+=== ABLATION: PHercParis4_2um (2.400 um) ===
+  [PHercParis4_2um] done 3 windows x 6 arms
+
+=== ABLATION: PHerc0172_8um (7.910 um) ===
+  [PHerc0172_8um] done 3 windows x 6 arms
+
+=== ABLATION: PHerc0800_9um (8.640 um) ===
+  Loaded surface-prediction zarr crop: shape=(968, 460, 421) mean=53.47
+  [PHerc0800_9um] done 3 windows x 6 arms + surfpred
+
+=== ABLATION: PHerc1447_9um (8.640 um) ===
+  [PHerc1447_9um] done 3 windows x 6 arms
+
+=== ABLATION: PHerc0211_9um (9.362 um) ===
+  Loaded surface-prediction zarr crop: shape=(404, 146, 1009) mean=60.00
+  [PHerc0211_9um] done 3 windows x 6 arms + surfpred
+
+=== 6-ARM ABLATION AGGREGATE (24 WINDOWS / 8 VOLS / 7 SCROLLS) ===
+  argmax            : cov=1.0000 ridge=0.9988 CT=145.6 jumps=147305 (0.2598) sde95=116.96 flips=51 coh=0.364
+  sgm_only          : cov=0.9979 ridge=0.9815 CT=138.0 jumps= 49144 (0.0879) sde95=19.32 flips=0 coh=0.396
+  dp_2d_only        : cov=0.9541 ridge=0.8777 CT=130.1 jumps=     0 (0.0000) sde95=4.41 flips=0 coh=0.451
+  no_ridge_log      : cov=0.9585 ridge=0.8930 CT=131.7 jumps=     0 (0.0000) sde95=4.63 flips=0 coh=0.450
+  no_focal_box      : cov=0.9591 ridge=0.8950 CT=131.9 jumps=     0 (0.0000) sde95=4.62 flips=0 coh=0.448
+  full_recto_snap   : cov=0.9591 ridge=0.8950 CT=131.9 jumps=     0 (0.0000) sde95=4.62 flips=0 coh=0.448
+
+=== SURFACE-PREDICTION FUSION SUBSET (PHerc0139_2um, PHerc0800_9um, PHerc0211_9um; 9 WINDOWS) ===
+  full_recto_snap_sp_subset   : cov=0.9680 ridge=0.9111 CT=133.1 jumps=0 sde95=4.58
+  recto_snap_plus_surfpred    : cov=0.9687 ridge=0.9019 CT=131.8 jumps=0 sde95=4.58
+
+=== C99 vs PURE-NUMPY SCALING BENCHMARK (64^2..512^2, K=121) ===
+   64^2 (  4096v): DP c99=0.006s np=0.102s (16.5x) mismatch=0 | PROJ c99=0.0007s np=0.0037s (5.5x) diff=0.00e+00
+  128^2 ( 16384v): DP c99=0.025s np=0.357s (14.3x) mismatch=0 | PROJ c99=0.0029s np=0.0105s (3.6x) diff=0.00e+00
+  256^2 ( 65536v): DP c99=0.097s np=1.244s (12.8x) mismatch=0 | PROJ c99=0.0128s np=0.0512s (4.0x) diff=0.00e+00
+  512^2 (262144v): DP c99=0.352s np=-1.000s (n/a) mismatch=None | PROJ c99=0.0529s np=0.2431s (4.6x) diff=0.00e+00

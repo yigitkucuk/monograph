@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /Users/yigitkucuk/Documents/marrow/.vesuvius-cache/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/yigitkucuk/Documents/marrow/vesuvius-challenge/tracks/progress-prize
+configfile: pyproject.toml
+plugins: zarr-3.5.0, anyio-4.16.0, huggingface_hub-2.8.0
+collecting ... collected 42 items
+
+vesuvius-challenge/tracks/progress-prize/tests/test_foliate.py::test_tensor_frame_normal_fiber_sheetness_and_scale_invariance PASSED [  2%]
+vesuvius-challenge/tracks/progress-prize/tests/test_foliate.py::test_grow_sheet_from_seed_beats_streamline_baseline_on_curved_sheet PASSED [  4%]
+vesuvius-challenge/tracks/progress-prize/tests/test_foliate.py::test_c99_vs_numpy_exact_parity_for_foliate_kernels PASSED [  7%]
+vesuvius-challenge/tracks/progress-prize/tests/test_foliate.py::test_foliate_synthetic_curved_cylinder_fused_and_delaminated PASSED [  9%]
+vesuvius-challenge/tracks/progress-prize/tests/test_foliate.py::test_reserved_region_fail_closed_guards_for_grow_and_foliate PASSED [ 11%]
+vesuvius-challenge/tracks/progress-prize/tests/test_foliate.py::test_probe_oracle_and_null_effect_scrollfoliate PASSED [ 14%]
+vesuvius-challenge/tracks/progress-prize/tests/test_recto_snap.py::test_lipschitz_projection_fejer_monotonicity_and_feasibility PASSED [ 16%]
+vesuvius-challenge/tracks/progress-prize/tests/test_recto_snap.py::test_focal_caustic_box_prevents_cylinder_folding PASSED [ 19%]
+vesuvius-challenge/tracks/progress-prize/tests/test_recto_snap.py::test_multilayer_non_crossing_stack_separation PASSED [ 21%]
+vesuvius-challenge/tracks/progress-prize/tests/test_recto_snap.py::test_probe_oracle_config_and_validator PASSED [ 23%]
+vesuvius-challenge/tracks/progress-prize/tests/test_recto_snap.py::test_probe_alive_dp_and_projection_components PASSED [ 26%]
+vesuvius-challenge/tracks/progress-prize/tests/test_recto_snap.py::test_probe_null_effect_on_exact_ridge_and_zero_jump PASSED [ 28%]
+vesuvius-challenge/tracks/progress-prize/tests/test_recto_snap.py::test_probe_sensitive_and_batch_independent_and_tifxyz_roundtrip PASSED [ 30%]
+vesuvius-challenge/tracks/progress-prize/tests/test_recto_snap.py::test_native_c99_vs_numpy_equivalence_and_fallback PASSED [ 33%]
+vesuvius-challenge/tracks/progress-prize/tests/test_recto_snap.py::test_biharmonic_curvature_preservation_and_scalefree_detector PASSED [ 35%]
+vesuvius-challenge/tracks/progress-prize/tests/test_recto_snap.py::test_tiled_solver_seam_zero_jump_and_reserved_guard PASSED [ 38%]
+vesuvius-challenge/tracks/progress-prize/tests/test_recto_snap.py::test_optional_surface_prediction_channel_and_roi_no_dark_trap PASSED [ 40%]
+vesuvius-challenge/tracks/progress-prize/tests/test_standalone_cli.py::test_standalone_import_from_tmp_zero_shared_dependency PASSED [ 42%]
+vesuvius-challenge/tracks/progress-prize/tests/test_standalone_cli.py::test_s3_cache_dir_env_and_home_fallback PASSED [ 45%]
+vesuvius-challenge/tracks/progress-prize/tests/test_standalone_cli.py::test_cli_grow_end_to_end_local_zarr PASSED [ 47%]
+vesuvius-challenge/tracks/progress-prize/tests/test_standalone_cli.py::test_cli_foliate_init_mesh_and_seed_end_to_end_local_zarr PASSED [ 50%]
+vesuvius-challenge/tracks/progress-prize/tests/test_standalone_cli.py::test_cli_grow_and_foliate_reserved_region_fail_closed_l0_and_l1 PASSED [ 52%]
+vesuvius-challenge/tracks/progress-prize/tests/test_villa_adapter.py::test_safe_ct_location_redacts_secrets PASSED [ 54%]
+vesuvius-challenge/tracks/progress-prize/tests/test_villa_adapter.py::test_villa_compat_accept_schema_atomic_and_no_overwrite PASSED [ 57%]
+vesuvius-challenge/tracks/progress-prize/tests/test_villa_adapter.py::test_villa_compat_inverted_sign_zero_gap_and_double_step_refused PASSED [ 59%]
+vesuvius-challenge/tracks/progress-prize/tests/test_villa_adapter.py::test_villa_compat_input_and_base_shape_errors_exit_3 PASSED [ 61%]
+vesuvius-challenge/tracks/progress-prize/tests/test_villa_adapter.py::test_dec23_issue_3139_affine_direction_and_all_10_scrolls PASSED [ 64%]
+vesuvius-challenge/tracks/progress-prize/tests/test_villa_adapter.py::test_dec23_transfer_reserved_region_and_unregistered_fail_closed PASSED [ 66%]
+vesuvius-challenge/tracks/progress-prize/tests/test_villa_adapter.py::test_dec23_transfer_resnap_non_reserved_and_local_zarr_v3 PASSED [ 69%]
+vesuvius-challenge/tracks/progress-prize/tests/test_villa_adapter.py::test_read_ct_crop_concurrent_uses_sharded_inner_chunks_and_clamps_bounds PASSED [ 71%]
+vesuvius-challenge/tracks/progress-prize/tests/test_villa_adapter.py::test_cli_flags_and_transfer_dry_run PASSED [ 73%]
+vesuvius-challenge/tracks/progress-prize/tests/test_villa_adapter.py::test_io_integration_level1_reserved_region_enforced_at_level0 PASSED [ 76%]
+vesuvius-challenge/tracks/progress-prize/tests/test_villa_adapter.py::test_dec23_transfer_tilted_4x4_reserved_region_fail_closed PASSED [ 78%]
+vesuvius-challenge/tracks/progress-prize/tests/test_wavefront_v2.py::test_wavefront_tear_routing_and_asymmetric_generations PASSED [ 80%]
+vesuvius-challenge/tracks/progress-prize/tests/test_wavefront_v2.py::test_compact_tensor_frame_cache_memory_and_stats PASSED [ 83%]
+vesuvius-challenge/tracks/progress-prize/tests/test_wavefront_v2.py::test_bilayer_recto_autofocus_locks_onto_sharp_circumferential_ply PASSED [ 85%]
+vesuvius-challenge/tracks/progress-prize/tests/test_wavefront_v2.py::test_subharmonic_positive_only_fix_unbiased_and_c99_parity PASSED [ 88%]
+vesuvius-challenge/tracks/progress-prize/tests/test_wavefront_v2.py::test_reserved_region_fail_closed_v2_wavefront_and_autofocus PASSED [ 90%]
+vesuvius-challenge/tracks/progress-prize/tests/test_wavefront_v2.py::test_cli_v2_wavefront_grow_and_autofocus_and_standalone_import PASSED [ 92%]
+vesuvius-challenge/tracks/progress-prize/tests/test_wavefront_v2.py::test_exact_harmonic_inpaint_zero_origin_pull_and_convex_hull PASSED [ 95%]
+vesuvius-challenge/tracks/progress-prize/tests/test_wavefront_v2.py::test_autofocus_tightly_curved_mesh_zero_flips_and_zero_long_edges PASSED [ 97%]
+vesuvius-challenge/tracks/progress-prize/villa_bugfixes/test_villa_bugfix.py::test_per_vertex_rollback_commits_safe_repairs_when_one_edge_conflicts PASSED [100%]
+
+============================== 42 passed in 4.17s ==============================

@@ -1,0 +1,81 @@
+
+=== SHEET-SWITCH REPAIR: PHerc1667_1um (1.129 um) ===
+  [PHerc1667_1um_w0 @ 58um] IN rmse=52.5um | VILLA rmse=52.5um rec=0.00 jumps=2202 | RECTO rmse=1.6um rec=1.00 jumps=0
+  [PHerc1667_1um_w0 @ 90um] IN rmse=83.4um | VILLA rmse=102.9um rec=0.00 jumps=2685 | RECTO rmse=1.7um rec=1.00 jumps=0
+  [PHerc1667_1um_w1 @ 58um] IN rmse=55.2um | VILLA rmse=55.3um rec=0.00 jumps=3030 | RECTO rmse=4.0um rec=0.98 jumps=0
+  [PHerc1667_1um_w1 @ 90um] IN rmse=87.0um | VILLA rmse=102.6um rec=0.00 jumps=3446 | RECTO rmse=4.1um rec=0.98 jumps=0
+  [PHerc1667_1um_w2 @ 58um] IN rmse=60.0um | VILLA rmse=60.0um rec=0.00 jumps=3110 | RECTO rmse=2.6um rec=1.00 jumps=0
+  [PHerc1667_1um_w2 @ 90um] IN rmse=87.0um | VILLA rmse=87.0um rec=0.00 jumps=3046 | RECTO rmse=3.1um rec=1.00 jumps=0
+
+=== SHEET-SWITCH REPAIR: PHerc1667_2um (2.399 um) ===
+  [PHerc1667_2um_w0 @ 58um] IN rmse=56.6um | VILLA rmse=55.2um rec=0.01 jumps=2612 | RECTO rmse=19.4um rec=0.60 jumps=0
+  [PHerc1667_2um_w0 @ 90um] IN rmse=91.6um | VILLA rmse=67.2um rec=0.04 jumps=2742 | RECTO rmse=18.4um rec=0.63 jumps=0
+  [PHerc1667_2um_w1 @ 58um] IN rmse=52.8um | VILLA rmse=25.8um rec=0.49 jumps=2526 | RECTO rmse=13.4um rec=0.79 jumps=0
+  [PHerc1667_2um_w1 @ 90um] IN rmse=89.0um | VILLA rmse=89.0um rec=0.00 jumps=2305 | RECTO rmse=11.0um rec=0.84 jumps=0
+  [PHerc1667_2um_w2 @ 58um] IN rmse=52.5um | VILLA rmse=14.5um rec=0.83 jumps=2671 | RECTO rmse=3.5um rec=0.99 jumps=0
+  [PHerc1667_2um_w2 @ 90um] IN rmse=86.3um | VILLA rmse=86.3um rec=0.00 jumps=2439 | RECTO rmse=3.1um rec=0.99 jumps=0
+
+=== SHEET-SWITCH REPAIR: PHerc0139_2um (2.399 um) ===
+  [PHerc0139_2um_w0 @ 58um] IN rmse=56.3um | VILLA rmse=32.9um rec=0.57 jumps=1994 | RECTO rmse=4.7um rec=0.97 jumps=0
+  [PHerc0139_2um_w0 @ 90um] IN rmse=85.7um | VILLA rmse=49.9um rec=0.41 jumps=2019 | RECTO rmse=6.9um rec=0.93 jumps=0
+  [PHerc0139_2um_w1 @ 58um] IN rmse=58.8um | VILLA rmse=19.7um rec=0.63 jumps=911 | RECTO rmse=4.2um rec=0.99 jumps=0
+  [PHerc0139_2um_w1 @ 90um] IN rmse=87.1um | VILLA rmse=122.1um rec=0.00 jumps=959 | RECTO rmse=4.3um rec=0.99 jumps=0
+  [PHerc0139_2um_w2 @ 58um] IN rmse=58.1um | VILLA rmse=59.9um rec=0.09 jumps=1828 | RECTO rmse=7.8um rec=0.91 jumps=0
+  [PHerc0139_2um_w2 @ 90um] IN rmse=86.9um | VILLA rmse=91.8um rec=0.00 jumps=1713 | RECTO rmse=8.2um rec=0.89 jumps=0
+
+=== SHEET-SWITCH REPAIR: PHercParis4_2um (2.400 um) ===
+  [PHercParis4_2um_w0 @ 58um] IN rmse=53.4um | VILLA rmse=66.4um rec=0.01 jumps=1833 | RECTO rmse=6.1um rec=0.93 jumps=0
+  [PHercParis4_2um_w0 @ 90um] IN rmse=86.0um | VILLA rmse=82.2um rec=0.00 jumps=1925 | RECTO rmse=6.3um rec=0.92 jumps=0
+  [PHercParis4_2um_w1 @ 58um] IN rmse=56.1um | VILLA rmse=46.0um rec=0.01 jumps=1774 | RECTO rmse=7.6um rec=0.92 jumps=0
+  [PHercParis4_2um_w1 @ 90um] IN rmse=84.4um | VILLA rmse=85.3um rec=0.00 jumps=1787 | RECTO rmse=7.4um rec=0.92 jumps=0
+  [PHercParis4_2um_w2 @ 58um] IN rmse=55.1um | VILLA rmse=53.7um rec=0.00 jumps=1003 | RECTO rmse=6.4um rec=0.92 jumps=0
+  [PHercParis4_2um_w2 @ 90um] IN rmse=86.0um | VILLA rmse=90.6um rec=0.00 jumps=1136 | RECTO rmse=6.6um rec=0.92 jumps=0
+
+=== SHEET-SWITCH REPAIR: PHerc0172_8um (7.910 um) ===
+  [PHerc0172_8um_w0 @ 58um] IN rmse=54.9um | VILLA rmse=48.4um rec=0.55 jumps=651 | RECTO rmse=31.7um rec=0.49 jumps=10
+  [PHerc0172_8um_w0 @ 90um] IN rmse=90.6um | VILLA rmse=92.7um rec=0.00 jumps=595 | RECTO rmse=13.1um rec=0.83 jumps=0
+  [PHerc0172_8um_w1 @ 58um] IN rmse=53.9um | VILLA rmse=42.0um rec=0.52 jumps=732 | RECTO rmse=22.9um rec=0.78 jumps=0
+  [PHerc0172_8um_w1 @ 90um] IN rmse=88.9um | VILLA rmse=89.9um rec=0.00 jumps=717 | RECTO rmse=23.2um rec=0.78 jumps=0
+  [PHerc0172_8um_w2 @ 58um] IN rmse=58.5um | VILLA rmse=84.9um rec=0.00 jumps=553 | RECTO rmse=20.8um rec=0.71 jumps=0
+  [PHerc0172_8um_w2 @ 90um] IN rmse=89.0um | VILLA rmse=88.9um rec=0.00 jumps=598 | RECTO rmse=21.7um rec=0.71 jumps=0
+
+=== SHEET-SWITCH REPAIR: PHerc0800_9um (8.640 um) ===
+  [PHerc0800_9um_w0 @ 58um] IN rmse=59.4um | VILLA rmse=72.2um rec=0.00 jumps=591 | RECTO rmse=9.5um rec=0.92 jumps=0
+  [PHerc0800_9um_w0 @ 90um] IN rmse=88.8um | VILLA rmse=91.8um rec=0.00 jumps=577 | RECTO rmse=13.3um rec=0.86 jumps=0
+  [PHerc0800_9um_w1 @ 58um] IN rmse=58.5um | VILLA rmse=23.5um rec=0.70 jumps=675 | RECTO rmse=11.6um rec=0.89 jumps=0
+  [PHerc0800_9um_w1 @ 90um] IN rmse=88.1um | VILLA rmse=71.3um rec=0.46 jumps=670 | RECTO rmse=7.3um rec=0.95 jumps=0
+  [PHerc0800_9um_w2 @ 58um] IN rmse=53.2um | VILLA rmse=48.4um rec=0.43 jumps=635 | RECTO rmse=29.9um rec=0.70 jumps=0
+  [PHerc0800_9um_w2 @ 90um] IN rmse=90.3um | VILLA rmse=84.4um rec=0.00 jumps=552 | RECTO rmse=21.2um rec=0.82 jumps=0
+
+=== SHEET-SWITCH REPAIR: PHerc1447_9um (8.640 um) ===
+  [PHerc1447_9um_w0 @ 58um] IN rmse=56.1um | VILLA rmse=71.3um rec=0.16 jumps=542 | RECTO rmse=16.7um rec=0.87 jumps=0
+  [PHerc1447_9um_w0 @ 90um] IN rmse=84.5um | VILLA rmse=108.4um rec=0.00 jumps=565 | RECTO rmse=18.8um rec=0.84 jumps=0
+  [PHerc1447_9um_w1 @ 58um] IN rmse=56.9um | VILLA rmse=87.4um rec=0.00 jumps=575 | RECTO rmse=20.4um rec=0.85 jumps=0
+  [PHerc1447_9um_w1 @ 90um] IN rmse=85.7um | VILLA rmse=95.9um rec=0.00 jumps=560 | RECTO rmse=21.3um rec=0.83 jumps=0
+  [PHerc1447_9um_w2 @ 58um] IN rmse=56.4um | VILLA rmse=48.2um rec=0.42 jumps=478 | RECTO rmse=24.0um rec=0.73 jumps=0
+  [PHerc1447_9um_w2 @ 90um] IN rmse=88.8um | VILLA rmse=76.8um rec=0.10 jumps=464 | RECTO rmse=23.1um rec=0.77 jumps=0
+
+=== SHEET-SWITCH REPAIR: PHerc0211_9um (9.362 um) ===
+  [PHerc0211_9um_w0 @ 58um] IN rmse=60.1um | VILLA rmse=50.2um rec=0.44 jumps=1002 | RECTO rmse=26.5um rec=0.66 jumps=0
+  [PHerc0211_9um_w0 @ 90um] IN rmse=88.3um | VILLA rmse=92.4um rec=0.00 jumps=1028 | RECTO rmse=15.3um rec=0.84 jumps=0
+  [PHerc0211_9um_w1 @ 58um] IN rmse=54.6um | VILLA rmse=33.6um rec=0.52 jumps=988 | RECTO rmse=22.3um rec=0.75 jumps=0
+  [PHerc0211_9um_w1 @ 90um] IN rmse=89.8um | VILLA rmse=82.8um rec=0.00 jumps=946 | RECTO rmse=26.0um rec=0.67 jumps=0
+  [PHerc0211_9um_w2 @ 58um] IN rmse=55.3um | VILLA rmse=76.3um rec=0.06 jumps=855 | RECTO rmse=29.1um rec=0.59 jumps=0
+  [PHerc0211_9um_w2 @ 90um] IN rmse=88.7um | VILLA rmse=87.1um rec=0.00 jumps=828 | RECTO rmse=30.8um rec=0.55 jumps=0
+
+=== NATURAL WRAP-DRIFT / STRETCHED-EDGE EVALUATION: PHerc1447_w062 (146,224,24,24) ===
+  [PHerc1447_natjump] raw_tifxyz        : deliv=1.0000 paper_cov=0.5717 jumps=0 emax=42.4um sde95=5.03
+  [PHerc1447_natjump] villa_scaled      : deliv=0.6342 paper_cov=0.6341 jumps=1358 emax=217.0um sde95=6.91
+  [PHerc1447_natjump] recto_snap_repair : deliv=1.0000 paper_cov=0.8018 jumps=0 emax=43.4um sde95=5.41
+
+=== AGGREGATE SHEET-SWITCH (58um) ACROSS 8 VOLS / 24 WINDOWS ===
+  corrupted_input : pocket_rmse= 56.1um whole_rmse=14.1um recovery=0.000 deliv=1.000 jumps= 3341 (0.0069) sde95=4.94
+  villa_scaled    : pocket_rmse= 51.2um whole_rmse=16.0um recovery=0.269 deliv=0.908 jumps=33771 (0.0746) sde95=11.25
+  recto_snap      : pocket_rmse= 14.5um whole_rmse= 6.9um recovery=0.831 deliv=1.000 jumps=   10 (0.0000) sde95=5.85
+
+=== AGGREGATE SHEET-SWITCH (90um) ACROSS 8 VOLS / 24 WINDOWS ===
+  corrupted_input : pocket_rmse= 87.6um whole_rmse=21.9um recovery=0.000 deliv=1.000 jumps= 5766 (0.0114) sde95=5.33
+  villa_scaled    : pocket_rmse= 88.3um whole_rmse=23.8um recovery=0.043 deliv=0.900 jumps=34302 (0.0765) sde95=11.36
+  recto_snap      : pocket_rmse= 13.2um whole_rmse= 6.8um recovery=0.852 deliv=1.000 jumps=    0 (0.0000) sde95=5.85
+
+CLEAN-SURFACE FALSE POSITIVES: 0/24 windows, vertex_rate=0.000000

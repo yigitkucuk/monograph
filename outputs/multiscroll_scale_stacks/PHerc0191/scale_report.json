@@ -1,0 +1,211 @@
+{
+  "scroll": "PHerc0191",
+  "volume_id": "20261223220531",
+  "voxel_um": 9.362,
+  "ct_zarr": "PHerc0191/volumes/20261223220531-9.362um-1.2m-113keV-vctomo-pag1000-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+  "crop_lo_xyz": [
+    2048,
+    4096,
+    6144
+  ],
+  "crop_hi_xyz": [
+    3072,
+    5120,
+    9984
+  ],
+  "crop_extent_mm": [
+    9.586688,
+    9.586688,
+    35.95008
+  ],
+  "xy_pick_mode": "hint_verified",
+  "xy_l4_stats": {
+    "l4_mean": 94.68302408854167,
+    "nonzero_min": 1.0,
+    "l4_std": 16.205427169799805,
+    "l4_grad": 62.21501922607422
+  },
+  "reserved_audit": {
+    "allowed": true,
+    "eligible_scroll": true,
+    "scroll": "PHerc0191",
+    "volume": "20261223220531",
+    "z0": 6144,
+    "z1": 9984,
+    "reserved_range": [
+      12669,
+      18989
+    ],
+    "orig_volume_id": "20250821151635",
+    "orig_z_shape": 18977,
+    "orig_reserved_start": 12651,
+    "purpose": "multiscroll_scale_v5",
+    "overlaps_reserved": false,
+    "ink_detection_performed": false
+  },
+  "overlaps_reserved": false,
+  "allowed": true,
+  "ink_detection_performed": false,
+  "n_slabs": 42,
+  "n_wraps": 11,
+  "total_unwrapped_area_cm2": 19.769305897602436,
+  "per_wrap_area_cm2": [
+    0.5575011671166148,
+    0.06463615897089037,
+    0.30568534935125014,
+    1.628379384126478,
+    1.5090264065554715,
+    2.1966218406399896,
+    2.114150927284841,
+    2.829432922742095,
+    3.284139369317494,
+    2.5707479467955716,
+    2.7089844247017414
+  ],
+  "paper_cov": 0.8241613479622131,
+  "per_wrap_paper_cov": [
+    0.808532249873032,
+    0.8896761133603239,
+    0.7552816901408451,
+    0.8052459907583582,
+    0.8414026057584044,
+    0.8831948291782087,
+    0.8659327925840092,
+    0.7996219281663516,
+    0.8184550646227833,
+    0.8240843507214206,
+    0.7743472124206069
+  ],
+  "min_sep_um": 2.6146687423156343,
+  "sde_p95_max": 1846.1660814517872,
+  "x": 0,
+  "j": 0,
+  "f": 0,
+  "jac": 0,
+  "wall_s": 189.0901319590048,
+  "peak_rss_mb": 1354.87488,
+  "layers": [
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0191/wrap_00_off+7.tifxyz",
+      "shape": [
+        225,
+        93
+      ],
+      "valid_vertices": 1969,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0191/wrap_01_off+10.tifxyz",
+      "shape": [
+        225,
+        369
+      ],
+      "valid_vertices": 988,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0191/wrap_02_off+11.tifxyz",
+      "shape": [
+        214,
+        364
+      ],
+      "valid_vertices": 2272,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0191/wrap_03_off+12.tifxyz",
+      "shape": [
+        168,
+        270
+      ],
+      "valid_vertices": 7358,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0191/wrap_04_off+13.tifxyz",
+      "shape": [
+        225,
+        233
+      ],
+      "valid_vertices": 6217,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0191/wrap_05_off+14.tifxyz",
+      "shape": [
+        226,
+        135
+      ],
+      "valid_vertices": 8664,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0191/wrap_06_off+15.tifxyz",
+      "shape": [
+        240,
+        236
+      ],
+      "valid_vertices": 8630,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0191/wrap_07_off+16.tifxyz",
+      "shape": [
+        240,
+        276
+      ],
+      "valid_vertices": 12167,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0191/wrap_08_off+17.tifxyz",
+      "shape": [
+        226,
+        245
+      ],
+      "valid_vertices": 13308,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0191/wrap_09_off+18.tifxyz",
+      "shape": [
+        240,
+        191
+      ],
+      "valid_vertices": 10812,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0191/wrap_10_off+19.tifxyz",
+      "shape": [
+        240,
+        193
+      ],
+      "valid_vertices": 11336,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    }
+  ],
+  "all_roundtrip_ok": true
+}

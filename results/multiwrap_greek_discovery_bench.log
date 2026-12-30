@@ -1,0 +1,33 @@
+
+=== MULTI-WRAP 1-CLICK GREEK DISCOVERY [1/3]: KISPOT_20231012184424 (ΚΙCΠ / ΡΗΤΟ) seed_L2=[4317.73, 5084.81, 14284.26] ===
+  [stage 1/3] grow_sheet_wavefront done: valid=3249/3249 cov=nan j=0 f=0 t=7.4s
+  [stage 2/3] foliate_windings done: offsets=[-1, 0, 1] pitch_med=250.3um t=12.2s
+  [stage 3/3] autofocus_recto_surface x3 done: t=0.2s
+  Foliated 3 wraps (pitch_med=250.3um) sep=63.6/225.6um cross=0 j=0 flips=0 t=grow:7.4s + fol:12.2s + af:0.2s
+  wrap_m1 : paper=0.787 s0(mean=21.06, p95=199.6, p99=248.7, max=252.0, >128=0.0750) slab(p95=242.1, >128=0.1269) | contrast_s0=2.8x/13.0x
+  wrap_0  : paper=0.858 s0(mean=13.90, p95=116.6, p99=244.9, max=251.9, >128=0.0480) slab(p95=222.6, >128=0.0837) | contrast_s0=2.2x/12.9x
+  wrap_p1 : paper=0.748 s0(mean= 9.44, p95= 31.8, p99=240.3, max=253.0, >128=0.0295) slab(p95=125.9, >128=0.0495) | contrast_s0=1.9x/11.5x
+  mid_m05 : paper=0.416 s0(mean= 7.54, p95= 15.3, p99=212.1, max=252.0, >128=0.0218) [AIR]
+  mid_p05 : paper=0.374 s0(mean= 5.02, p95=  2.8, p99=163.1, max=252.9, >128=0.0126) [AIR]
+
+=== MULTI-WRAP 1-CLICK GREEK DISCOVERY [2/3]: THHP_20231106155351 (ΘΗΠ) seed_L2=[4128.1, 3792.0, 11371.74] ===
+  [stage 1/3] grow_sheet_wavefront done: valid=3249/3249 cov=nan j=0 f=0 t=7.4s
+  [stage 2/3] foliate_windings done: offsets=[-1, 0, 1] pitch_med=249.4um t=16.2s
+  [stage 3/3] autofocus_recto_surface x3 done: t=0.2s
+  Foliated 3 wraps (pitch_med=249.4um) sep=5.2/218.8um cross=0 j=0 flips=0 t=grow:7.4s + fol:16.2s + af:0.2s
+  wrap_m1 : paper=0.781 s0(mean= 7.14, p95=  6.5, p99=213.5, max=252.0, >128=0.0193) slab(p95= 60.8, >128=0.0384) | contrast_s0=0.8x/0.3x
+  wrap_0  : paper=0.902 s0(mean=14.79, p95=117.6, p99=240.2, max=251.7, >128=0.0475) slab(p95=214.8, >128=0.0902) | contrast_s0=1.4x/2.5x
+  wrap_p1 : paper=0.715 s0(mean= 8.34, p95= 17.1, p99=218.2, max=250.5, >128=0.0232) slab(p95=104.5, >128=0.0461) | contrast_s0=0.7x/0.2x
+  mid_m05 : paper=0.527 s0(mean= 8.54, p95= 19.3, p99=216.8, max=251.8, >128=0.0236) [AIR]
+  mid_p05 : paper=0.462 s0(mean=11.96, p95= 74.3, p99=237.4, max=251.1, >128=0.0369) [AIR]
+
+=== MULTI-WRAP 1-CLICK GREEK DISCOVERY [3/3]: NTOY_20231210121321 (ΝΤΟΥ) seed_L2=[3866.3, 6055.8, 17520.0] ===
+  [stage 1/3] grow_sheet_wavefront done: valid=3245/3249 cov=nan j=0 f=0 t=8.3s
+  [stage 2/3] foliate_windings done: offsets=[-1, 0, 1] pitch_med=250.8um t=10.1s
+  [stage 3/3] autofocus_recto_surface x3 done: t=0.3s
+  Foliated 3 wraps (pitch_med=250.8um) sep=18.9/229.8um cross=0 j=0 flips=0 t=grow:8.3s + fol:10.1s + af:0.3s
+  wrap_m1 : paper=0.672 s0(mean= 8.72, p95= 26.4, p99=224.9, max=252.2, >128=0.0259) slab(p95=128.3, >128=0.0501) | contrast_s0=1.1x/1.7x
+  wrap_0  : paper=0.760 s0(mean=22.68, p95=207.6, p99=248.4, max=251.8, >128=0.0812) slab(p95=240.7, >128=0.1315) | contrast_s0=3.8x/22.2x
+  wrap_p1 : paper=0.682 s0(mean= 8.89, p95= 30.0, p99=220.6, max=251.7, >128=0.0267) slab(p95=126.8, >128=0.0497) | contrast_s0=2.2x/10.8x
+  mid_m05 : paper=0.320 s0(mean= 7.87, p95= 15.9, p99=210.0, max=251.2, >128=0.0225) [AIR]
+  mid_p05 : paper=0.305 s0(mean= 4.11, p95=  2.8, p99= 96.5, max=249.9, >128=0.0083) [AIR]

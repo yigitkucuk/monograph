@@ -1,0 +1,2271 @@
+{
+  "schema": "scrollfoliate_v6p2_significance_summary",
+  "generated_utc": "2026-12-30T17:46:43Z",
+  "method": {
+    "paired_test": "scipy.stats.wilcoxon(alternative='two-sided', zero_method='wilcox', method='exact')",
+    "bootstrap_resamples": 10000,
+    "bootstrap_ci": "percentile [2.5, 97.5] on mean paired delta (after - before)",
+    "seed": 20261229,
+    "effect_size": "paired Cohen's d_z = mean(delta) / sd(delta, ddof=1)"
+  },
+  "human_parity_6col": {
+    "source_json": "results/human_parity_v62_summary.json",
+    "schema": "scrollfoliate_v6p2_human_parity_summary",
+    "generated_utc": "2026-12-29T10:04:58Z",
+    "scroll": "PHercParis4",
+    "eligible_grand_prize": false,
+    "n_regions": 6,
+    "region_ids": [
+      "KISPOT_20231012184424",
+      "THHP_20231106155351",
+      "NTOY_20231210121321",
+      "PO_20230702185753",
+      "TH_20231016151002",
+      "AT_20231031143852"
+    ],
+    "min_possible_exact_two_sided_p_n6": 0.03125,
+    "source_wilcoxon_crosscheck": {
+      "stage2_l1_vs_pub_pr_auc_match": true,
+      "stage2_l1_vs_pub_dice_match": true,
+      "stage2_l1_vs_pub_stroke_ink_match": true,
+      "stage2_l1_vs_v4_pr_auc_match": true,
+      "stage2_l1_vs_v4_dice_match": true,
+      "stage2_l1_vs_v4_dist_um_match": true
+    },
+    "all_crosschecks_passed": true,
+    "comparisons": {
+      "stage2_l1_vs_published_human_mesh": {
+        "pr_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.618808,
+          "mean_after": 0.670485,
+          "mean_delta": 0.051677,
+          "median_delta": 0.056265,
+          "sd_delta": 0.030781,
+          "cohen_dz": 1.6788,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.028808,
+            0.073568
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "roc_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.741245,
+          "mean_after": 0.80186,
+          "mean_delta": 0.060615,
+          "median_delta": 0.060475,
+          "sd_delta": 0.027854,
+          "cohen_dz": 2.1761,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.041147,
+            0.079488
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "dice": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.502828,
+          "mean_after": 0.583552,
+          "mean_delta": 0.080723,
+          "median_delta": 0.08541,
+          "sd_delta": 0.056811,
+          "cohen_dz": 1.4209,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.039897,
+            0.121103
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "iou": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.337977,
+          "mean_after": 0.415428,
+          "mean_delta": 0.077452,
+          "median_delta": 0.08478,
+          "sd_delta": 0.055492,
+          "cohen_dz": 1.3957,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.036087,
+            0.1168
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "stroke_ink": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 60.933333,
+          "mean_after": 85.922333,
+          "mean_delta": 24.989,
+          "median_delta": 25.259,
+          "sd_delta": 14.298624,
+          "cohen_dz": 1.7477,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            14.6335,
+            35.298
+          ],
+          "bootstrap_resamples": 10000
+        }
+      },
+      "stage2_l1_vs_v4_l1_refined": {
+        "pr_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.554214,
+          "mean_after": 0.670485,
+          "mean_delta": 0.116271,
+          "median_delta": 0.106802,
+          "sd_delta": 0.047402,
+          "cohen_dz": 2.4529,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.085373,
+            0.154671
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "roc_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.692963,
+          "mean_after": 0.80186,
+          "mean_delta": 0.108897,
+          "median_delta": 0.106471,
+          "sd_delta": 0.043861,
+          "cohen_dz": 2.4828,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.076799,
+            0.141007
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "dice": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.464602,
+          "mean_after": 0.583552,
+          "mean_delta": 0.11895,
+          "median_delta": 0.122616,
+          "sd_delta": 0.051347,
+          "cohen_dz": 2.3166,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.081704,
+            0.15543
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "iou": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.305029,
+          "mean_after": 0.415428,
+          "mean_delta": 0.110399,
+          "median_delta": 0.113513,
+          "sd_delta": 0.046191,
+          "cohen_dz": 2.3901,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.0742,
+            0.142467
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "stroke_ink": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 62.767224,
+          "mean_after": 85.922333,
+          "mean_delta": 23.155109,
+          "median_delta": 27.329448,
+          "sd_delta": 10.893727,
+          "cohen_dz": 2.1255,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            14.312047,
+            30.195293
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "mean_dist_um": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": false,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 45.542238,
+          "mean_after": 25.596667,
+          "mean_delta": -19.945571,
+          "median_delta": -19.68354,
+          "sd_delta": 7.192773,
+          "cohen_dz": -2.773,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -24.843479,
+            -14.614545
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "coverage": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 5,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 0.84837,
+          "mean_after": 0.976383,
+          "mean_delta": 0.128014,
+          "median_delta": 0.156177,
+          "sd_delta": 0.109504,
+          "cohen_dz": 1.169,
+          "wilcoxon_w": 1.0,
+          "wilcoxon_p_two_sided": 0.0625,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.038523,
+            0.193501
+          ],
+          "bootstrap_resamples": 10000
+        }
+      },
+      "stage2_l1_vs_stage1_m7_l1": {
+        "pr_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.626432,
+          "mean_after": 0.670485,
+          "mean_delta": 0.044053,
+          "median_delta": 0.04902,
+          "sd_delta": 0.024552,
+          "cohen_dz": 1.7943,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.025697,
+            0.061283
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "roc_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.756737,
+          "mean_after": 0.80186,
+          "mean_delta": 0.045123,
+          "median_delta": 0.0517,
+          "sd_delta": 0.01825,
+          "cohen_dz": 2.4726,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.031169,
+            0.05757
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "dice": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.517828,
+          "mean_after": 0.583552,
+          "mean_delta": 0.065723,
+          "median_delta": 0.0633,
+          "sd_delta": 0.025216,
+          "cohen_dz": 2.6064,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.048733,
+            0.083863
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "iou": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.351273,
+          "mean_after": 0.415428,
+          "mean_delta": 0.064155,
+          "median_delta": 0.05963,
+          "sd_delta": 0.028165,
+          "cohen_dz": 2.2778,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.044672,
+            0.084455
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "stroke_ink": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 63.043833,
+          "mean_after": 85.922333,
+          "mean_delta": 22.8785,
+          "median_delta": 23.8995,
+          "sd_delta": 8.403685,
+          "cohen_dz": 2.7224,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            16.653333,
+            28.514
+          ],
+          "bootstrap_resamples": 10000
+        }
+      },
+      "stage1_m7_l1_vs_published_human_mesh": {
+        "pr_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 3,
+          "losses": 3,
+          "ties": 0,
+          "mean_before": 0.618808,
+          "mean_after": 0.626432,
+          "mean_delta": 0.007623,
+          "median_delta": 0.00541,
+          "sd_delta": 0.031235,
+          "cohen_dz": 0.2441,
+          "wilcoxon_w": 10.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -0.01371,
+            0.031423
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "roc_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 4,
+          "losses": 2,
+          "ties": 0,
+          "mean_before": 0.741245,
+          "mean_after": 0.756737,
+          "mean_delta": 0.015492,
+          "median_delta": 0.017955,
+          "sd_delta": 0.027563,
+          "cohen_dz": 0.5621,
+          "wilcoxon_w": 4.0,
+          "wilcoxon_p_two_sided": 0.21875,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -0.002968,
+            0.036522
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "dice": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 3,
+          "losses": 3,
+          "ties": 0,
+          "mean_before": 0.502828,
+          "mean_after": 0.517828,
+          "mean_delta": 0.015,
+          "median_delta": -3e-05,
+          "sd_delta": 0.049823,
+          "cohen_dz": 0.3011,
+          "wilcoxon_w": 9.0,
+          "wilcoxon_p_two_sided": 0.84375,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -0.017277,
+            0.0533
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "iou": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 3,
+          "losses": 3,
+          "ties": 0,
+          "mean_before": 0.337977,
+          "mean_after": 0.351273,
+          "mean_delta": 0.013297,
+          "median_delta": 0.000835,
+          "sd_delta": 0.044772,
+          "cohen_dz": 0.297,
+          "wilcoxon_w": 8.0,
+          "wilcoxon_p_two_sided": 0.6875,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -0.016823,
+            0.048228
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "stroke_ink": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 2,
+          "losses": 4,
+          "ties": 0,
+          "mean_before": 60.933333,
+          "mean_after": 63.043833,
+          "mean_delta": 2.1105,
+          "median_delta": -1.2155,
+          "sd_delta": 9.431114,
+          "cohen_dz": 0.2238,
+          "wilcoxon_w": 10.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -4.087667,
+            9.568333
+          ],
+          "bootstrap_resamples": 10000
+        }
+      },
+      "stage1_m7_l1_vs_v4_l1_refined": {
+        "pr_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.554214,
+          "mean_after": 0.626432,
+          "mean_delta": 0.072218,
+          "median_delta": 0.076247,
+          "sd_delta": 0.039971,
+          "cohen_dz": 1.8067,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.042472,
+            0.100346
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "roc_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 5,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 0.692963,
+          "mean_after": 0.756737,
+          "mean_delta": 0.063773,
+          "median_delta": 0.067156,
+          "sd_delta": 0.039825,
+          "cohen_dz": 1.6014,
+          "wilcoxon_w": 1.0,
+          "wilcoxon_p_two_sided": 0.0625,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.033301,
+            0.0905
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "dice": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 5,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 0.464602,
+          "mean_after": 0.517828,
+          "mean_delta": 0.053226,
+          "median_delta": 0.066811,
+          "sd_delta": 0.047744,
+          "cohen_dz": 1.1148,
+          "wilcoxon_w": 2.0,
+          "wilcoxon_p_two_sided": 0.09375,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.017819,
+            0.086721
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "iou": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 5,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 0.305029,
+          "mean_after": 0.351273,
+          "mean_delta": 0.046244,
+          "median_delta": 0.060874,
+          "sd_delta": 0.041242,
+          "cohen_dz": 1.1213,
+          "wilcoxon_w": 2.0,
+          "wilcoxon_p_two_sided": 0.09375,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.015657,
+            0.075087
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "stroke_ink": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 4,
+          "losses": 2,
+          "ties": 0,
+          "mean_before": 62.767224,
+          "mean_after": 63.043833,
+          "mean_delta": 0.276609,
+          "median_delta": 1.60986,
+          "sd_delta": 10.190367,
+          "cohen_dz": 0.0271,
+          "wilcoxon_w": 9.0,
+          "wilcoxon_p_two_sided": 0.84375,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -7.556765,
+            7.183342
+          ],
+          "bootstrap_resamples": 10000
+        }
+      },
+      "stage2_l2_s0_vs_published_human_mesh": {
+        "pr_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 5,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 0.662118,
+          "mean_after": 0.694132,
+          "mean_delta": 0.032013,
+          "median_delta": 0.041585,
+          "sd_delta": 0.024988,
+          "cohen_dz": 1.2812,
+          "wilcoxon_w": 1.0,
+          "wilcoxon_p_two_sided": 0.0625,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.01338,
+            0.049305
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "roc_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.782627,
+          "mean_after": 0.818662,
+          "mean_delta": 0.036035,
+          "median_delta": 0.036265,
+          "sd_delta": 0.024637,
+          "cohen_dz": 1.4627,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.018285,
+            0.05393
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "dice": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 5,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 0.560312,
+          "mean_after": 0.617967,
+          "mean_delta": 0.057655,
+          "median_delta": 0.062065,
+          "sd_delta": 0.052543,
+          "cohen_dz": 1.0973,
+          "wilcoxon_w": 2.0,
+          "wilcoxon_p_two_sided": 0.09375,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.019888,
+            0.095422
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "iou": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 5,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 0.391565,
+          "mean_after": 0.450875,
+          "mean_delta": 0.05931,
+          "median_delta": 0.065965,
+          "sd_delta": 0.054346,
+          "cohen_dz": 1.0913,
+          "wilcoxon_w": 2.0,
+          "wilcoxon_p_two_sided": 0.09375,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.019452,
+            0.098032
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "stroke_ink": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 6,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 60.455167,
+          "mean_after": 83.6825,
+          "mean_delta": 23.227333,
+          "median_delta": 23.62,
+          "sd_delta": 13.706144,
+          "cohen_dz": 1.6947,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.03125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            13.246333,
+            33.194167
+          ],
+          "bootstrap_resamples": 10000
+        }
+      },
+      "stage2_l2_slab18um_vs_published_human_mesh": {
+        "pr_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 4,
+          "losses": 2,
+          "ties": 0,
+          "mean_before": 0.749965,
+          "mean_after": 0.75472,
+          "mean_delta": 0.004755,
+          "median_delta": 0.009925,
+          "sd_delta": 0.026631,
+          "cohen_dz": 0.1785,
+          "wilcoxon_w": 7.0,
+          "wilcoxon_p_two_sided": 0.5625,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -0.016767,
+            0.021642
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "roc_auc": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 5,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 0.848508,
+          "mean_after": 0.855465,
+          "mean_delta": 0.006957,
+          "median_delta": 0.006215,
+          "sd_delta": 0.020905,
+          "cohen_dz": 0.3328,
+          "wilcoxon_w": 6.0,
+          "wilcoxon_p_two_sided": 0.4375,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -0.008555,
+            0.020608
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "dice": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 4,
+          "losses": 2,
+          "ties": 0,
+          "mean_before": 0.691168,
+          "mean_after": 0.70361,
+          "mean_delta": 0.012442,
+          "median_delta": 0.01111,
+          "sd_delta": 0.032598,
+          "cohen_dz": 0.3817,
+          "wilcoxon_w": 5.0,
+          "wilcoxon_p_two_sided": 0.3125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -0.011038,
+            0.03544
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "iou": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 4,
+          "losses": 2,
+          "ties": 0,
+          "mean_before": 0.530238,
+          "mean_after": 0.546353,
+          "mean_delta": 0.016115,
+          "median_delta": 0.01329,
+          "sd_delta": 0.03736,
+          "cohen_dz": 0.4313,
+          "wilcoxon_w": 5.0,
+          "wilcoxon_p_two_sided": 0.3125,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -0.010718,
+            0.042713
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "stroke_ink": {
+          "n": 6,
+          "n_nonzero_diffs": 6,
+          "higher_is_better": true,
+          "wins": 5,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 110.206833,
+          "mean_after": 121.052,
+          "mean_delta": 10.845167,
+          "median_delta": 7.918,
+          "sd_delta": 11.744049,
+          "cohen_dz": 0.9235,
+          "wilcoxon_w": 2.0,
+          "wilcoxon_p_two_sided": 0.09375,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            2.6134,
+            19.8755
+          ],
+          "bootstrap_resamples": 10000
+        }
+      }
+    },
+    "note": "With n=6 paired Greek columns and zero ties, 2/2^6 = 0.03125 is the minimum attainable exact two-sided Wilcoxon signed-rank p-value (6/6 directional agreement)."
+  },
+  "external_refiner_ab": {
+    "spirafolia_source_json": "results/external_refiner_spirafolia_v62_summary.json",
+    "spirafolia_generated_utc": "2026-12-29T10:11:06Z",
+    "spirafolia_0p5p0": {
+      "phercparis4_z13824_14592": {
+        "n_units": 12,
+        "scrolls": [
+          "PHercParis4"
+        ],
+        "tools": [
+          "spirafolia_0.5.0"
+        ],
+        "mean_valid_retention_pct": 99.106,
+        "total_f_smooth_before": 97,
+        "total_f_smooth_after": 0,
+        "total_collisions_before": 0,
+        "total_collisions_after": 0,
+        "metrics": {
+          "ct_paper_cov": {
+            "n": 12,
+            "n_nonzero_diffs": 12,
+            "higher_is_better": true,
+            "wins": 12,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 0.669192,
+            "mean_after": 0.960125,
+            "mean_delta": 0.290933,
+            "median_delta": 0.2937,
+            "sd_delta": 0.014883,
+            "cohen_dz": 19.5477,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.00048828125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              0.282375,
+              0.298517
+            ],
+            "bootstrap_resamples": 10000,
+            "mean_delta_pp": 29.0933,
+            "bootstrap_ci95_mean_delta_pp": [
+              28.2375,
+              29.8517
+            ]
+          },
+          "ct_mean": {
+            "n": 12,
+            "n_nonzero_diffs": 12,
+            "higher_is_better": true,
+            "wins": 12,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 91.113333,
+            "mean_after": 113.245833,
+            "mean_delta": 22.1325,
+            "median_delta": 22.145,
+            "sd_delta": 1.053963,
+            "cohen_dz": 20.9993,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.00048828125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              21.570833,
+              22.703333
+            ],
+            "bootstrap_resamples": 10000
+          },
+          "halo_ghost_count": {
+            "n": 12,
+            "n_nonzero_diffs": 12,
+            "higher_is_better": false,
+            "wins": 12,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 4174.416667,
+            "mean_after": 395.666667,
+            "mean_delta": -3778.75,
+            "median_delta": -4009.0,
+            "sd_delta": 1427.616585,
+            "cohen_dz": -2.6469,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.00048828125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -4539.591667,
+              -3011.070833
+            ],
+            "bootstrap_resamples": 10000
+          },
+          "halo_ghost_frac": {
+            "n": 12,
+            "n_nonzero_diffs": 12,
+            "higher_is_better": false,
+            "wins": 12,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 0.207653,
+            "mean_after": 0.019387,
+            "mean_delta": -0.188266,
+            "median_delta": -0.187585,
+            "sd_delta": 0.017366,
+            "cohen_dz": -10.8412,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.00048828125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -0.197727,
+              -0.178797
+            ],
+            "bootstrap_resamples": 10000,
+            "mean_delta_pp": -18.8266,
+            "bootstrap_ci95_mean_delta_pp": [
+              -19.7727,
+              -17.8797
+            ]
+          },
+          "f_smooth": {
+            "n": 12,
+            "n_nonzero_diffs": 8,
+            "higher_is_better": false,
+            "wins": 8,
+            "losses": 0,
+            "ties": 4,
+            "mean_before": 8.083333,
+            "mean_after": 0.0,
+            "mean_delta": -8.083333,
+            "median_delta": -7.0,
+            "sd_delta": 8.404094,
+            "cohen_dz": -0.9618,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.0078125,
+            "wilcoxon_method": "auto_approx",
+            "bootstrap_ci95_mean_delta": [
+              -12.833333,
+              -3.75
+            ],
+            "bootstrap_resamples": 10000
+          }
+        }
+      },
+      "pherc0139_z4864_5888": {
+        "n_units": 10,
+        "scrolls": [
+          "PHerc0139"
+        ],
+        "tools": [
+          "spirafolia_0.5.0"
+        ],
+        "mean_valid_retention_pct": 99.446,
+        "total_f_smooth_before": 6,
+        "total_f_smooth_after": 0,
+        "total_collisions_before": 0,
+        "total_collisions_after": 0,
+        "metrics": {
+          "ct_paper_cov": {
+            "n": 10,
+            "n_nonzero_diffs": 10,
+            "higher_is_better": true,
+            "wins": 10,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 0.60483,
+            "mean_after": 0.87059,
+            "mean_delta": 0.26576,
+            "median_delta": 0.26555,
+            "sd_delta": 0.024728,
+            "cohen_dz": 10.7471,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.001953125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              0.25127,
+              0.28012
+            ],
+            "bootstrap_resamples": 10000,
+            "mean_delta_pp": 26.576,
+            "bootstrap_ci95_mean_delta_pp": [
+              25.127,
+              28.012
+            ]
+          },
+          "ct_mean": {
+            "n": 10,
+            "n_nonzero_diffs": 10,
+            "higher_is_better": true,
+            "wins": 10,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 97.618,
+            "mean_after": 125.162,
+            "mean_delta": 27.544,
+            "median_delta": 28.02,
+            "sd_delta": 1.763382,
+            "cohen_dz": 15.62,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.001953125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              26.48495,
+              28.557
+            ],
+            "bootstrap_resamples": 10000
+          },
+          "halo_ghost_count": {
+            "n": 10,
+            "n_nonzero_diffs": 10,
+            "higher_is_better": false,
+            "wins": 10,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 5150.7,
+            "mean_after": 368.4,
+            "mean_delta": -4782.3,
+            "median_delta": -4890.0,
+            "sd_delta": 658.436372,
+            "cohen_dz": -7.2631,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.001953125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -5173.705,
+              -4408.1825
+            ],
+            "bootstrap_resamples": 10000
+          },
+          "halo_ghost_frac": {
+            "n": 10,
+            "n_nonzero_diffs": 10,
+            "higher_is_better": false,
+            "wins": 10,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 0.237458,
+            "mean_after": 0.017142,
+            "mean_delta": -0.220316,
+            "median_delta": -0.219146,
+            "sd_delta": 0.031478,
+            "cohen_dz": -6.9992,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.001953125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -0.239182,
+              -0.202389
+            ],
+            "bootstrap_resamples": 10000,
+            "mean_delta_pp": -22.0316,
+            "bootstrap_ci95_mean_delta_pp": [
+              -23.9182,
+              -20.2389
+            ]
+          },
+          "f_smooth": {
+            "n": 10,
+            "n_nonzero_diffs": 3,
+            "higher_is_better": false,
+            "wins": 3,
+            "losses": 0,
+            "ties": 7,
+            "mean_before": 0.6,
+            "mean_after": 0.0,
+            "mean_delta": -0.6,
+            "median_delta": 0.0,
+            "sd_delta": 1.074968,
+            "cohen_dz": -0.5582,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.25,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -1.3,
+              0.0
+            ],
+            "bootstrap_resamples": 10000
+          }
+        }
+      },
+      "pooled_22turns_2scrolls": {
+        "n_units": 22,
+        "scrolls": [
+          "PHerc0139",
+          "PHercParis4"
+        ],
+        "tools": [
+          "spirafolia_0.5.0"
+        ],
+        "mean_valid_retention_pct": 99.26,
+        "total_f_smooth_before": 103,
+        "total_f_smooth_after": 0,
+        "total_collisions_before": 0,
+        "total_collisions_after": 0,
+        "metrics": {
+          "ct_paper_cov": {
+            "n": 22,
+            "n_nonzero_diffs": 22,
+            "higher_is_better": true,
+            "wins": 22,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 0.639936,
+            "mean_after": 0.919427,
+            "mean_delta": 0.279491,
+            "median_delta": 0.2838,
+            "sd_delta": 0.023296,
+            "cohen_dz": 11.9975,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 4.76837158203125e-07,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              0.269659,
+              0.288791
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              0.271654,
+              0.287236
+            ],
+            "n_strata": 2,
+            "mean_delta_pp": 27.9491,
+            "bootstrap_ci95_mean_delta_pp": [
+              26.9659,
+              28.8791
+            ]
+          },
+          "ct_mean": {
+            "n": 22,
+            "n_nonzero_diffs": 22,
+            "higher_is_better": true,
+            "wins": 22,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 94.07,
+            "mean_after": 118.662273,
+            "mean_delta": 24.592273,
+            "median_delta": 23.725,
+            "sd_delta": 3.085585,
+            "cohen_dz": 7.9701,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 4.76837158203125e-07,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              23.345864,
+              25.870932
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              24.028159,
+              25.148636
+            ],
+            "n_strata": 2
+          },
+          "halo_ghost_count": {
+            "n": 22,
+            "n_nonzero_diffs": 22,
+            "higher_is_better": false,
+            "wins": 22,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 4618.181818,
+            "mean_after": 383.272727,
+            "mean_delta": -4234.909091,
+            "median_delta": -4599.0,
+            "sd_delta": 1230.837265,
+            "cohen_dz": -3.4407,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 4.76837158203125e-07,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -4719.964773,
+              -3714.484091
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              -4690.965909,
+              -3778.863636
+            ],
+            "n_strata": 2
+          },
+          "halo_ghost_frac": {
+            "n": 22,
+            "n_nonzero_diffs": 22,
+            "higher_is_better": false,
+            "wins": 22,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 0.221201,
+            "mean_after": 0.018367,
+            "mean_delta": -0.202834,
+            "median_delta": -0.196929,
+            "sd_delta": 0.029145,
+            "cohen_dz": -6.9595,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 4.76837158203125e-07,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -0.214968,
+              -0.191485
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              -0.212546,
+              -0.193033
+            ],
+            "n_strata": 2,
+            "mean_delta_pp": -20.2834,
+            "bootstrap_ci95_mean_delta_pp": [
+              -21.4968,
+              -19.1485
+            ]
+          },
+          "f_smooth": {
+            "n": 22,
+            "n_nonzero_diffs": 11,
+            "higher_is_better": false,
+            "wins": 11,
+            "losses": 0,
+            "ties": 11,
+            "mean_before": 4.681818,
+            "mean_after": 0.0,
+            "mean_delta": -4.681818,
+            "median_delta": -0.5,
+            "sd_delta": 7.213653,
+            "cohen_dz": -0.649,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.0033144529966970047,
+            "wilcoxon_method": "auto_approx",
+            "bootstrap_ci95_mean_delta": [
+              -7.863636,
+              -1.953409
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              -7.318182,
+              -2.318182
+            ],
+            "n_strata": 2
+          }
+        }
+      }
+    },
+    "spirafolia_phercparis4_ink3d_status": {
+      "status": "no_ink_near_turns",
+      "box_l2_zyx": [
+        14112,
+        14304,
+        3754,
+        4778,
+        3795,
+        4819
+      ],
+      "n_ink_box": 4215319
+    },
+    "sheetwalk_source_json": "results/community_h2h_summary.json",
+    "sheetwalk_1p1p0": {
+      "phercparis4_w030_w038": {
+        "n_units": 9,
+        "scrolls": [
+          "PHercParis4"
+        ],
+        "tools": [
+          "sheetwalk_1.1.0"
+        ],
+        "mean_valid_retention_pct": 97.154,
+        "total_f_smooth_before": 0,
+        "total_f_smooth_after": 0,
+        "total_collisions_before": 0,
+        "total_collisions_after": 0,
+        "metrics": {
+          "ct_paper_cov": {
+            "n": 9,
+            "n_nonzero_diffs": 9,
+            "higher_is_better": true,
+            "wins": 9,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 0.522684,
+            "mean_after": 0.670236,
+            "mean_delta": 0.147552,
+            "median_delta": 0.149859,
+            "sd_delta": 0.017007,
+            "cohen_dz": 8.6761,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.00390625,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              0.137257,
+              0.157751
+            ],
+            "bootstrap_resamples": 10000,
+            "mean_delta_pp": 14.7552,
+            "bootstrap_ci95_mean_delta_pp": [
+              13.7257,
+              15.7751
+            ]
+          },
+          "ct_mean": {
+            "n": 9,
+            "n_nonzero_diffs": 9,
+            "higher_is_better": true,
+            "wins": 9,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 76.605078,
+            "mean_after": 87.840614,
+            "mean_delta": 11.235536,
+            "median_delta": 11.554352,
+            "sd_delta": 1.509783,
+            "cohen_dz": 7.4418,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.00390625,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              10.311493,
+              12.174125
+            ],
+            "bootstrap_resamples": 10000
+          },
+          "halo_ghost_count": {
+            "n": 9,
+            "n_nonzero_diffs": 9,
+            "higher_is_better": false,
+            "wins": 9,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 375.555556,
+            "mean_after": 206.0,
+            "mean_delta": -169.555556,
+            "median_delta": -231.0,
+            "sd_delta": 91.653029,
+            "cohen_dz": -1.85,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.00390625,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -222.111111,
+              -110.333333
+            ],
+            "bootstrap_resamples": 10000
+          },
+          "halo_ghost_frac": {
+            "n": 9,
+            "n_nonzero_diffs": 9,
+            "higher_is_better": false,
+            "wins": 9,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 0.340635,
+            "mean_after": 0.194697,
+            "mean_delta": -0.145938,
+            "median_delta": -0.148527,
+            "sd_delta": 0.014852,
+            "cohen_dz": -9.8262,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.00390625,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -0.155033,
+              -0.137118
+            ],
+            "bootstrap_resamples": 10000,
+            "mean_delta_pp": -14.5938,
+            "bootstrap_ci95_mean_delta_pp": [
+              -15.5033,
+              -13.7118
+            ]
+          },
+          "f_smooth": {
+            "n": 9,
+            "n_nonzero_diffs": 0,
+            "higher_is_better": false,
+            "wins": 0,
+            "losses": 0,
+            "ties": 9,
+            "mean_before": 0.0,
+            "mean_after": 0.0,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "sd_delta": 0.0,
+            "cohen_dz": null,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 1.0,
+            "wilcoxon_method": "all_zero_diffs",
+            "bootstrap_ci95_mean_delta": [
+              0.0,
+              0.0
+            ],
+            "bootstrap_resamples": 10000
+          },
+          "sde_median": {
+            "n": 9,
+            "n_nonzero_diffs": 9,
+            "higher_is_better": false,
+            "wins": 5,
+            "losses": 4,
+            "ties": 0,
+            "mean_before": 4.005706,
+            "mean_after": 4.005433,
+            "mean_delta": -0.000273,
+            "median_delta": -3.1e-05,
+            "sd_delta": 0.000729,
+            "cohen_dz": -0.3748,
+            "wilcoxon_w": 17.0,
+            "wilcoxon_p_two_sided": 0.5703125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -0.000778,
+              0.00013
+            ],
+            "bootstrap_resamples": 10000
+          },
+          "sde_p95": {
+            "n": 9,
+            "n_nonzero_diffs": 9,
+            "higher_is_better": false,
+            "wins": 9,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 4.039622,
+            "mean_after": 4.036618,
+            "mean_delta": -0.003004,
+            "median_delta": -0.00221,
+            "sd_delta": 0.005159,
+            "cohen_dz": -0.5823,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.00390625,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -0.006597,
+              -0.000818
+            ],
+            "bootstrap_resamples": 10000
+          },
+          "stretch_gt10_frac": {
+            "n": 9,
+            "n_nonzero_diffs": 8,
+            "higher_is_better": false,
+            "wins": 6,
+            "losses": 2,
+            "ties": 1,
+            "mean_before": 0.012242,
+            "mean_after": 0.010708,
+            "mean_delta": -0.001534,
+            "median_delta": -0.000567,
+            "sd_delta": 0.002734,
+            "cohen_dz": -0.5612,
+            "wilcoxon_w": 6.0,
+            "wilcoxon_p_two_sided": 0.109375,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -0.00343,
+              -0.000145
+            ],
+            "bootstrap_resamples": 10000
+          }
+        }
+      },
+      "pooled_10windings_2scrolls": {
+        "n_units": 10,
+        "scrolls": [
+          "PHerc0139",
+          "PHercParis4"
+        ],
+        "tools": [
+          "sheetwalk_1.1.0"
+        ],
+        "mean_valid_retention_pct": 96.907,
+        "total_f_smooth_before": 0,
+        "total_f_smooth_after": 0,
+        "total_collisions_before": 0,
+        "total_collisions_after": 0,
+        "metrics": {
+          "ct_paper_cov": {
+            "n": 10,
+            "n_nonzero_diffs": 10,
+            "higher_is_better": true,
+            "wins": 10,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 0.526799,
+            "mean_after": 0.678493,
+            "mean_delta": 0.151695,
+            "median_delta": 0.152314,
+            "sd_delta": 0.020705,
+            "cohen_dz": 7.3263,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.001953125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              0.139722,
+              0.164194
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              0.142429,
+              0.160724
+            ],
+            "n_strata": 2,
+            "mean_delta_pp": 15.1695,
+            "bootstrap_ci95_mean_delta_pp": [
+              13.9722,
+              16.4194
+            ]
+          },
+          "ct_mean": {
+            "n": 10,
+            "n_nonzero_diffs": 10,
+            "higher_is_better": true,
+            "wins": 10,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 79.520102,
+            "mean_after": 91.497002,
+            "mean_delta": 11.9769,
+            "median_delta": 11.690891,
+            "sd_delta": 2.742696,
+            "cohen_dz": 4.3668,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.001953125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              10.570826,
+              13.741359
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              11.16255,
+              12.813958
+            ],
+            "n_strata": 2
+          },
+          "halo_ghost_count": {
+            "n": 10,
+            "n_nonzero_diffs": 10,
+            "higher_is_better": false,
+            "wins": 10,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 340.4,
+            "mean_after": 186.8,
+            "mean_delta": -153.6,
+            "median_delta": -192.0,
+            "sd_delta": 100.063535,
+            "cohen_dz": -1.535,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.001953125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -210.5025,
+              -93.3
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              -200.5,
+              -100.9
+            ],
+            "n_strata": 2
+          },
+          "halo_ghost_frac": {
+            "n": 10,
+            "n_nonzero_diffs": 10,
+            "higher_is_better": false,
+            "wins": 10,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 0.332104,
+            "mean_after": 0.190958,
+            "mean_delta": -0.141146,
+            "median_delta": -0.144053,
+            "sd_delta": 0.020633,
+            "cohen_dz": -6.8407,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.001953125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -0.152476,
+              -0.12879
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              -0.149276,
+              -0.132848
+            ],
+            "n_strata": 2,
+            "mean_delta_pp": -14.1146,
+            "bootstrap_ci95_mean_delta_pp": [
+              -15.2476,
+              -12.879
+            ]
+          },
+          "f_smooth": {
+            "n": 10,
+            "n_nonzero_diffs": 0,
+            "higher_is_better": false,
+            "wins": 0,
+            "losses": 0,
+            "ties": 10,
+            "mean_before": 0.0,
+            "mean_after": 0.0,
+            "mean_delta": 0.0,
+            "median_delta": 0.0,
+            "sd_delta": 0.0,
+            "cohen_dz": null,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 1.0,
+            "wilcoxon_method": "all_zero_diffs",
+            "bootstrap_ci95_mean_delta": [
+              0.0,
+              0.0
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              0.0,
+              0.0
+            ],
+            "n_strata": 2
+          },
+          "sde_median": {
+            "n": 10,
+            "n_nonzero_diffs": 10,
+            "higher_is_better": false,
+            "wins": 5,
+            "losses": 5,
+            "ties": 0,
+            "mean_before": 4.005768,
+            "mean_after": 4.005535,
+            "mean_delta": -0.000234,
+            "median_delta": -5e-06,
+            "sd_delta": 0.000699,
+            "cohen_dz": -0.3344,
+            "wilcoxon_w": 24.0,
+            "wilcoxon_p_two_sided": 0.76953125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -0.000692,
+              0.000129
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              -0.000689,
+              0.000129
+            ],
+            "n_strata": 2
+          },
+          "sde_p95": {
+            "n": 10,
+            "n_nonzero_diffs": 10,
+            "higher_is_better": false,
+            "wins": 10,
+            "losses": 0,
+            "ties": 0,
+            "mean_before": 4.038044,
+            "mean_after": 4.034957,
+            "mean_delta": -0.003087,
+            "median_delta": -0.002231,
+            "sd_delta": 0.004871,
+            "cohen_dz": -0.6338,
+            "wilcoxon_w": 0.0,
+            "wilcoxon_p_two_sided": 0.001953125,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -0.006335,
+              -0.001031
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              -0.006288,
+              -0.001105
+            ],
+            "n_strata": 2
+          },
+          "stretch_gt10_frac": {
+            "n": 10,
+            "n_nonzero_diffs": 8,
+            "higher_is_better": false,
+            "wins": 6,
+            "losses": 2,
+            "ties": 2,
+            "mean_before": 0.011018,
+            "mean_after": 0.009637,
+            "mean_delta": -0.001381,
+            "median_delta": -0.00031,
+            "sd_delta": 0.002623,
+            "cohen_dz": -0.5265,
+            "wilcoxon_w": 6.0,
+            "wilcoxon_p_two_sided": 0.109375,
+            "wilcoxon_method": "exact",
+            "bootstrap_ci95_mean_delta": [
+              -0.00313,
+              -0.00014
+            ],
+            "bootstrap_resamples": 10000,
+            "stratified_bootstrap_ci95_mean_delta": [
+              -0.003108,
+              -0.000145
+            ],
+            "n_strata": 2
+          }
+        }
+      }
+    },
+    "sheetwalk_phercparis4_ink3d": {
+      "before": {
+        "n_ink": 40000,
+        "r4": 2.72,
+        "r6": 7.91,
+        "r10": 27.47
+      },
+      "after": {
+        "n_ink": 40000,
+        "r4": 2.96,
+        "r6": 8.49,
+        "r10": 27.92
+      }
+    },
+    "grand_pooled_both_tools_32units": {
+      "n_units": 32,
+      "scrolls": [
+        "PHerc0139",
+        "PHercParis4"
+      ],
+      "tools": [
+        "sheetwalk_1.1.0",
+        "spirafolia_0.5.0"
+      ],
+      "mean_valid_retention_pct": 98.525,
+      "total_f_smooth_before": 103,
+      "total_f_smooth_after": 0,
+      "total_collisions_before": 0,
+      "total_collisions_after": 0,
+      "metrics": {
+        "ct_paper_cov": {
+          "n": 32,
+          "n_nonzero_diffs": 32,
+          "higher_is_better": true,
+          "wins": 32,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.604581,
+          "mean_after": 0.844135,
+          "mean_delta": 0.239555,
+          "median_delta": 0.26555,
+          "sd_delta": 0.064141,
+          "cohen_dz": 3.7348,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 4.656612873077393e-10,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.217404,
+            0.260859
+          ],
+          "bootstrap_resamples": 10000,
+          "stratified_bootstrap_ci95_mean_delta": [
+            0.233256,
+            0.245724
+          ],
+          "n_strata": 4,
+          "mean_delta_pp": 23.9555,
+          "bootstrap_ci95_mean_delta_pp": [
+            21.7404,
+            26.0859
+          ]
+        },
+        "ct_mean": {
+          "n": 32,
+          "n_nonzero_diffs": 32,
+          "higher_is_better": true,
+          "wins": 32,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 89.523157,
+          "mean_after": 110.173126,
+          "mean_delta": 20.649969,
+          "median_delta": 22.145,
+          "sd_delta": 6.627847,
+          "cohen_dz": 3.1156,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 4.656612873077393e-10,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            18.40369,
+            22.854442
+          ],
+          "bootstrap_resamples": 10000,
+          "stratified_bootstrap_ci95_mean_delta": [
+            20.176707,
+            21.116232
+          ],
+          "n_strata": 4
+        },
+        "halo_ghost_count": {
+          "n": 32,
+          "n_nonzero_diffs": 32,
+          "higher_is_better": false,
+          "wins": 32,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 3281.375,
+          "mean_after": 321.875,
+          "mean_delta": -2959.5,
+          "median_delta": -3686.5,
+          "sd_delta": 2173.311239,
+          "cohen_dz": -1.3617,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 4.656612873077393e-10,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -3677.247656,
+            -2210.109375
+          ],
+          "bootstrap_resamples": 10000,
+          "stratified_bootstrap_ci95_mean_delta": [
+            -3273.478125,
+            -2651.557813
+          ],
+          "n_strata": 4
+        },
+        "halo_ghost_frac": {
+          "n": 32,
+          "n_nonzero_diffs": 32,
+          "higher_is_better": false,
+          "wins": 32,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 0.255858,
+          "mean_after": 0.072301,
+          "mean_delta": -0.183557,
+          "median_delta": -0.182242,
+          "sd_delta": 0.039281,
+          "cohen_dz": -4.673,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 4.656612873077393e-10,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -0.196878,
+            -0.170117
+          ],
+          "bootstrap_resamples": 10000,
+          "stratified_bootstrap_ci95_mean_delta": [
+            -0.190697,
+            -0.176465
+          ],
+          "n_strata": 4,
+          "mean_delta_pp": -18.3557,
+          "bootstrap_ci95_mean_delta_pp": [
+            -19.6878,
+            -17.0117
+          ]
+        },
+        "f_smooth": {
+          "n": 32,
+          "n_nonzero_diffs": 11,
+          "higher_is_better": false,
+          "wins": 11,
+          "losses": 0,
+          "ties": 21,
+          "mean_before": 3.21875,
+          "mean_after": 0.0,
+          "mean_delta": -3.21875,
+          "median_delta": 0.0,
+          "sd_delta": 6.333395,
+          "cohen_dz": -0.5082,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 0.0033144529966970047,
+          "wilcoxon_method": "auto_approx",
+          "bootstrap_ci95_mean_delta": [
+            -5.59375,
+            -1.28125
+          ],
+          "bootstrap_resamples": 10000,
+          "stratified_bootstrap_ci95_mean_delta": [
+            -5.03125,
+            -1.59375
+          ],
+          "n_strata": 4
+        }
+      }
+    },
+    "autocorrelation_caveat": "Consecutive turns/windings within the same scroll share local CT structure and are not strictly i.i.d.; scroll-level direction consistency is 2/2 scrolls (PHercParis4 and PHerc0139) for both SpiraFolia 0.5.0 and sheetwalk 1.1.0. Stratified-by-(tool, scroll) bootstrap 95% CIs are included."
+  },
+  "atlas15k_multiscroll": {
+    "status": "ok",
+    "source_json": "results/atlas_v62_atlas15k_multiscroll_summary.json",
+    "generated_utc": "2026-12-30T16:44:03Z",
+    "compliance_100pct_geometry_only": true,
+    "protocol_note": "how_right.md line 274 (84.7% sheetwalk vs 70.3% HerculeX) uses herculex.py point-to-triangle distance on <=12 bands per scroll (3,331 patches, 10 scrolls). This scorer implements sheetwalk/bench/atlas.py + surfaces.py plane-projected vertex distance on ALL 3DINK_PRIZE_ALLOWED==True patches with 2,000-resample cluster bootstrap 95% CIs by patch.",
+    "all_scored": {
+      "n_scrolls": 1,
+      "scrolls": [
+        "PHerc0139"
+      ],
+      "paired_vs_chance": {
+        "on_pct_vs_chance": {
+          "n": 1,
+          "n_nonzero_diffs": 1,
+          "higher_is_better": true,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 25.07,
+          "mean_after": 45.32,
+          "mean_delta": 20.25,
+          "median_delta": 20.25,
+          "sd_delta": 0.0,
+          "cohen_dz": null,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            20.25,
+            20.25
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "same_pct_vs_chance": {
+          "n": 1,
+          "n_nonzero_diffs": 1,
+          "higher_is_better": true,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 65.87,
+          "mean_after": 89.41,
+          "mean_delta": 23.54,
+          "median_delta": 23.54,
+          "sd_delta": 0.0,
+          "cohen_dz": null,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            23.54,
+            23.54
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "on_in_bundle_z_pct_vs_chance": {
+          "n": 1,
+          "n_nonzero_diffs": 1,
+          "higher_is_better": true,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 47.1,
+          "mean_after": 85.14,
+          "mean_delta": 38.04,
+          "median_delta": 38.04,
+          "sd_delta": 0.0,
+          "cohen_dz": null,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            38.04,
+            38.04
+          ],
+          "bootstrap_resamples": 10000
+        },
+        "same_in_bundle_z_pct_vs_chance": {
+          "n": 1,
+          "n_nonzero_diffs": 1,
+          "higher_is_better": true,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 65.85,
+          "mean_after": 89.4,
+          "mean_delta": 23.55,
+          "median_delta": 23.55,
+          "sd_delta": 0.0,
+          "cohen_dz": null,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            23.55,
+            23.55
+          ],
+          "bootstrap_resamples": 10000
+        }
+      },
+      "vs_published_aggregate_scalars": {
+        "sheetwalk_1.1.0_on_4vox_pct": {
+          "n": 1,
+          "n_nonzero_diffs": 1,
+          "higher_is_better": true,
+          "wins": 0,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 84.7,
+          "mean_after": 45.32,
+          "mean_delta": -39.38,
+          "median_delta": -39.38,
+          "sd_delta": 0.0,
+          "cohen_dz": null,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -39.38,
+            -39.38
+          ],
+          "bootstrap_resamples": 10000,
+          "test_type": "one_sample_vs_published_aggregate_scalar",
+          "ref_label": "sheetwalk 1.1.0 HerculeX-10 on_4vox_pct",
+          "ref_scalar": 84.7,
+          "caveat": "Compared against published aggregate scalar 84.7 (sheetwalk 1.1.0 HerculeX-10 on_4vox_pct); per-scroll rival scores are not published, so this is NOT a paired per-scroll H2H test."
+        },
+        "sheetwalk_1.1.0_above_chance_pp": {
+          "n": 1,
+          "n_nonzero_diffs": 1,
+          "higher_is_better": true,
+          "wins": 0,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 30.7,
+          "mean_after": 20.25,
+          "mean_delta": -10.45,
+          "median_delta": -10.45,
+          "sd_delta": 0.0,
+          "cohen_dz": null,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -10.45,
+            -10.45
+          ],
+          "bootstrap_resamples": 10000,
+          "test_type": "one_sample_vs_published_aggregate_scalar",
+          "ref_label": "sheetwalk 1.1.0 HerculeX-10 above_chance_pp",
+          "ref_scalar": 30.7,
+          "caveat": "Compared against published aggregate scalar 30.7 (sheetwalk 1.1.0 HerculeX-10 above_chance_pp); per-scroll rival scores are not published, so this is NOT a paired per-scroll H2H test."
+        },
+        "sheetwalk_1.1.0_in_bundle_z_on_pct": {
+          "n": 1,
+          "n_nonzero_diffs": 1,
+          "higher_is_better": true,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 84.7,
+          "mean_after": 85.14,
+          "mean_delta": 0.44,
+          "median_delta": 0.44,
+          "sd_delta": 0.0,
+          "cohen_dz": null,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            0.44,
+            0.44
+          ],
+          "bootstrap_resamples": 10000,
+          "test_type": "one_sample_vs_published_aggregate_scalar",
+          "ref_label": "sheetwalk 1.1.0 HerculeX-10 on_4vox_pct",
+          "ref_scalar": 84.7,
+          "caveat": "Compared against published aggregate scalar 84.7 (sheetwalk 1.1.0 HerculeX-10 on_4vox_pct); per-scroll rival scores are not published, so this is NOT a paired per-scroll H2H test."
+        },
+        "sheetwalk_1.1.0_in_bundle_z_above_chance_pp": {
+          "n": 1,
+          "n_nonzero_diffs": 1,
+          "higher_is_better": true,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 30.7,
+          "mean_after": 38.04,
+          "mean_delta": 7.34,
+          "median_delta": 7.34,
+          "sd_delta": 0.0,
+          "cohen_dz": null,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            7.34,
+            7.34
+          ],
+          "bootstrap_resamples": 10000,
+          "test_type": "one_sample_vs_published_aggregate_scalar",
+          "ref_label": "sheetwalk 1.1.0 HerculeX-10 above_chance_pp",
+          "ref_scalar": 30.7,
+          "caveat": "Compared against published aggregate scalar 30.7 (sheetwalk 1.1.0 HerculeX-10 above_chance_pp); per-scroll rival scores are not published, so this is NOT a paired per-scroll H2H test."
+        },
+        "herculex_on_4vox_pct": {
+          "n": 1,
+          "n_nonzero_diffs": 1,
+          "higher_is_better": true,
+          "wins": 0,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 70.3,
+          "mean_after": 45.32,
+          "mean_delta": -24.98,
+          "median_delta": -24.98,
+          "sd_delta": 0.0,
+          "cohen_dz": null,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -24.98,
+            -24.98
+          ],
+          "bootstrap_resamples": 10000,
+          "test_type": "one_sample_vs_published_aggregate_scalar",
+          "ref_label": "HerculeX HerculeX-10 on_4vox_pct",
+          "ref_scalar": 70.3,
+          "caveat": "Compared against published aggregate scalar 70.3 (HerculeX HerculeX-10 on_4vox_pct); per-scroll rival scores are not published, so this is NOT a paired per-scroll H2H test."
+        },
+        "herculex_above_chance_pp": {
+          "n": 1,
+          "n_nonzero_diffs": 1,
+          "higher_is_better": true,
+          "wins": 0,
+          "losses": 1,
+          "ties": 0,
+          "mean_before": 27.3,
+          "mean_after": 20.25,
+          "mean_delta": -7.05,
+          "median_delta": -7.05,
+          "sd_delta": 0.0,
+          "cohen_dz": null,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            -7.05,
+            -7.05
+          ],
+          "bootstrap_resamples": 10000,
+          "test_type": "one_sample_vs_published_aggregate_scalar",
+          "ref_label": "HerculeX HerculeX-10 above_chance_pp",
+          "ref_scalar": 27.3,
+          "caveat": "Compared against published aggregate scalar 27.3 (HerculeX HerculeX-10 above_chance_pp); per-scroll rival scores are not published, so this is NOT a paired per-scroll H2H test."
+        },
+        "herculex_in_bundle_z_on_pct": {
+          "n": 1,
+          "n_nonzero_diffs": 1,
+          "higher_is_better": true,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 70.3,
+          "mean_after": 85.14,
+          "mean_delta": 14.84,
+          "median_delta": 14.84,
+          "sd_delta": 0.0,
+          "cohen_dz": null,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            14.84,
+            14.84
+          ],
+          "bootstrap_resamples": 10000,
+          "test_type": "one_sample_vs_published_aggregate_scalar",
+          "ref_label": "HerculeX HerculeX-10 on_4vox_pct",
+          "ref_scalar": 70.3,
+          "caveat": "Compared against published aggregate scalar 70.3 (HerculeX HerculeX-10 on_4vox_pct); per-scroll rival scores are not published, so this is NOT a paired per-scroll H2H test."
+        },
+        "herculex_in_bundle_z_above_chance_pp": {
+          "n": 1,
+          "n_nonzero_diffs": 1,
+          "higher_is_better": true,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "mean_before": 27.3,
+          "mean_after": 38.04,
+          "mean_delta": 10.74,
+          "median_delta": 10.74,
+          "sd_delta": 0.0,
+          "cohen_dz": null,
+          "wilcoxon_w": 0.0,
+          "wilcoxon_p_two_sided": 1.0,
+          "wilcoxon_method": "exact",
+          "bootstrap_ci95_mean_delta": [
+            10.74,
+            10.74
+          ],
+          "bootstrap_resamples": 10000,
+          "test_type": "one_sample_vs_published_aggregate_scalar",
+          "ref_label": "HerculeX HerculeX-10 above_chance_pp",
+          "ref_scalar": 27.3,
+          "caveat": "Compared against published aggregate scalar 27.3 (HerculeX HerculeX-10 above_chance_pp); per-scroll rival scores are not published, so this is NOT a paired per-scroll H2H test."
+        }
+      },
+      "macro_summary": {
+        "on_pct_mean": 45.32,
+        "on_above_chance_pp_mean": 20.25,
+        "same_pct_mean": 89.41,
+        "same_above_chance_pp_mean": 23.54,
+        "subset": "all_scored"
+      }
+    },
+    "herculex_10_subset": {
+      "n_scrolls": 0,
+      "status": "empty"
+    }
+  },
+  "elapsed_s": 0.089
+}

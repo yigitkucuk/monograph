@@ -1,0 +1,242 @@
+[
+  {
+    "scroll": "PHerc0358",
+    "volume_id": "20261223203033",
+    "voxel_um": 9.362,
+    "seed_xyz": [
+      5236.0,
+      3776.0,
+      6304.0
+    ],
+    "crop_z_range": [
+      6144,
+      6528
+    ],
+    "reserved_z_range": [
+      9802,
+      15013
+    ],
+    "n_layers": 6,
+    "layer_offsets": [
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "grid_hw": [
+      21,
+      21
+    ],
+    "pitch_median_um": 184.28547045851957,
+    "paper_coverage_mean": 0.790249433106576,
+    "ct_mean": 132.6298802693685,
+    "fiber_coherence_mean": 0.3183107836662073,
+    "crossing_count": 0,
+    "diag_per_layer_flipped_triangles": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "min_inter_sheet_sep_um": 49.29576082757934,
+    "long_edges_total": 0,
+    "long_edge_rate": 0.0,
+    "flipped_triangles_total": 0,
+    "sde_p95_mean": 6.389806649508643,
+    "runtime_s": 2.306343124997511,
+    "grow_method": "grow_sheet_wavefront",
+    "ink_detection_performed": false,
+    "layers": [
+      {
+        "layer_index": 0,
+        "offset": -2,
+        "delivery_rate": 0.8843537414965986,
+        "full_domain_paper_coverage": 0.7959183673469388,
+        "ct_mean": 131.45384216308594,
+        "fiber_coherence_mean": 0.29578322033508275,
+        "long_edges": 0,
+        "flipped_triangles": 0,
+        "sde_auto_p95": 6.875319196696104
+      },
+      {
+        "layer_index": 1,
+        "offset": -1,
+        "delivery_rate": 0.981859410430839,
+        "full_domain_paper_coverage": 0.9297052154195011,
+        "ct_mean": 136.89376831054688,
+        "fiber_coherence_mean": 0.3069132894337995,
+        "long_edges": 0,
+        "flipped_triangles": 0,
+        "sde_auto_p95": 6.310773440100303
+      },
+      {
+        "layer_index": 2,
+        "offset": 0,
+        "delivery_rate": 1.0,
+        "full_domain_paper_coverage": 0.9750566893424036,
+        "ct_mean": 138.86167907714844,
+        "fiber_coherence_mean": 0.37974781045607753,
+        "long_edges": 0,
+        "flipped_triangles": 0,
+        "sde_auto_p95": 7.522435179942901
+      },
+      {
+        "layer_index": 3,
+        "offset": 1,
+        "delivery_rate": 0.873015873015873,
+        "full_domain_paper_coverage": 0.7369614512471655,
+        "ct_mean": 127.87013244628906,
+        "fiber_coherence_mean": 0.32501066440509885,
+        "long_edges": 0,
+        "flipped_triangles": 0,
+        "sde_auto_p95": 5.869552497475324
+      },
+      {
+        "layer_index": 4,
+        "offset": 2,
+        "delivery_rate": 0.7369614512471655,
+        "full_domain_paper_coverage": 0.6575963718820862,
+        "ct_mean": 132.19692993164062,
+        "fiber_coherence_mean": 0.3156641153429108,
+        "long_edges": 0,
+        "flipped_triangles": 0,
+        "sde_auto_p95": 5.69891292319167
+      },
+      {
+        "layer_index": 5,
+        "offset": 3,
+        "delivery_rate": 0.7755102040816326,
+        "full_domain_paper_coverage": 0.6462585034013606,
+        "ct_mean": 128.5029296875,
+        "fiber_coherence_mean": 0.28674560202427435,
+        "long_edges": 0,
+        "flipped_triangles": 0,
+        "sde_auto_p95": 6.061846659645561
+      }
+    ]
+  },
+  {
+    "scroll": "PHerc0125",
+    "volume_id": "20261223220532",
+    "voxel_um": 9.362,
+    "seed_xyz": [
+      5312.0,
+      4506.0,
+      7584.0
+    ],
+    "crop_z_range": [
+      7424,
+      7808
+    ],
+    "reserved_z_range": [
+      13913,
+      20976
+    ],
+    "n_layers": 6,
+    "layer_offsets": [
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "grid_hw": [
+      21,
+      21
+    ],
+    "pitch_median_um": 189.2739373126879,
+    "paper_coverage_mean": 0.9614512471655329,
+    "ct_mean": 146.38666534423828,
+    "fiber_coherence_mean": 0.2839422810879334,
+    "crossing_count": 0,
+    "diag_per_layer_flipped_triangles": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "min_inter_sheet_sep_um": 30.987001582223336,
+    "long_edges_total": 0,
+    "long_edge_rate": 0.0,
+    "flipped_triangles_total": 0,
+    "sde_p95_mean": 5.51100535418183,
+    "runtime_s": 1.8128952910046792,
+    "grow_method": "grow_sheet_wavefront",
+    "ink_detection_performed": false,
+    "layers": [
+      {
+        "layer_index": 0,
+        "offset": -2,
+        "delivery_rate": 0.9909297052154195,
+        "full_domain_paper_coverage": 0.9206349206349206,
+        "ct_mean": 148.42333984375,
+        "fiber_coherence_mean": 0.2202734636395069,
+        "long_edges": 0,
+        "flipped_triangles": 0,
+        "sde_auto_p95": 5.486799086686631
+      },
+      {
+        "layer_index": 1,
+        "offset": -1,
+        "delivery_rate": 0.9909297052154195,
+        "full_domain_paper_coverage": 0.9773242630385488,
+        "ct_mean": 146.8146514892578,
+        "fiber_coherence_mean": 0.26606999714181456,
+        "long_edges": 0,
+        "flipped_triangles": 0,
+        "sde_auto_p95": 5.6958434198594885
+      },
+      {
+        "layer_index": 2,
+        "offset": 0,
+        "delivery_rate": 0.9931972789115646,
+        "full_domain_paper_coverage": 0.9773242630385487,
+        "ct_mean": 145.0,
+        "fiber_coherence_mean": 0.32736294170366703,
+        "long_edges": 0,
+        "flipped_triangles": 0,
+        "sde_auto_p95": 5.00931665300165
+      },
+      {
+        "layer_index": 3,
+        "offset": 1,
+        "delivery_rate": 0.9954648526077098,
+        "full_domain_paper_coverage": 0.963718820861678,
+        "ct_mean": 140.60592651367188,
+        "fiber_coherence_mean": 0.2826497924138168,
+        "long_edges": 0,
+        "flipped_triangles": 0,
+        "sde_auto_p95": 5.7286141464052935
+      },
+      {
+        "layer_index": 4,
+        "offset": 2,
+        "delivery_rate": 0.9954648526077098,
+        "full_domain_paper_coverage": 0.961451247165533,
+        "ct_mean": 144.28245544433594,
+        "fiber_coherence_mean": 0.29613962877869254,
+        "long_edges": 0,
+        "flipped_triangles": 0,
+        "sde_auto_p95": 5.538344201440915
+      },
+      {
+        "layer_index": 5,
+        "offset": 3,
+        "delivery_rate": 0.9954648526077098,
+        "full_domain_paper_coverage": 0.9682539682539684,
+        "ct_mean": 153.19361877441406,
+        "fiber_coherence_mean": 0.31115786285010266,
+        "long_edges": 0,
+        "flipped_triangles": 0,
+        "sde_auto_p95": 5.607114617697
+      }
+    ]
+  }
+]

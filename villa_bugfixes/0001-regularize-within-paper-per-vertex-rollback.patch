@@ -1,0 +1,63 @@
+From dfef270a2222115980c515b5c2b9b453f30e708d Mon Sep 17 00:00:00 2001
+From: Marrow Vesuvius Progress Prize Track <local-only@localhost>
+Date: Fri, 25 Dec 2026 18:15:26 +0300
+Subject: [PATCH] lasagna/offset_ct_snap: per-vertex rollback in
+ regularize_within_paper
+
+`regularize_within_paper` previously tested `_new_or_worse_long_edge` on the
+entire surface as an all-or-nothing transaction and executed `break` whenever
+a single edge regressed by > 1e-6 voxels. On the official PHerc0139 w027
+fixture (`tests/data/offset_ct_snap/pherc0139_lot4_23_w027`), this aborts
+smoothing for all 12,631 delivered vertices on iteration 0, leaving
+`--smooth-within-paper` byte-identical to default mode (1,767 long edges > 8 vox).
+
+Replace the whole-surface abort with iterative per-vertex conflict rollback
+(each rollback strictly shrinks the edited vertex set), preserving the exact
+zero-new-or-worsened-long-edge invariant in both float64 working and float32
+serialized coordinates while committing all non-conflicting within-paper repairs.
+
+NOTE: Strictly local patch file against upstream villa HEAD 54e1f07ad8097953035351f4b1db834ee1d59c99; never pushed or opened as a PR.
+---
+ lasagna/offset_ct_snap.py | 26 +++++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/lasagna/offset_ct_snap.py b/lasagna/offset_ct_snap.py
+index 01daa9b..90a3030 100644
+--- a/lasagna/offset_ct_snap.py
++++ b/lasagna/offset_ct_snap.py
+@@ -820,7 +820,31 @@ def regularize_within_paper(
+ 		upd_idx = idx_t[ok_p]
+ 		Q_next[upd_idx[:, 0], upd_idx[:, 1]] = Q_cand[ok_p]
+ 		d_next[upd_idx[:, 0], upd_idx[:, 1]] = d_cand[ok_p]
+-		if _new_or_worse_long_edge(Q_work, valid, Q_next, valid, 8.0):
++		# Roll back only vertices incident to a new or worsened > 8-voxel edge
++		# (in both float64 working and float32 serialized coordinates).
++		while True:
++			bad_v = np.zeros(valid.shape, dtype=bool)
++			for Q_b, Q_a in (
++				(Q_work, Q_next),
++				(Q_work.astype(np.float32).astype(np.float64), Q_next.astype(np.float32).astype(np.float64)),
++			):
++				for axis in (0, 1):
++					a, b = [slice(None)] * 2, [slice(None)] * 2
++					a[axis], b[axis] = slice(0, -1), slice(1, None)
++					a, b = tuple(a), tuple(b)
++					old_v = valid[a] & valid[b]
++					before_l = np.linalg.norm(Q_b[b] - Q_b[a], axis=-1)
++					after_l = np.linalg.norm(Q_a[b] - Q_a[a], axis=-1)
++					bad_e = old_v & (after_l > 8.0 + 1e-6) & ((before_l <= 8.0) | (after_l > before_l + 1e-6))
++					if bad_e.any():
++						bad_v[a] |= bad_e
++						bad_v[b] |= bad_e
++			revert = bad_v & (Q_next != Q_work).any(axis=-1)
++			if not revert.any():
++				break
++			Q_next[revert] = Q_work[revert]
++			d_next[revert] = d_work[revert]
++		if not (Q_next != Q_work).any():
+ 			break
+ 		Q_work = Q_next
+ 		d_work = d_next
+-- 
+2.39.5 (Apple Git-154)
+

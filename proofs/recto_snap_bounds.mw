@@ -1,0 +1,2696 @@
+# Formal guarantees for recto_snap:
+# Scale-Invariant Topology-Preserving Normal-Ray CT Snapping & Sheet-Switch Repair
+
+# 1. Exact 3D triangle inequality helper for squared norms -> Euclidean norms.
+claim vec3_triangle_ineq
+  let ux uy uz vx vy vz : real
+  show sqrt((ux + vx)^2 + (uy + vy)^2 + (uz + vz)^2)
+       <= sqrt(ux^2 + uy^2 + uz^2) + sqrt(vx^2 + vy^2 + vz^2)
+  example ux = 1, uy = 0, uz = 0, vx = 0, vy = 1, vz = 0
+  have hu : 0 <= ux^2 + uy^2 + uz^2 by nonlinear
+  have hv : 0 <= vx^2 + vy^2 + vz^2 by nonlinear
+  have huv : 0 <= (ux + vx)^2 + (uy + vy)^2 + (uz + vz)^2 by nonlinear
+  have hlag : (ux*vx + uy*vy + uz*vz)^2 <= (ux^2 + uy^2 + uz^2)*(vx^2 + vy^2 + vz^2)
+    by nonlinear [square(ux*vy - uy*vx), square(uy*vz - uz*vy), square(uz*vx - ux*vz)]
+  have hcs : ux*vx + uy*vy + uz*vz <= sqrt(ux^2 + uy^2 + uz^2)*sqrt(vx^2 + vy^2 + vz^2)
+    by nonlinear [hlag, hu, hv]
+  have hsq : (ux + vx)^2 + (uy + vy)^2 + (uz + vz)^2
+             <= (sqrt(ux^2 + uy^2 + uz^2) + sqrt(vx^2 + vy^2 + vz^2))^2
+    by nonlinear [hcs, hu, hv]
+  by nonlinear [hsq, huv, hu, hv]
+
+# 1b. Monotonicity helper linking sqrt(s) <= k and s <= k^2.
+claim sqrt_le_sq
+  let s k : real
+  given hs : 0 <= s
+  given hk : 0 <= k
+  given h : sqrt(s) <= k
+  show s <= k^2
+  example s = 4, k = 3
+  have h1 : 0 <= sqrt(s) by positive
+  have h2 : sqrt(s)^2 <= k^2 by nonlinear [h, h1, hk]
+  have h3 : sqrt(s)^2 = s by ring
+  by linear [h2, h3]
+
+# 2. 3D Edge-Length Upper Bound for Normal-Displaced Surface Vertices.
+# Given adjacent vertices p, q with ||p - q|| <= h, unit normals np, nq with
+# ||np - nq|| <= kappa, displacements |dp| <= R, |dq| <= R, and Lipschitz step
+# |dp - dq| <= L, the snapped 3D edge length is at most h + L + R*kappa.
+claim lipschitz_edge_3d_bound
+  let px py pz qx qy qz : real
+  let npx npy npz nqx nqy nqz : real
+  let dp dq h L R kappa : real
+  given L_nonneg : 0 <= L
+  given R_nonneg : 0 <= R
+  given k_nonneg : 0 <= kappa
+  given h_base : sqrt((px - qx)^2 + (py - qy)^2 + (pz - qz)^2) <= h
+  given h_np : npx^2 + npy^2 + npz^2 = 1
+  given h_nk : sqrt((npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2) <= kappa
+  given h_dq : abs(dq) <= R
+  given h_lip : abs(dp - dq) <= L
+  show sqrt(((px + dp*npx) - (qx + dq*nqx))^2
+            + ((py + dp*npy) - (qy + dq*nqy))^2
+            + ((pz + dp*npz) - (qz + dq*nqz))^2) <= h + L + R*kappa
+  example px = 4, py = 0, pz = 0, qx = 0, qy = 0, qz = 0,
+          npx = 0, npy = 0, npz = 1, nqx = 0, nqy = 0, nqz = 1,
+          dp = 2, dq = 1, h = 4, L = 1.5, R = 10, kappa = 0.1
+  have eqx : (px + dp*npx) - (qx + dq*nqx) = ((px - qx) + (dp - dq)*npx) + dq*(npx - nqx) by ring
+  have eqy : (py + dp*npy) - (qy + dq*nqy) = ((py - qy) + (dp - dq)*npy) + dq*(npy - nqy) by ring
+  have eqz : (pz + dp*npz) - (qz + dq*nqz) = ((pz - qz) + (dp - dq)*npz) + dq*(npz - nqz) by ring
+  have tri1 : sqrt((((px - qx) + (dp - dq)*npx) + dq*(npx - nqx))^2
+                   + (((py - qy) + (dp - dq)*npy) + dq*(npy - nqy))^2
+                   + (((pz - qz) + (dp - dq)*npz) + dq*(npz - nqz))^2)
+              <= sqrt(((px - qx) + (dp - dq)*npx)^2 + ((py - qy) + (dp - dq)*npy)^2 + ((pz - qz) + (dp - dq)*npz)^2)
+                 + sqrt((dq*(npx - nqx))^2 + (dq*(npy - nqy))^2 + (dq*(npz - nqz))^2)
+    by apply vec3_triangle_ineq
+  have tri2 : sqrt(((px - qx) + (dp - dq)*npx)^2 + ((py - qy) + (dp - dq)*npy)^2 + ((pz - qz) + (dp - dq)*npz)^2)
+              <= sqrt((px - qx)^2 + (py - qy)^2 + (pz - qz)^2)
+                 + sqrt(((dp - dq)*npx)^2 + ((dp - dq)*npy)^2 + ((dp - dq)*npz)^2)
+    by apply vec3_triangle_ineq
+  have t_lip_sq : ((dp - dq)*npx)^2 + ((dp - dq)*npy)^2 + ((dp - dq)*npz)^2 = (dp - dq)^2
+    by ring [h_np]
+  have t_lip : sqrt(((dp - dq)*npx)^2 + ((dp - dq)*npy)^2 + ((dp - dq)*npz)^2) <= L
+    by nonlinear [t_lip_sq, h_lip, L_nonneg]
+  have t_curv_sq : (dq*(npx - nqx))^2 + (dq*(npy - nqy))^2 + (dq*(npz - nqz))^2
+                   = dq^2 * ((npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2)
+    by ring
+  have h_dq_sq : dq^2 <= R^2 by nonlinear [h_dq, R_nonneg]
+  have h_dn_nonneg : 0 <= (npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2 by nonlinear
+  have h_nk_sq : (npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2 <= kappa^2
+    by apply sqrt_le_sq
+  have h_curv_bound_sq : (dq*(npx - nqx))^2 + (dq*(npy - nqy))^2 + (dq*(npz - nqz))^2 <= (R*kappa)^2
+    by nonlinear [t_curv_sq, h_dq_sq, h_nk_sq, h_dn_nonneg]
+  have h_rk_nonneg : 0 <= R*kappa by nonlinear [R_nonneg, k_nonneg]
+  have t_curv : sqrt((dq*(npx - nqx))^2 + (dq*(npy - nqy))^2 + (dq*(npz - nqz))^2) <= R*kappa
+    by nonlinear [h_curv_bound_sq, h_rk_nonneg]
+  have rewritten : ((px + dp*npx) - (qx + dq*nqx))^2
+                   + ((py + dp*npy) - (qy + dq*nqy))^2
+                   + ((pz + dp*npz) - (qz + dq*nqz))^2
+                   = (((px - qx) + (dp - dq)*npx) + dq*(npx - nqx))^2
+                     + (((py - qy) + (dp - dq)*npy) + dq*(npy - nqy))^2
+                     + (((pz - qz) + (dp - dq)*npz) + dq*(npz - nqz))^2
+    by ring [eqx, eqy, eqz]
+  have h_eq_sqrt : sqrt(((px + dp*npx) - (qx + dq*nqx))^2
+                        + ((py + dp*npy) - (qy + dq*nqy))^2
+                        + ((pz + dp*npz) - (qz + dq*nqz))^2)
+                   = sqrt((((px - qx) + (dp - dq)*npx) + dq*(npx - nqx))^2
+                          + (((py - qy) + (dp - dq)*npy) + dq*(npy - nqy))^2
+                          + (((pz - qz) + (dp - dq)*npz) + dq*(npz - nqz))^2)
+    by rewrite rewritten { auto }
+  by linear [h_eq_sqrt, tri1, tri2, h_base, t_lip, t_curv]
+
+# 3. Sheet-jump elimination corollary: choosing L <= jump_thresh - h - R*kappa
+# guarantees every snapped 3D edge is at most jump_thresh.
+claim zero_sheet_jump_guarantee
+  let edge_len h L R kappa jump_thresh : real
+  given h_bound : edge_len <= h + L + R*kappa
+  given h_budget : h + L + R*kappa <= jump_thresh
+  show edge_len <= jump_thresh
+  example edge_len = 6.2, h = 4.0, L = 2.0, R = 10.0, kappa = 0.1, jump_thresh = 8.0
+  by linear [h_bound, h_budget]
+
+# 4. Symmetric midpoint edge projection restores exact Lipschitz feasibility
+# and conserves the local mean displacement.
+claim edge_projection_feasible_and_mean_preserving
+  let du dv L delta du_new dv_new : real
+  given h_L : 0 <= L
+  given h_viol : delta = dv - du - L
+  given h_du : du_new = du + delta/2
+  given h_dv : dv_new = dv - delta/2
+  show dv_new - du_new = L and du_new + dv_new = du + dv and abs(dv_new - du_new) = L
+  example du = 1.0, dv = 5.0, L = 2.0
+  have hdiff : dv_new - du_new = L by ring [h_viol, h_du, h_dv]
+  have hsum : du_new + dv_new = du + dv by ring [h_du, h_dv]
+  have habs : abs(dv_new - du_new) = L by linear [hdiff, h_L]
+  by auto
+
+# 5. Fejer monotonicity of symmetric midpoint edge projection with explicit
+# strict descent >= delta^2 / 2 toward EVERY feasible point (su, sv).
+claim edge_projection_fejer_monotone
+  let du dv su sv L delta du_new dv_new : real
+  given h_viol : delta = dv - du - L
+  given h_pos : 0 < delta
+  given h_feas : sv - su <= L
+  given h_du : du_new = du + delta/2
+  given h_dv : dv_new = dv - delta/2
+  show (du_new - su)^2 + (dv_new - sv)^2 <= (du - su)^2 + (dv - sv)^2 - delta^2 / 2
+  example du = 0.0, dv = 5.0, su = 1.0, sv = 2.5, L = 2.0
+  have hid : ((du - su)^2 + (dv - sv)^2) - ((du_new - su)^2 + (dv_new - sv)^2) - delta^2 / 2
+             = delta * (L - (sv - su))
+    by ring [h_viol, h_du, h_dv]
+  have hnonneg : 0 <= delta * (L - (sv - su)) by nonlinear [h_pos, h_feas]
+  by linear [hid, hnonneg]
+
+# 6. Firm non-expansiveness (Fejer monotonicity) of box / barrier projection.
+claim box_projection_fejer_monotone
+  let d lo hi d_star d_proj : real
+  given h_box : lo <= d_star and d_star <= hi
+  given h_proj : d_proj = min(max(d, lo), hi)
+  show (d_proj - d_star)^2 + (d - d_proj)^2 <= (d - d_star)^2
+  example d = 12.0, lo = -5.0, hi = 8.0, d_star = 3.0
+  have h_id : (d - d_star)^2 - (d_proj - d_star)^2 - (d - d_proj)^2 = 2 * (d - d_proj) * (d_proj - d_star)
+    by ring
+  by cases h1 : d < lo {
+    have hp : d_proj = lo by linear [h_proj, h1, h_box]
+    have hprod : 0 <= (d - d_proj) * (d_proj - d_star) by nonlinear [hp, h1, h_box]
+    by linear [h_id, hprod]
+  } {
+    by cases h2 : hi < d {
+      have hp : d_proj = hi by linear [h_proj, h1, h2, h_box]
+      have hprod : 0 <= (d - d_proj) * (d_proj - d_star) by nonlinear [hp, h2, h_box]
+      by linear [h_id, hprod]
+    } {
+      have hp : d_proj = d by linear [h_proj, h1, h2]
+      have heq : (d_proj - d_star)^2 + (d - d_proj)^2 = (d - d_star)^2 by ring [hp]
+      by linear [heq]
+    }
+  }
+
+# 7. Multi-layer strict non-crossing separation theorem:
+# Barrier-enforced normal snapping guarantees positive separation >= s_min
+# between adjacent papyrus layers, and isotonic pairwise clamping restores
+# exact separation s_min with strict Fejer descent >= delta^2 / 2.
+claim multilayer_non_crossing_separation
+  let g0 d0 d1 u0 l1 s_min : real
+  given h_u0 : d0 <= u0
+  given h_l1 : l1 <= d1
+  given h_gap : g0 + l1 - u0 >= s_min
+  given h_spos : 0 < s_min
+  show g0 + d1 - d0 >= s_min and 0 < g0 + d1 - d0
+  example g0 = 25.0, d0 = 4.0, d1 = -2.0, u0 = 6.0, l1 = -5.0, s_min = 10.0
+  by linear [h_u0, h_l1, h_gap, h_spos]
+
+claim multilayer_isotonic_clamp_fejer
+  let g0 d0 d1 s0 s1 s_min delta d0_new d1_new : real
+  given h_viol : delta = s_min - (g0 + d1 - d0)
+  given h_pos : 0 < delta
+  given h_feas : g0 + s1 - s0 >= s_min
+  given h_d0 : d0_new = d0 - delta/2
+  given h_d1 : d1_new = d1 + delta/2
+  show g0 + d1_new - d0_new = s_min
+       and (d0_new - s0)^2 + (d1_new - s1)^2 <= (d0 - s0)^2 + (d1 - s1)^2 - delta^2 / 2
+  example g0 = 12.0, d0 = 5.0, d1 = -1.0, s0 = 1.0, s1 = 2.0, s_min = 10.0
+  have hsep : g0 + d1_new - d0_new = s_min by ring [h_viol, h_d0, h_d1]
+  have hid : ((d0 - s0)^2 + (d1 - s1)^2) - ((d0_new - s0)^2 + (d1_new - s1)^2) - delta^2 / 2
+             = delta * ((g0 + s1 - s0) - s_min)
+    by ring [h_viol, h_d0, h_d1]
+  have hnonneg : 0 <= delta * ((g0 + s1 - s0) - s_min) by nonlinear [h_pos, h_feas]
+  have hfej : (d0_new - s0)^2 + (d1_new - s1)^2 <= (d0 - s0)^2 + (d1 - s1)^2 - delta^2 / 2
+    by linear [hid, hnonneg]
+  by auto
+
+# 8. Exact Discrete DP Lipschitz Path Bound (by induction on path length m).
+claim dp_lipschitz_path_bound
+  let k : int -> int
+  let dk : nat
+  let m : nat
+  let dt : posreal
+  given h_step : forall i = 0 to m - 1, abs(k(i + 1) - k(i)) <= dk
+  show abs((k(m) - k(0)) * dt) <= m * dk * dt
+  example dk = 2, m = 3, dt = 0.5, k(i) = 2 * i
+  have hint : abs(k(m) - k(0)) <= m * dk
+  by induction on m {
+    have h0 : k(0) - k(0) = 0 by ring
+    by linear [h0]
+  } {
+    have hlast : abs(k(m + 1) - k(m)) <= dk by apply h_step at m
+    have hsplit : k(m + 1) - k(0) = (k(m) - k(0)) + (k(m + 1) - k(m)) by ring
+    by linear [ih, hlast, hsplit]
+  }
+  by nonlinear [hint]
+
+# 9. Scale-Invariant Physical-to-Voxel Discretization Bound.
+claim scale_invariant_um_discretization
+  let L_um v_um dt_vox : posreal
+  let dk : int
+  given h_dk : dk = floor(L_um / (v_um * dt_vox))
+  show dk * dt_vox * v_um <= L_um and L_um < (dk + 1) * dt_vox * v_um
+  example L_um = 12.0, v_um = 2.4, dt_vox = 1.0
+  have hden : 0 < v_um * dt_vox by positive
+  have hfl : dk <= L_um / (v_um * dt_vox) and L_um / (v_um * dt_vox) < dk + 1 by auto
+  have h1 : dk * (v_um * dt_vox) <= L_um by nonlinear [hfl, hden]
+  have h2 : L_um < (dk + 1) * (v_um * dt_vox) by nonlinear [hfl, hden]
+  have r1 : dk * dt_vox * v_um = dk * (v_um * dt_vox) by ring
+  have r2 : (dk + 1) * dt_vox * v_um = (dk + 1) * (v_um * dt_vox) by ring
+  by linear [h1, h2, r1, r2]
+
+# 10. Symmetric Dirichlet Energy (SDE) Isometry Lower Bound.
+claim sde_isometry_lower_bound
+  let s1 s2 : posreal
+  show 4 <= s1^2 + 1/(s1^2) + s2^2 + 1/(s2^2)
+  example s1 = 1.2, s2 = 0.8
+  have h1 : 0 <= (s1^2 - 1)^2 / (s1^2) by positive
+  have h2 : 0 <= (s2^2 - 1)^2 / (s2^2) by positive
+  have hid : s1^2 + 1/(s1^2) + s2^2 + 1/(s2^2) - 4
+             = (s1^2 - 1)^2 / (s1^2) + (s2^2 - 1)^2 / (s2^2)
+    by ring
+  by linear [hid, h1, h2]
+
+# 11. Focal-Caustic Non-Folding Curvature Bound (Weingarten parallel-surface regularity).
+# Keeping normal displacement d strictly inside the focal-radius box
+# d <= (1 - gamma)/(-kappa) (when kappa < 0) and d >= -(1 - gamma)/kappa (when kappa > 0)
+# guarantees the tangent Jacobian factor 1 + d * kappa >= gamma > 0 (no triangle inversion).
+claim focal_caustic_non_folding
+  let d kappa gamma : real
+  given h_g : 0 < gamma and gamma < 1
+  given h_neg : kappa < 0 -> d * (-kappa) <= 1 - gamma
+  given h_pos : 0 < kappa -> -(1 - gamma) <= d * kappa
+  show gamma <= 1 + d * kappa and 0 < 1 + d * kappa
+  example d = 20.0, kappa = -0.03, gamma = 0.25
+  by cases hk : kappa < 0 {
+    have hb : d * (-kappa) <= 1 - gamma by auto
+    have hmul : d * kappa = -(d * (-kappa)) by ring
+    by linear [hb, hmul, h_g]
+  } {
+    by cases hk2 : 0 < kappa {
+      have hb : -(1 - gamma) <= d * kappa by auto
+      by linear [hb, h_g]
+    } {
+      have hz : kappa = 0 by linear [hk, hk2]
+      have hprod : d * kappa = 0 by ring [hz]
+      by linear [hprod, h_g]
+    }
+  }
+
+# 11b. Helper lemmas for absolute-value squares and products.
+claim abs_sq_le
+  let x M : real
+  given hM : 0 <= M
+  given hx : abs(x) <= M
+  show x^2 <= M^2
+  example x = -2.5, M = 3.0
+  by nonlinear [hx, hM]
+
+claim abs_prod_le
+  let x y Mx My : real
+  given hx : abs(x) <= Mx
+  given hy : abs(y) <= My
+  show x * y <= Mx * My
+  example x = -2.0, y = -3.0, Mx = 2.5, My = 3.5
+  by nonlinear [hx, hy]
+
+# 12. Tight Orthogonal-Normal 3D Edge-Length Bound (Pythagoras + curvature).
+# When the base edge (p - q) is nearly orthogonal to unit normal np
+# (|<p - q, np>| <= tau) and ||p - q|| <= h, any normal step |dp - dq| <= L
+# satisfying h^2 + 2*tau*L + L^2 <= B^2 (with B = jump_thresh - R*kappa >= 0)
+# provably certifies snapped 3D edge length <= jump_thresh.
+claim orthogonal_normal_edge_bound
+  let px py pz qx qy qz : real
+  let npx npy npz nqx nqy nqz : real
+  let dp dq h L R kappa tau B : real
+  given L_nonneg : 0 <= L
+  given R_nonneg : 0 <= R
+  given k_nonneg : 0 <= kappa
+  given B_nonneg : 0 <= B
+  given h_base : (px - qx)^2 + (py - qy)^2 + (pz - qz)^2 <= h^2
+  given h_np : npx^2 + npy^2 + npz^2 = 1
+  given h_orth : abs((px - qx)*npx + (py - qy)*npy + (pz - qz)*npz) <= tau
+  given h_nk : sqrt((npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2) <= kappa
+  given h_dq : abs(dq) <= R
+  given h_lip : abs(dp - dq) <= L
+  given h_pyth : h^2 + 2*tau*L + L^2 <= B^2
+  show sqrt(((px + dp*npx) - (qx + dq*nqx))^2
+            + ((py + dp*npy) - (qy + dq*nqy))^2
+            + ((pz + dp*npz) - (qz + dq*nqz))^2) <= B + R*kappa
+  example px = 4, py = 0, pz = 0, qx = 0, qy = 0, qz = 0,
+          npx = 0, npy = 0, npz = 1, nqx = 0, nqy = 0, nqz = 1,
+          dp = 3, dq = 0, h = 4, L = 3.5, R = 10, kappa = 0.05, tau = 0.1, B = 6.0
+  have eqx : (px + dp*npx) - (qx + dq*nqx) = ((px - qx) + (dp - dq)*npx) + dq*(npx - nqx) by ring
+  have eqy : (py + dp*npy) - (qy + dq*nqy) = ((py - qy) + (dp - dq)*npy) + dq*(npy - nqy) by ring
+  have eqz : (pz + dp*npz) - (qz + dq*nqz) = ((pz - qz) + (dp - dq)*npz) + dq*(npz - nqz) by ring
+  have tri1 : sqrt((((px - qx) + (dp - dq)*npx) + dq*(npx - nqx))^2
+                   + (((py - qy) + (dp - dq)*npy) + dq*(npy - nqy))^2
+                   + (((pz - qz) + (dp - dq)*npz) + dq*(npz - nqz))^2)
+              <= sqrt(((px - qx) + (dp - dq)*npx)^2 + ((py - qy) + (dp - dq)*npy)^2 + ((pz - qz) + (dp - dq)*npz)^2)
+                 + sqrt((dq*(npx - nqx))^2 + (dq*(npy - nqy))^2 + (dq*(npz - nqz))^2)
+    by apply vec3_triangle_ineq
+  have hexp : ((px - qx) + (dp - dq)*npx)^2 + ((py - qy) + (dp - dq)*npy)^2 + ((pz - qz) + (dp - dq)*npz)^2
+              = ((px - qx)^2 + (py - qy)^2 + (pz - qz)^2)
+                + 2*(dp - dq)*((px - qx)*npx + (py - qy)*npy + (pz - qz)*npz)
+                + (dp - dq)^2
+    by ring [h_np]
+  have hcross : (dp - dq)*((px - qx)*npx + (py - qy)*npy + (pz - qz)*npz) <= L*tau
+    by apply abs_prod_le
+  have hlip_sq : (dp - dq)^2 <= L^2 by apply abs_sq_le
+  have horth_sq : ((px - qx) + (dp - dq)*npx)^2 + ((py - qy) + (dp - dq)*npy)^2 + ((pz - qz) + (dp - dq)*npz)^2 <= B^2
+    by linear [hexp, h_base, hcross, hlip_sq, h_pyth]
+  have t_orth : sqrt(((px - qx) + (dp - dq)*npx)^2 + ((py - qy) + (dp - dq)*npy)^2 + ((pz - qz) + (dp - dq)*npz)^2) <= B
+    by nonlinear [horth_sq, B_nonneg]
+  have t_curv_sq : (dq*(npx - nqx))^2 + (dq*(npy - nqy))^2 + (dq*(npz - nqz))^2
+                   = dq^2 * ((npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2)
+    by ring
+  have h_dq_sq : dq^2 <= R^2 by apply abs_sq_le
+  have h_dn_nonneg : 0 <= (npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2 by nonlinear
+  have h_nk_sq : (npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2 <= kappa^2
+    by apply sqrt_le_sq
+  have h_curv_bound_sq : (dq*(npx - nqx))^2 + (dq*(npy - nqy))^2 + (dq*(npz - nqz))^2 <= (R*kappa)^2
+    by nonlinear [t_curv_sq, h_dq_sq, h_nk_sq, h_dn_nonneg]
+  have h_rk_nonneg : 0 <= R*kappa by nonlinear [R_nonneg, k_nonneg]
+  have t_curv : sqrt((dq*(npx - nqx))^2 + (dq*(npy - nqy))^2 + (dq*(npz - nqz))^2) <= R*kappa
+    by nonlinear [h_curv_bound_sq, h_rk_nonneg]
+  have rewritten : ((px + dp*npx) - (qx + dq*nqx))^2
+                   + ((py + dp*npy) - (qy + dq*nqy))^2
+                   + ((pz + dp*npz) - (qz + dq*nqz))^2
+                   = (((px - qx) + (dp - dq)*npx) + dq*(npx - nqx))^2
+                     + (((py - qy) + (dp - dq)*npy) + dq*(npy - nqy))^2
+                     + (((pz - qz) + (dp - dq)*npz) + dq*(npz - nqz))^2
+    by ring [eqx, eqy, eqz]
+  have h_eq_sqrt : sqrt(((px + dp*npx) - (qx + dq*nqx))^2
+                        + ((py + dp*npy) - (qy + dq*nqy))^2
+                        + ((pz + dp*npz) - (qz + dq*nqz))^2)
+                   = sqrt((((px - qx) + (dp - dq)*npx) + dq*(npx - nqx))^2
+                          + (((py - qy) + (dp - dq)*npy) + dq*(npy - nqy))^2
+                          + (((pz - qz) + (dp - dq)*npz) + dq*(npz - nqz))^2)
+    by rewrite rewritten { auto }
+  by linear [h_eq_sqrt, tri1, t_orth, t_curv]
+
+# 13. Tiled Partition-of-Unity Blending Preserves Box & Focal-Curvature Bounds.
+# In snap_surface_tiled, every overlap vertex blends up to 4 overlapping tile
+# solutions with non-negative raised-cosine partition-of-unity weights summing
+# to 1; any convex combination of box-feasible displacements stays strictly
+# inside [lo, hi] (covering 2-way edge overlaps with w3 = w4 = 0 and 4-way
+# corner overlaps simultaneously).
+claim tiled_blend_preserves_box_bounds
+  let w1 w2 w3 w4 d1 d2 d3 d4 lo hi : real
+  given hw1 : 0 <= w1
+  given hw2 : 0 <= w2
+  given hw3 : 0 <= w3
+  given hw4 : 0 <= w4
+  given hsum : w1 + w2 + w3 + w4 = 1
+  given hd1 : lo <= d1 and d1 <= hi
+  given hd2 : lo <= d2 and d2 <= hi
+  given hd3 : lo <= d3 and d3 <= hi
+  given hd4 : lo <= d4 and d4 <= hi
+  show lo <= w1*d1 + w2*d2 + w3*d3 + w4*d4
+       and w1*d1 + w2*d2 + w3*d3 + w4*d4 <= hi
+  example w1 = 0.25, w2 = 0.25, w3 = 0.25, w4 = 0.25,
+          d1 = -2.0, d2 = 4.0, d3 = 6.0, d4 = 1.0, lo = -10.0, hi = 10.0
+  have l1 : w1*lo <= w1*d1 by nonlinear [hw1, hd1]
+  have l2 : w2*lo <= w2*d2 by nonlinear [hw2, hd2]
+  have l3 : w3*lo <= w3*d3 by nonlinear [hw3, hd3]
+  have l4 : w4*lo <= w4*d4 by nonlinear [hw4, hd4]
+  have u1 : w1*d1 <= w1*hi by nonlinear [hw1, hd1]
+  have u2 : w2*d2 <= w2*hi by nonlinear [hw2, hd2]
+  have u3 : w3*d3 <= w3*hi by nonlinear [hw3, hd3]
+  have u4 : w4*d4 <= w4*hi by nonlinear [hw4, hd4]
+  have rlo : lo = w1*lo + w2*lo + w3*lo + w4*lo by ring [hsum]
+  have rhi : hi = w1*hi + w2*hi + w3*hi + w4*hi by ring [hsum]
+  by linear [l1, l2, l3, l4, u1, u2, u3, u4, rlo, rhi]
+
+# 14. Tiled Global Seam-Certifying Projection Guarantees Zero Cross-Seam Jumps.
+# After raised-cosine halo blending across tiles, the final global Fejer-monotone
+# projection restores |dp - dq| <= L on every adjacent pair (including all tile-seam
+# edges) and |dq| <= R, certifying 3D seam edge length <= jump_thresh.
+claim tiled_seam_projection_certifies_global_lipschitz
+  let px py pz qx qy qz : real
+  let npx npy npz nqx nqy nqz : real
+  let dp dq h L R kappa tau B jump_thresh : real
+  given L_nonneg : 0 <= L
+  given R_nonneg : 0 <= R
+  given k_nonneg : 0 <= kappa
+  given B_nonneg : 0 <= B
+  given h_base : (px - qx)^2 + (py - qy)^2 + (pz - qz)^2 <= h^2
+  given h_np : npx^2 + npy^2 + npz^2 = 1
+  given h_orth : abs((px - qx)*npx + (py - qy)*npy + (pz - qz)*npz) <= tau
+  given h_nk : sqrt((npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2) <= kappa
+  given h_dq : abs(dq) <= R
+  given h_lip : abs(dp - dq) <= L
+  given h_pyth : h^2 + 2*tau*L + L^2 <= B^2
+  given h_budget : B + R*kappa <= jump_thresh
+  show sqrt(((px + dp*npx) - (qx + dq*nqx))^2
+            + ((py + dp*npy) - (qy + dq*nqy))^2
+            + ((pz + dp*npz) - (qz + dq*nqz))^2) <= jump_thresh
+  example px = 4, py = 0, pz = 0, qx = 0, qy = 0, qz = 0,
+          npx = 0, npy = 0, npz = 1, nqx = 0, nqy = 0, nqz = 1,
+          dp = 3, dq = 0, h = 4, L = 3.5, R = 10, kappa = 0.05,
+          tau = 0.1, B = 6.0, jump_thresh = 8.0
+  have eqx : (px + dp*npx) - (qx + dq*nqx) = ((px - qx) + (dp - dq)*npx) + dq*(npx - nqx) by ring
+  have eqy : (py + dp*npy) - (qy + dq*nqy) = ((py - qy) + (dp - dq)*npy) + dq*(npy - nqy) by ring
+  have eqz : (pz + dp*npz) - (qz + dq*nqz) = ((pz - qz) + (dp - dq)*npz) + dq*(npz - nqz) by ring
+  have tri1 : sqrt((((px - qx) + (dp - dq)*npx) + dq*(npx - nqx))^2
+                   + (((py - qy) + (dp - dq)*npy) + dq*(npy - nqy))^2
+                   + (((pz - qz) + (dp - dq)*npz) + dq*(npz - nqz))^2)
+              <= sqrt(((px - qx) + (dp - dq)*npx)^2 + ((py - qy) + (dp - dq)*npy)^2 + ((pz - qz) + (dp - dq)*npz)^2)
+                 + sqrt((dq*(npx - nqx))^2 + (dq*(npy - nqy))^2 + (dq*(npz - nqz))^2)
+    by apply vec3_triangle_ineq
+  have hexp : ((px - qx) + (dp - dq)*npx)^2 + ((py - qy) + (dp - dq)*npy)^2 + ((pz - qz) + (dp - dq)*npz)^2
+              = ((px - qx)^2 + (py - qy)^2 + (pz - qz)^2)
+                + 2*(dp - dq)*((px - qx)*npx + (py - qy)*npy + (pz - qz)*npz)
+                + (dp - dq)^2
+    by ring [h_np]
+  have hcross : (dp - dq)*((px - qx)*npx + (py - qy)*npy + (pz - qz)*npz) <= L*tau
+    by apply abs_prod_le
+  have hlip_sq : (dp - dq)^2 <= L^2 by apply abs_sq_le
+  have horth_sq : ((px - qx) + (dp - dq)*npx)^2 + ((py - qy) + (dp - dq)*npy)^2 + ((pz - qz) + (dp - dq)*npz)^2 <= B^2
+    by linear [hexp, h_base, hcross, hlip_sq, h_pyth]
+  have t_orth : sqrt(((px - qx) + (dp - dq)*npx)^2 + ((py - qy) + (dp - dq)*npy)^2 + ((pz - qz) + (dp - dq)*npz)^2) <= B
+    by nonlinear [horth_sq, B_nonneg]
+  have t_curv_sq : (dq*(npx - nqx))^2 + (dq*(npy - nqy))^2 + (dq*(npz - nqz))^2
+                   = dq^2 * ((npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2)
+    by ring
+  have h_dq_sq : dq^2 <= R^2 by apply abs_sq_le
+  have h_dn_nonneg : 0 <= (npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2 by nonlinear
+  have h_nk_sq : (npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2 <= kappa^2
+    by apply sqrt_le_sq
+  have h_curv_bound_sq : (dq*(npx - nqx))^2 + (dq*(npy - nqy))^2 + (dq*(npz - nqz))^2 <= (R*kappa)^2
+    by nonlinear [t_curv_sq, h_dq_sq, h_nk_sq, h_dn_nonneg]
+  have h_rk_nonneg : 0 <= R*kappa by nonlinear [R_nonneg, k_nonneg]
+  have t_curv : sqrt((dq*(npx - nqx))^2 + (dq*(npy - nqy))^2 + (dq*(npz - nqz))^2) <= R*kappa
+    by nonlinear [h_curv_bound_sq, h_rk_nonneg]
+  have rewritten : ((px + dp*npx) - (qx + dq*nqx))^2
+                   + ((py + dp*npy) - (qy + dq*nqy))^2
+                   + ((pz + dp*npz) - (qz + dq*nqz))^2
+                   = (((px - qx) + (dp - dq)*npx) + dq*(npx - nqx))^2
+                     + (((py - qy) + (dp - dq)*npy) + dq*(npy - nqy))^2
+                     + (((pz - qz) + (dp - dq)*npz) + dq*(npz - nqz))^2
+    by ring [eqx, eqy, eqz]
+  have h_eq_sqrt : sqrt(((px + dp*npx) - (qx + dq*nqx))^2
+                        + ((py + dp*npy) - (qy + dq*nqy))^2
+                        + ((pz + dp*npz) - (qz + dq*nqz))^2)
+                   = sqrt((((px - qx) + (dp - dq)*npx) + dq*(npx - nqx))^2
+                          + (((py - qy) + (dp - dq)*npy) + dq*(npy - nqy))^2
+                          + (((pz - qz) + (dp - dq)*npz) + dq*(npz - nqz))^2)
+    by rewrite rewritten { auto }
+  by linear [h_eq_sqrt, tri1, t_orth, t_curv, h_budget]
+
+# 15. Inverse Affine Z-Transfer Residual & Snapping Reach Bound (Dec 23 vctomo-pag1000).
+# Given forward affine z-calibration z_orig = a * z_true + b + e with |e| <= eps
+# (a > 0, e.g. a ~ 0.997, eps <= 4.6 vox from villa issue #3139), transferring an
+# original-volume mesh via the inverse map z_hat = (z_orig - b) / a bounds the
+# residual z-error by eps / a; any snapping reach R_reach >= eps / a + delta_sheet
+# strictly contains the true Dec 23 papyrus centerline inside [-R_reach, +R_reach].
+claim affine_z_transfer_reach_bound
+  let a : posreal
+  let b z_orig z_true z_hat eps delta_sheet R_reach : real
+  given h_inv : z_hat = (z_orig - b) / a
+  given h_err : abs(z_orig - (a * z_true + b)) <= eps
+  given h_reach : eps / a + delta_sheet <= R_reach
+  show abs(z_hat - z_true) <= eps / a
+       and abs(z_hat - z_true) + delta_sheet <= R_reach
+  example a = 0.997, b = 2.0, z_orig = 4987.0, z_true = 4997.0,
+          z_hat = 5000.0, eps = 4.6, delta_sheet = 2.0, R_reach = 15.0
+  have hdiff : z_hat - z_true = (z_orig - (a * z_true + b)) / a by ring [h_inv]
+  have hlo : -eps <= z_orig - (a * z_true + b) by linear [h_err]
+  have hhi : z_orig - (a * z_true + b) <= eps by linear [h_err]
+  have hdiv_lo : -eps / a <= (z_orig - (a * z_true + b)) / a by nonlinear [hlo]
+  have hdiv_hi : (z_orig - (a * z_true + b)) / a <= eps / a by nonlinear [hhi]
+  have habs : abs(z_hat - z_true) <= eps / a by linear [hdiff, hdiv_lo, hdiv_hi]
+  by linear [habs, h_reach]
+
+# 16. Foliation Strict Ordering Invariant (induction over M windings).
+# In ordered_multilayer_viterbi_f32, enforcing discrete step separation
+# k(i + 1) - k(i) >= dk_min with dk_min * dt >= s_min > 0 across all M adjacent
+# layer transitions proves cumulative separation (k(M) - k(0)) * dt >= M * s_min
+# and strict ordering k(0) * dt < k(M) * dt for every M >= 1.
+claim foliation_strict_ordering_invariant
+  let k : int -> int
+  let dk_min : nat
+  let M : nat
+  let dt s_min : posreal
+  given h_sep : forall i = 0 to M - 1, dk_min <= k(i + 1) - k(i)
+  given h_smin : s_min <= dk_min * dt
+  show M * s_min <= (k(M) - k(0)) * dt and (1 <= M -> k(0) * dt < k(M) * dt)
+  example dk_min = 12, M = 5, dt = 1.0, s_min = 10.0, k(i) = 15 * i
+  have hint : M * dk_min <= k(M) - k(0)
+  by induction on M {
+    have h0 : k(0) - k(0) = 0 by ring
+    by linear [h0]
+  } {
+    have hlast : dk_min <= k(M + 1) - k(M) by apply h_sep at M
+    have hsplit : k(M + 1) - k(0) = (k(M) - k(0)) + (k(M + 1) - k(M)) by ring
+    by linear [ih, hlast, hsplit]
+  }
+  have h1 : (M * dk_min) * dt <= (k(M) - k(0)) * dt by nonlinear [hint]
+  have h2 : M * s_min <= M * (dk_min * dt) by nonlinear [h_smin]
+  have h3 : (M * dk_min) * dt = M * (dk_min * dt) by ring
+  have hcum : M * s_min <= (k(M) - k(0)) * dt by linear [h1, h2, h3]
+  have hstrict : 1 <= M -> k(0) * dt < k(M) * dt by {
+    intro hm
+    have hpos : 0 < M * s_min by nonlinear [hm]
+    have hdiff : (k(M) - k(0)) * dt = k(M) * dt - k(0) * dt by ring
+    by linear [hcum, hpos, hdiff]
+  }
+  by auto
+
+# 17. Foliation Pitch Delamination Rejection.
+# Given winding pitch Lambda > 0, hard minimum separation s_min >= alpha * Lambda
+# (e.g. alpha in (0, 1)), and an internal delamination split of width delta_delam
+# strictly below alpha * Lambda, any admissible next wrap t_next >= t_cur + s_min
+# lies strictly beyond the split sub-peak t_cur + delta_delam by at least
+# s_min - delta_delam > 0 and leaves margin >= (1 - alpha) * Lambda > 0 below Lambda.
+claim foliation_pitch_delamination_rejection
+  let t_cur t_next Lambda alpha s_min delta_delam : real
+  given h_lam : 0 < Lambda
+  given h_alpha : 0 < alpha and alpha < 1
+  given h_smin_lb : alpha * Lambda <= s_min
+  given h_delam_lt : delta_delam < alpha * Lambda
+  given h_next : s_min <= t_next - t_cur
+  show t_cur + delta_delam < t_next
+       and 0 < s_min - delta_delam
+       and s_min - delta_delam <= t_next - (t_cur + delta_delam)
+       and delta_delam < Lambda
+  example t_cur = 10.0, t_next = 55.0, Lambda = 90.0, alpha = 0.45,
+          s_min = 42.0, delta_delam = 22.0
+  have hgap_pos : 0 < s_min - delta_delam by linear [h_smin_lb, h_delam_lt]
+  have hbound : s_min - delta_delam <= t_next - (t_cur + delta_delam) by linear [h_next]
+  have hstrict : t_cur + delta_delam < t_next by linear [hgap_pos, hbound]
+  have hlam_gt : alpha * Lambda < Lambda by nonlinear [h_lam, h_alpha]
+  have hdelam_lam : delta_delam < Lambda by linear [h_delam_lt, hlam_gt]
+  by auto
+
+# 18. Non-Reversing Front Marching Step Cone Invariant.
+# In grow_sheet_from_seed, clamping each unit marched direction v = (vx, vy, vz)
+# inside the cone u . v >= c_min > 0 around unit previous heading u = (ux, uy, uz)
+# guarantees strictly positive forward progress h * (u . v) >= h * c_min > 0 and
+# bounds the squared deviation ||h*v - h*u||^2 <= 2 * h^2 * (1 - c_min).
+claim front_march_step_non_reversing
+  let ux uy uz vx vy vz h c_min : real
+  given h_u : ux^2 + uy^2 + uz^2 = 1
+  given h_v : vx^2 + vy^2 + vz^2 = 1
+  given h_pos : 0 < h
+  given h_cmin : 0 < c_min and c_min <= 1
+  given h_cone : c_min <= ux*vx + uy*vy + uz*vz
+  show h * c_min <= h * (ux*vx + uy*vy + uz*vz)
+       and 0 < h * (ux*vx + uy*vy + uz*vz)
+       and (h*vx - h*ux)^2 + (h*vy - h*uy)^2 + (h*vz - h*uz)^2 <= 2 * h^2 * (1 - c_min)
+  example ux = 1.0, uy = 0.0, uz = 0.0, vx = 0.8, vy = 0.6, vz = 0.0, h = 12.0, c_min = 0.8
+  have hprog : h * c_min <= h * (ux*vx + uy*vy + uz*vz) by nonlinear [h_pos, h_cone]
+  have hhc : 0 < h * c_min by nonlinear [h_pos, h_cmin]
+  have hprog_pos : 0 < h * (ux*vx + uy*vy + uz*vz) by linear [hprog, hhc]
+  have hsq_id : (h*vx - h*ux)^2 + (h*vy - h*uy)^2 + (h*vz - h*uz)^2
+                = h^2 * (2 - 2 * (ux*vx + uy*vy + uz*vz))
+    by ring [h_u, h_v]
+  have hsq_le : h^2 * (2 - 2 * (ux*vx + uy*vy + uz*vz)) <= 2 * h^2 * (1 - c_min)
+    by nonlinear [h_cone, h_pos]
+  have hdev : (h*vx - h*ux)^2 + (h*vy - h*uy)^2 + (h*vz - h*uz)^2 <= 2 * h^2 * (1 - c_min)
+    by linear [hsq_id, hsq_le]
+  by auto
+
+# 19. Joint Multi-Layer Edge Lipschitz & Non-Crossing Separation Invariant.
+# When adjacent vertices u, v on adjacent wraps (0, 1) satisfy both per-layer
+# Lipschitz bounds |t0u - t0v| <= L, |t1u - t1v| <= L and vertex separation
+# t1u - t0u >= s_min, t1v - t0v >= s_min (s_min > 0), EVERY linearly interpolated
+# edge point alpha in [0, 1] preserves strict separation >= s_min > 0 AND the
+# inter-layer gap varies across the edge by at most 2 * L.
+claim foliation_multilayer_edge_and_separation_joint
+  let t0u t0v t1u t1v L s_min alpha : real
+  given h_s : 0 < s_min
+  given h_a : 0 <= alpha and alpha <= 1
+  given h_lip0 : abs(t0u - t0v) <= L
+  given h_lip1 : abs(t1u - t1v) <= L
+  given h_sepu : s_min <= t1u - t0u
+  given h_sepv : s_min <= t1v - t0v
+  show s_min <= ((1 - alpha)*t1u + alpha*t1v) - ((1 - alpha)*t0u + alpha*t0v)
+       and 0 < ((1 - alpha)*t1u + alpha*t1v) - ((1 - alpha)*t0u + alpha*t0v)
+       and abs((t1u - t0u) - (t1v - t0v)) <= 2 * L
+  example t0u = 0.0, t0v = 1.5, t1u = 35.0, t1v = 36.0, L = 2.0, s_min = 30.0, alpha = 0.5
+  have h1ma : 0 <= 1 - alpha by linear [h_a]
+  have hterm1 : (1 - alpha) * s_min <= (1 - alpha) * (t1u - t0u) by nonlinear [h1ma, h_sepu]
+  have hterm2 : alpha * s_min <= alpha * (t1v - t0v) by nonlinear [h_a, h_sepv]
+  have hid : ((1 - alpha)*t1u + alpha*t1v) - ((1 - alpha)*t0u + alpha*t0v)
+             = (1 - alpha)*(t1u - t0u) + alpha*(t1v - t0v)
+    by ring
+  have hs_id : (1 - alpha) * s_min + alpha * s_min = s_min by ring
+  have hsep_edge : s_min <= ((1 - alpha)*t1u + alpha*t1v) - ((1 - alpha)*t0u + alpha*t0v)
+    by linear [hterm1, hterm2, hid, hs_id]
+  have hsep_pos : 0 < ((1 - alpha)*t1u + alpha*t1v) - ((1 - alpha)*t0u + alpha*t0v)
+    by linear [hsep_edge, h_s]
+  have hgap_split : (t1u - t0u) - (t1v - t0v) = (t1u - t1v) - (t0u - t0v) by ring
+  have hgap_lip : abs((t1u - t0u) - (t1v - t0v)) <= 2 * L by linear [hgap_split, h_lip0, h_lip1]
+  by auto
+
+# 20. Curved-Ray Cumulative Arc-Length to Exact 3D Euclidean Separation Bound.
+# Along a curved ray gamma(s) whose unit tangent stays within cone gamma'(s) . n0 >= c_ray > 0
+# of unit reference direction n0 = (nx, ny, nz), integrating over arc length L >= s_min > 0
+# produces displacement Delta = (dx, dy, dz) with projection dx*nx + dy*ny + dz*nz >= L * c_ray.
+# By 3D Cauchy-Schwarz, exact 3D Euclidean separation satisfies ||Delta|| >= L * c_ray >= s_min * c_ray > 0.
+claim curved_recenter_cumulative_separation
+  let dx dy dz nx ny nz L s_min c_ray : real
+  given h_n : nx^2 + ny^2 + nz^2 = 1
+  given h_smin : 0 < s_min
+  given h_L : s_min <= L
+  given h_c : 0 < c_ray and c_ray <= 1
+  given h_proj : L * c_ray <= dx*nx + dy*ny + dz*nz
+  show s_min * c_ray <= sqrt(dx^2 + dy^2 + dz^2)
+       and L * c_ray <= sqrt(dx^2 + dy^2 + dz^2)
+       and 0 < sqrt(dx^2 + dy^2 + dz^2)
+  example dx = 32.0, dy = 10.0, dz = 0.0, nx = 1.0, ny = 0.0, nz = 0.0,
+          L = 35.0, s_min = 28.0, c_ray = 0.8
+  have h_sc_pos : 0 < s_min * c_ray by nonlinear [h_smin, h_c]
+  have h_sl : s_min * c_ray <= L * c_ray by nonlinear [h_L, h_c]
+  have h_lc_pos : 0 < L * c_ray by linear [h_sc_pos, h_sl]
+  have h_cs : (dx*nx + dy*ny + dz*nz)^2 <= (dx^2 + dy^2 + dz^2) * (nx^2 + ny^2 + nz^2)
+    by nonlinear [square(dx*ny - dy*nx), square(dy*nz - dz*ny), square(dz*nx - dx*nz)]
+  have h_sq_d : (dx*nx + dy*ny + dz*nz)^2 <= dx^2 + dy^2 + dz^2 by linear [h_cs, h_n]
+  have h_lc_sq : (L * c_ray)^2 <= (dx*nx + dy*ny + dz*nz)^2 by nonlinear [h_proj, h_lc_pos]
+  have h_norm_sq : (L * c_ray)^2 <= dx^2 + dy^2 + dz^2 by linear [h_sq_d, h_lc_sq]
+  have h_nonneg : 0 <= dx^2 + dy^2 + dz^2 by nonlinear
+  have h_lc_le : L * c_ray <= sqrt(dx^2 + dy^2 + dz^2) by nonlinear [h_norm_sq, h_lc_pos, h_nonneg]
+  have h_sc_le : s_min * c_ray <= sqrt(dx^2 + dy^2 + dz^2) by linear [h_sl, h_lc_le]
+  have h_gt0 : 0 < sqrt(dx^2 + dy^2 + dz^2) by linear [h_sc_pos, h_sc_le]
+  by auto
+
+# 21. Wavefront Multi-Neighbor Convex-Hull Consensus Error Bound (ScrollFoliate v2.0).
+# Fusing up to 4 locked neighbor predictions p1..p4 (with non-negative confidence weights
+# w1 + w2 + w3 + w4 = 1) each within 3D error ||pk - t|| <= eps produces a consensus
+# prediction c = sum w_k * p_k whose 3D error stays within ||c - t|| <= eps AND whose
+# squared error satisfies the exact convex Jensen bound ||c - t||^2 <= sum w_k * ||pk - t||^2.
+claim wavefront_multi_neighbor_convex_hull_bound
+  let w1 w2 w3 w4 eps : real
+  let e1x e1y e1z e2x e2y e2z e3x e3y e3z e4x e4y e4z : real
+  let cx cy cz : real
+  given hw1 : 0 <= w1
+  given hw2 : 0 <= w2
+  given hw3 : 0 <= w3
+  given hw4 : 0 <= w4
+  given hsum : w1 + w2 + w3 + w4 = 1
+  given heps : 0 <= eps
+  given h1 : sqrt(e1x^2 + e1y^2 + e1z^2) <= eps
+  given h2 : sqrt(e2x^2 + e2y^2 + e2z^2) <= eps
+  given h3 : sqrt(e3x^2 + e3y^2 + e3z^2) <= eps
+  given h4 : sqrt(e4x^2 + e4y^2 + e4z^2) <= eps
+  given hcx : cx = w1*e1x + w2*e2x + w3*e3x + w4*e4x
+  given hcy : cy = w1*e1y + w2*e2y + w3*e3y + w4*e4y
+  given hcz : cz = w1*e1z + w2*e2z + w3*e3z + w4*e4z
+  show sqrt(cx^2 + cy^2 + cz^2) <= eps
+       and cx^2 + cy^2 + cz^2 <= w1*(e1x^2 + e1y^2 + e1z^2)
+                                + w2*(e2x^2 + e2y^2 + e2z^2)
+                                + w3*(e3x^2 + e3y^2 + e3z^2)
+                                + w4*(e4x^2 + e4y^2 + e4z^2)
+  example w1 = 0.25, w2 = 0.25, w3 = 0.25, w4 = 0.25, eps = 2.0,
+          e1x = 1.0, e1y = 0.0, e1z = 0.0, e2x = -1.0, e2y = 0.0, e2z = 0.0,
+          e3x = 0.0, e3y = 1.0, e3z = 0.0, e4x = 0.0, e4y = -1.0, e4z = 0.0
+  have hn1 : 0 <= e1x^2 + e1y^2 + e1z^2 by nonlinear
+  have hn2 : 0 <= e2x^2 + e2y^2 + e2z^2 by nonlinear
+  have hn3 : 0 <= e3x^2 + e3y^2 + e3z^2 by nonlinear
+  have hn4 : 0 <= e4x^2 + e4y^2 + e4z^2 by nonlinear
+  have hsq1 : e1x^2 + e1y^2 + e1z^2 <= eps^2 by apply sqrt_le_sq
+  have hsq2 : e2x^2 + e2y^2 + e2z^2 <= eps^2 by apply sqrt_le_sq
+  have hsq3 : e3x^2 + e3y^2 + e3z^2 <= eps^2 by apply sqrt_le_sq
+  have hsq4 : e4x^2 + e4y^2 + e4z^2 <= eps^2 by apply sqrt_le_sq
+  have jx_id : (w1*e1x^2 + w2*e2x^2 + w3*e3x^2 + w4*e4x^2) - cx^2
+               = w1*(e1x - cx)^2 + w2*(e2x - cx)^2 + w3*(e3x - cx)^2 + w4*(e4x - cx)^2
+    by ring [hcx, hsum]
+  have jy_id : (w1*e1y^2 + w2*e2y^2 + w3*e3y^2 + w4*e4y^2) - cy^2
+               = w1*(e1y - cy)^2 + w2*(e2y - cy)^2 + w3*(e3y - cy)^2 + w4*(e4y - cy)^2
+    by ring [hcy, hsum]
+  have jz_id : (w1*e1z^2 + w2*e2z^2 + w3*e3z^2 + w4*e4z^2) - cz^2
+               = w1*(e1z - cz)^2 + w2*(e2z - cz)^2 + w3*(e3z - cz)^2 + w4*(e4z - cz)^2
+    by ring [hcz, hsum]
+  have jx_nn : 0 <= w1*(e1x - cx)^2 + w2*(e2x - cx)^2 + w3*(e3x - cx)^2 + w4*(e4x - cx)^2
+    by nonlinear [hw1, hw2, hw3, hw4]
+  have jy_nn : 0 <= w1*(e1y - cy)^2 + w2*(e2y - cy)^2 + w3*(e3y - cy)^2 + w4*(e4y - cy)^2
+    by nonlinear [hw1, hw2, hw3, hw4]
+  have jz_nn : 0 <= w1*(e1z - cz)^2 + w2*(e2z - cz)^2 + w3*(e3z - cz)^2 + w4*(e4z - cz)^2
+    by nonlinear [hw1, hw2, hw3, hw4]
+  have hjensen : cx^2 + cy^2 + cz^2
+                 <= w1*(e1x^2 + e1y^2 + e1z^2)
+                    + w2*(e2x^2 + e2y^2 + e2z^2)
+                    + w3*(e3x^2 + e3y^2 + e3z^2)
+                    + w4*(e4x^2 + e4y^2 + e4z^2)
+    by linear [jx_id, jy_id, jz_id, jx_nn, jy_nn, jz_nn]
+  have hw_e1 : w1*(e1x^2 + e1y^2 + e1z^2) <= w1*eps^2 by nonlinear [hw1, hsq1]
+  have hw_e2 : w2*(e2x^2 + e2y^2 + e2z^2) <= w2*eps^2 by nonlinear [hw2, hsq2]
+  have hw_e3 : w3*(e3x^2 + e3y^2 + e3z^2) <= w3*eps^2 by nonlinear [hw3, hsq3]
+  have hw_e4 : w4*(e4x^2 + e4y^2 + e4z^2) <= w4*eps^2 by nonlinear [hw4, hsq4]
+  have hsum_eps : w1*eps^2 + w2*eps^2 + w3*eps^2 + w4*eps^2 = eps^2 by ring [hsum]
+  have hc_sq : cx^2 + cy^2 + cz^2 <= eps^2
+    by linear [hjensen, hw_e1, hw_e2, hw_e3, hw_e4, hsum_eps]
+  have hc_nn : 0 <= cx^2 + cy^2 + cz^2 by nonlinear
+  have hc_norm : sqrt(cx^2 + cy^2 + cz^2) <= eps by nonlinear [hc_sq, hc_nn, heps]
+  by auto
+
+# 22. Diffeomorphic Ray-Bundle Flow Positive Jacobian & Bi-Lipschitz Separation Bound.
+# For any macro-step ds along curved ray tangents satisfying ||t_u - t_v|| <= L_t * ||p_u - p_v||
+# with |ds| * L_t <= 1 - gamma_flow (0 < gamma_flow <= 1), the updated ray cross-section
+# p_next = p + ds * t preserves strict bi-Lipschitz spacing:
+#   gamma_flow * ||p_u - p_v|| <= ||p_next_u - p_next_v|| <= (2 - gamma_flow) * ||p_u - p_v||.
+claim diffeomorphic_flow_jacobian_positive
+  let dx dy dz dtx dty dtz ds L_t gamma_flow : real
+  given h_gam : 0 < gamma_flow and gamma_flow <= 1
+  given h_t_lip : sqrt(dtx^2 + dty^2 + dtz^2) <= L_t * sqrt(dx^2 + dy^2 + dz^2)
+  given h_step : abs(ds) * L_t <= 1 - gamma_flow
+  show gamma_flow * sqrt(dx^2 + dy^2 + dz^2)
+       <= sqrt((dx + ds*dtx)^2 + (dy + ds*dty)^2 + (dz + ds*dtz)^2)
+       and sqrt((dx + ds*dtx)^2 + (dy + ds*dty)^2 + (dz + ds*dtz)^2)
+           <= (2 - gamma_flow) * sqrt(dx^2 + dy^2 + dz^2)
+       and (0 < sqrt(dx^2 + dy^2 + dz^2)
+            -> 0 < sqrt((dx + ds*dtx)^2 + (dy + ds*dty)^2 + (dz + ds*dtz)^2))
+  example dx = 4.0, dy = 0.0, dz = 0.0, dtx = 0.05, dty = 0.0, dtz = 0.0,
+          ds = 5.0, L_t = 0.05, gamma_flow = 0.5
+  have hd_nn : 0 <= dx^2 + dy^2 + dz^2 by nonlinear
+  have ht_nn : 0 <= dtx^2 + dty^2 + dtz^2 by nonlinear
+  have hsd_nn : 0 <= sqrt(dx^2 + dy^2 + dz^2) by positive
+  have hst_nn : 0 <= sqrt(dtx^2 + dty^2 + dtz^2) by positive
+  have hds_nn : 0 <= abs(ds) by nonlinear
+  have hds_sq : ds^2 = abs(ds)^2 by nonlinear
+  have hst_sq : sqrt(dtx^2 + dty^2 + dtz^2)^2 = dtx^2 + dty^2 + dtz^2 by ring
+  have hmul_sq : (ds*dtx)^2 + (ds*dty)^2 + (ds*dtz)^2 = (abs(ds) * sqrt(dtx^2 + dty^2 + dtz^2))^2
+    by ring [hds_sq, hst_sq]
+  have hmul_nn : 0 <= (ds*dtx)^2 + (ds*dty)^2 + (ds*dtz)^2 by nonlinear
+  have hrhs_nn : 0 <= abs(ds) * sqrt(dtx^2 + dty^2 + dtz^2) by nonlinear [hds_nn, hst_nn]
+  have hmul_norm : sqrt((ds*dtx)^2 + (ds*dty)^2 + (ds*dtz)^2)
+                   <= abs(ds) * sqrt(dtx^2 + dty^2 + dtz^2)
+    by nonlinear [hmul_sq, hmul_nn, hrhs_nn]
+  have hneg_sq : ((-ds)*dtx)^2 + ((-ds)*dty)^2 + ((-ds)*dtz)^2 = (abs(ds) * sqrt(dtx^2 + dty^2 + dtz^2))^2
+    by ring [hds_sq, hst_sq]
+  have hneg_nn : 0 <= ((-ds)*dtx)^2 + ((-ds)*dty)^2 + ((-ds)*dtz)^2 by nonlinear
+  have hneg_norm : sqrt(((-ds)*dtx)^2 + ((-ds)*dty)^2 + ((-ds)*dtz)^2)
+                   <= abs(ds) * sqrt(dtx^2 + dty^2 + dtz^2)
+    by nonlinear [hneg_sq, hneg_nn, hrhs_nn]
+  have h_dev1 : abs(ds) * sqrt(dtx^2 + dty^2 + dtz^2) <= abs(ds) * (L_t * sqrt(dx^2 + dy^2 + dz^2))
+    by nonlinear [hds_nn, h_t_lip]
+  have h_dev2 : abs(ds) * (L_t * sqrt(dx^2 + dy^2 + dz^2)) <= (1 - gamma_flow) * sqrt(dx^2 + dy^2 + dz^2)
+    by nonlinear [h_step, hsd_nn]
+  have h_dev : abs(ds) * sqrt(dtx^2 + dty^2 + dtz^2) <= (1 - gamma_flow) * sqrt(dx^2 + dy^2 + dz^2)
+    by linear [h_dev1, h_dev2]
+  have h_tri_up : sqrt((dx + ds*dtx)^2 + (dy + ds*dty)^2 + (dz + ds*dtz)^2)
+                  <= sqrt(dx^2 + dy^2 + dz^2) + sqrt((ds*dtx)^2 + (ds*dty)^2 + (ds*dtz)^2)
+    by apply vec3_triangle_ineq
+  have h_up_id : sqrt(dx^2 + dy^2 + dz^2) + (1 - gamma_flow) * sqrt(dx^2 + dy^2 + dz^2)
+                 = (2 - gamma_flow) * sqrt(dx^2 + dy^2 + dz^2)
+    by ring
+  have h_upper : sqrt((dx + ds*dtx)^2 + (dy + ds*dty)^2 + (dz + ds*dtz)^2)
+                 <= (2 - gamma_flow) * sqrt(dx^2 + dy^2 + dz^2)
+    by linear [h_tri_up, hmul_norm, h_dev, h_up_id]
+  have h_tri_lo : sqrt(((dx + ds*dtx) + (-ds)*dtx)^2 + ((dy + ds*dty) + (-ds)*dty)^2 + ((dz + ds*dtz) + (-ds)*dtz)^2)
+                  <= sqrt((dx + ds*dtx)^2 + (dy + ds*dty)^2 + (dz + ds*dtz)^2)
+                     + sqrt(((-ds)*dtx)^2 + ((-ds)*dty)^2 + ((-ds)*dtz)^2)
+    by apply vec3_triangle_ineq
+  have h_back_eq : ((dx + ds*dtx) + (-ds)*dtx)^2 + ((dy + ds*dty) + (-ds)*dty)^2 + ((dz + ds*dtz) + (-ds)*dtz)^2
+                   = dx^2 + dy^2 + dz^2
+    by ring
+  have h_back_sqrt : sqrt(((dx + ds*dtx) + (-ds)*dtx)^2 + ((dy + ds*dty) + (-ds)*dty)^2 + ((dz + ds*dtz) + (-ds)*dtz)^2)
+                     = sqrt(dx^2 + dy^2 + dz^2)
+    by rewrite h_back_eq { auto }
+  have h_lo_id : sqrt(dx^2 + dy^2 + dz^2) - (1 - gamma_flow) * sqrt(dx^2 + dy^2 + dz^2)
+                 = gamma_flow * sqrt(dx^2 + dy^2 + dz^2)
+    by ring
+  have h_lower : gamma_flow * sqrt(dx^2 + dy^2 + dz^2)
+                 <= sqrt((dx + ds*dtx)^2 + (dy + ds*dty)^2 + (dz + ds*dtz)^2)
+    by linear [h_tri_lo, h_back_sqrt, hneg_norm, h_dev, h_lo_id]
+  have h_strict : 0 < sqrt(dx^2 + dy^2 + dz^2)
+                  -> 0 < sqrt((dx + ds*dtx)^2 + (dy + ds*dty)^2 + (dz + ds*dtz)^2) by {
+    intro hpos
+    have hgp : 0 < gamma_flow * sqrt(dx^2 + dy^2 + dz^2) by nonlinear [h_gam, hpos]
+    by linear [hgp, h_lower]
+  }
+  by auto
+
+# 23. Unbiased Positive-Only Sub-Harmonic Penalty & Spatial Pooling SNR Gain.
+# Replacing `-w_sub * R(d/2)` with `-w_sub * max(0, R(d/2))` yields zero bias on
+# negative anti-correlation troughs (`r_half <= 0`) while strictly penalizing positive
+# double-harmonic aliases (`r_half > 0`), and pooling N >= 1 rays amplifies SNR by N >= 1.
+claim subharmonic_positive_penalty_unbiased
+  let w_sub r_half pen A sigma N : real
+  given hw : 0 < w_sub
+  given hpen : pen = w_sub * max(0, r_half)
+  given hsig : 0 < sigma
+  given hN : 1 <= N
+  show (r_half <= 0 -> pen = 0)
+       and (0 < r_half -> 0 < pen and pen = w_sub * r_half)
+       and 0 <= pen
+       and A^2 / sigma^2 <= N * (A^2 / sigma^2)
+  example w_sub = 0.55, r_half = -0.6, pen = 0.0, A = 1.0, sigma = 0.5, N = 25.0
+  have h_neg : r_half <= 0 -> pen = 0 by {
+    intro hr
+    have hm : max(0, r_half) = 0 by linear [hr]
+    by ring [hpen, hm]
+  }
+  have h_pos : 0 < r_half -> 0 < pen and pen = w_sub * r_half by {
+    intro hr
+    have hm : max(0, r_half) = r_half by linear [hr]
+    have heq : pen = w_sub * r_half by ring [hpen, hm]
+    have hgt : 0 < w_sub * r_half by nonlinear [hw, hr]
+    by linear [heq, hgt]
+  }
+  have h_nonneg : 0 <= pen by {
+    have hm : 0 <= max(0, r_half) by linear
+    by nonlinear [hpen, hw, hm]
+  }
+  have h_snr_nn : 0 <= A^2 / sigma^2 by nonlinear [hsig]
+  have h_snr : A^2 / sigma^2 <= N * (A^2 / sigma^2) by nonlinear [hN, h_snr_nn]
+  by auto
+
+# 24. Recto Bilayer Auto-Focus Slab Non-Bleed Separation Theorem.
+# When adjacent papyrus wraps have centerline separation t1 - t0 >= s_min > 0 and
+# each wrap's autofocus micro-offset + recto slab half-width satisfy
+# |delta_m| + h_slab <= alpha * s_min with 0 <= alpha < 1/2, the two recto slabs
+# remain strictly disjoint with clearance >= (1 - 2*alpha) * s_min > 0 (zero cross-wrap bleed).
+claim recto_slab_no_crosswrap_bleed
+  let t0 t1 delta0 delta1 h_slab s_min alpha : real
+  given h_smin : 0 < s_min
+  given h_alpha : 0 <= alpha and alpha < 1/2
+  given h_sep : s_min <= t1 - t0
+  given h_b0 : abs(delta0) + h_slab <= alpha * s_min
+  given h_b1 : abs(delta1) + h_slab <= alpha * s_min
+  show (1 - 2 * alpha) * s_min <= (t1 + delta1 - h_slab) - (t0 + delta0 + h_slab)
+       and 0 < (1 - 2 * alpha) * s_min
+       and t0 + delta0 + h_slab < t1 + delta1 - h_slab
+  example t0 = 0.0, t1 = 100.0, delta0 = 15.0, delta1 = -12.0,
+          h_slab = 18.0, s_min = 90.0, alpha = 0.4
+  have hd0 : delta0 + h_slab <= alpha * s_min by linear [h_b0]
+  have hd1 : -delta1 + h_slab <= alpha * s_min by linear [h_b1]
+  have h_clear_id : (t1 + delta1 - h_slab) - (t0 + delta0 + h_slab)
+                    = (t1 - t0) - (delta0 + h_slab) - (-delta1 + h_slab)
+    by ring
+  have h_rhs_id : s_min - alpha * s_min - alpha * s_min = (1 - 2 * alpha) * s_min by ring
+  have h_lb : (1 - 2 * alpha) * s_min <= (t1 + delta1 - h_slab) - (t0 + delta0 + h_slab)
+    by linear [h_clear_id, h_sep, hd0, hd1, h_rhs_id]
+  have h_1m2a : 0 < 1 - 2 * alpha by linear [h_alpha]
+  have h_pos : 0 < (1 - 2 * alpha) * s_min by nonlinear [h_1m2a, h_smin]
+  have h_strict : t0 + delta0 + h_slab < t1 + delta1 - h_slab by linear [h_lb, h_pos]
+  by auto
+
+# 25. Phase-Field Level-Set Strict Separation Bound (ScrollFoliate v3.0).
+# Along any monotone ray where the winding phase gradient satisfies
+# 0 < g_min <= dW/ds <= g_max across adjacent integer level sets (W1 - W0 = 1),
+# adjacent wraps stay strictly separated inside [1 / g_max, 1 / g_min].
+claim phase_levelset_strict_separation
+  let g_min g_max s0 s1 W0 W1 : real
+  given hg_min : 0 < g_min
+  given hg_max : g_min <= g_max
+  given h_adj : W1 - W0 = 1
+  given h_lo : g_min * (s1 - s0) <= W1 - W0
+  given h_hi : W1 - W0 <= g_max * (s1 - s0)
+  show 1 / g_max <= s1 - s0 and s1 - s0 <= 1 / g_min and 0 < s1 - s0
+  example g_min = 0.008, g_max = 0.02, s0 = 10.0, s1 = 90.0, W0 = 1.0, W1 = 2.0
+  have hg_max_pos : 0 < g_max by linear [hg_min, hg_max]
+  have h1 : 1 <= g_max * (s1 - s0) by linear [h_hi, h_adj]
+  have h2 : g_min * (s1 - s0) <= 1 by linear [h_lo, h_adj]
+  have hlb : 1 / g_max <= s1 - s0 by nonlinear [h1, hg_max_pos]
+  have hub : s1 - s0 <= 1 / g_min by nonlinear [h2, hg_min]
+  have hinv_pos : 0 < 1 / g_max by positive
+  have hpos : 0 < s1 - s0 by linear [hlb, hinv_pos]
+  by auto
+
+# 26. Mass-Metric Air-Gap Invariance & Dropout-Gated Hybrid Fusion (ScrollFoliate v3.0).
+# Across an air gap of length L_air >= 0 with residual density 0 <= m <= eps_air and
+# calibrated sheet mass M_0 >= M_min > 0, spurious phase accumulation satisfies
+# 0 <= dW_air <= (eps_air / M_min) * L_air (and vanishes when eps_air = 0).
+# Furthermore, dropout-gated convex fusion nu_eff = g * nu_sp + (1 - g) * nu_ct
+# (0 <= g <= 1) stays inside [lo, hi] and zeros phantom air halos (p_clean = m_ct = 0).
+claim mass_metric_air_gap_invariance
+  let m eps_air M_0 M_min L_air nu dW_air : real
+  let p_clean m_ct nu_sp nu_ct g nu_eff lo hi : real
+  given hm : 0 <= m and m <= eps_air
+  given hM_min : 0 < M_min
+  given hM0 : M_min <= M_0
+  given hL : 0 <= L_air
+  given hnu : nu = m / M_0
+  given hdW : dW_air = nu * L_air
+  given hg : 0 <= g and g <= 1
+  given hnu_sp : nu_sp = p_clean / M_0
+  given hnu_ct : nu_ct = m_ct / M_0
+  given hsp_b : lo <= nu_sp and nu_sp <= hi
+  given hct_b : lo <= nu_ct and nu_ct <= hi
+  given heff : nu_eff = g * nu_sp + (1 - g) * nu_ct
+  show 0 <= dW_air
+       and dW_air <= (eps_air / M_min) * L_air
+       and (eps_air = 0 -> dW_air = 0)
+       and lo <= nu_eff and nu_eff <= hi
+       and (p_clean = 0 and m_ct = 0 -> nu_eff = 0)
+  example m = 0.02, eps_air = 0.05, M_0 = 50.0, M_min = 40.0, L_air = 200.0,
+          p_clean = 40.0, m_ct = 30.0, g = 0.8, lo = 0.0, hi = 1.0
+  have hM0_pos : 0 < M_0 by linear [hM_min, hM0]
+  have hnu_nn : 0 <= nu by nonlinear [hnu, hm, hM0_pos]
+  have hdW_nn : 0 <= dW_air by nonlinear [hdW, hnu_nn, hL]
+  have heps_nn : 0 <= eps_air by linear [hm]
+  have h_step1 : m / M_0 <= eps_air / M_0 by nonlinear [hm, hM0_pos]
+  have h_step2 : eps_air / M_0 <= eps_air / M_min by nonlinear [heps_nn, hM_min, hM0, hM0_pos]
+  have hnu_ub : nu <= eps_air / M_min by linear [hnu, h_step1, h_step2]
+  have hdW_ub : dW_air <= (eps_air / M_min) * L_air by nonlinear [hdW, hnu_ub, hL]
+  have h_zero_gap : eps_air = 0 -> dW_air = 0 by {
+    intro hez
+    have hm0 : m = 0 by linear [hm, hez]
+    have hnu0 : nu = 0 by ring [hnu, hm0]
+    by ring [hdW, hnu0]
+  }
+  have h1mg : 0 <= 1 - g by linear [hg]
+  have hg0 : 0 <= g by linear [hg]
+  have hsp_lo : lo <= nu_sp by linear [hsp_b]
+  have hsp_hi : nu_sp <= hi by linear [hsp_b]
+  have hct_lo : lo <= nu_ct by linear [hct_b]
+  have hct_hi : nu_ct <= hi by linear [hct_b]
+  have hlo1 : g * lo <= g * nu_sp by nonlinear [hg0, hsp_lo]
+  have hlo2 : (1 - g) * lo <= (1 - g) * nu_ct by nonlinear [h1mg, hct_lo]
+  have hhi1 : g * nu_sp <= g * hi by nonlinear [hg0, hsp_hi]
+  have hhi2 : (1 - g) * nu_ct <= (1 - g) * hi by nonlinear [h1mg, hct_hi]
+  have hlo_id : g * lo + (1 - g) * lo = lo by ring
+  have hhi_id : g * hi + (1 - g) * hi = hi by ring
+  have heff_lo : lo <= nu_eff by linear [heff, hlo1, hlo2, hlo_id]
+  have heff_hi : nu_eff <= hi by linear [heff, hhi1, hhi2, hhi_id]
+  have h_halo : p_clean = 0 and m_ct = 0 -> nu_eff = 0 by {
+    intro hz
+    have hsp0 : nu_sp = 0 by ring [hnu_sp, hz]
+    have hct0 : nu_ct = 0 by ring [hnu_ct, hz]
+    by ring [heff, hsp0, hct0]
+  }
+  by auto
+
+# 27. Multiscale Box-Averaged Alignment & Error Contraction (ScrollFoliate v3.0).
+# Center-aligned pyramid coordinate map p_fine = r * p_coarse + (r - 1)/2 (r >= 1)
+# admits exact inverse (p_fine - (r - 1)/2) / r = p_coarse, and coarse-to-fine
+# normal residual contraction |e_fine| <= eta * |e_coarse| (0 <= eta < 1)
+# strictly shrinks nonzero alignment errors.
+claim multiscale_coarse_to_fine_error_contraction
+  let p_coarse p_fine p_inv r e_coarse e_fine eta : real
+  given hr : 1 <= r
+  given h_fwd : p_fine = r * p_coarse + (r - 1) / 2
+  given h_inv : p_inv = (p_fine - (r - 1) / 2) / r
+  given h_eta : 0 <= eta and eta < 1
+  given h_contract : abs(e_fine) <= eta * abs(e_coarse)
+  show p_inv = p_coarse
+       and abs(e_fine) <= abs(e_coarse)
+       and (0 < abs(e_coarse) -> abs(e_fine) < abs(e_coarse))
+  example p_coarse = 12.0, r = 2.0, e_coarse = 4.0, e_fine = 1.5, eta = 0.5
+  have hr_pos : 0 < r by linear [hr]
+  have hnum : p_fine - (r - 1) / 2 = r * p_coarse by ring [h_fwd]
+  have h_round : p_inv = p_coarse by nonlinear [h_inv, hnum, hr_pos]
+  have he_nn : 0 <= abs(e_coarse) by nonlinear
+  have h_le1 : eta * abs(e_coarse) <= abs(e_coarse) by nonlinear [h_eta, he_nn]
+  have h_le : abs(e_fine) <= abs(e_coarse) by linear [h_contract, h_le1]
+  have h_strict : 0 < abs(e_coarse) -> abs(e_fine) < abs(e_coarse) by {
+    intro hpos
+    have hlt : eta * abs(e_coarse) < abs(e_coarse) by nonlinear [h_eta, hpos]
+    by linear [h_contract, hlt]
+  }
+  by auto
+
+# 28. Atlas Phase-Locked Seam Blending Bounds (ScrollFoliate v3.0).
+# Raised-cosine convex blending (w1 + w2 = 1, w1, w2 >= 0) of two phase-locked
+# tile points satisfying |W_i - W_seed| <= tol and |d_i| <= R preserves both
+# |W_blend - W_seed| <= tol and |d_blend| <= R across every tile seam.
+claim atlas_phase_locked_seam_bounds
+  let w1 w2 W1 W2 W_seed W_blend d1 d2 d_blend tol R : real
+  given hw1 : 0 <= w1
+  given hw2 : 0 <= w2
+  given hsum : w1 + w2 = 1
+  given hW1 : abs(W1 - W_seed) <= tol
+  given hW2 : abs(W2 - W_seed) <= tol
+  given hd1 : abs(d1) <= R
+  given hd2 : abs(d2) <= R
+  given hWb : W_blend = w1 * W1 + w2 * W2
+  given hdb : d_blend = w1 * d1 + w2 * d2
+  show abs(W_blend - W_seed) <= tol and abs(d_blend) <= R
+  example w1 = 0.3, w2 = 0.7, W1 = 1.2, W2 = 0.85, W_seed = 1.0,
+          d1 = -1.5, d2 = 2.0, tol = 0.35, R = 3.0
+  have hW_id : W_blend - W_seed = w1 * (W1 - W_seed) + w2 * (W2 - W_seed) by ring [hWb, hsum]
+  have hW1_lo : -tol <= W1 - W_seed by linear [hW1]
+  have hW1_hi : W1 - W_seed <= tol by linear [hW1]
+  have hW2_lo : -tol <= W2 - W_seed by linear [hW2]
+  have hW2_hi : W2 - W_seed <= tol by linear [hW2]
+  have hl1 : w1 * (-tol) <= w1 * (W1 - W_seed) by nonlinear [hw1, hW1_lo]
+  have hl2 : w2 * (-tol) <= w2 * (W2 - W_seed) by nonlinear [hw2, hW2_lo]
+  have hu1 : w1 * (W1 - W_seed) <= w1 * tol by nonlinear [hw1, hW1_hi]
+  have hu2 : w2 * (W2 - W_seed) <= w2 * tol by nonlinear [hw2, hW2_hi]
+  have hlo_t : -tol = w1 * (-tol) + w2 * (-tol) by ring [hsum]
+  have hhi_t : tol = w1 * tol + w2 * tol by ring [hsum]
+  have hW_abs : abs(W_blend - W_seed) <= tol by linear [hW_id, hl1, hl2, hu1, hu2, hlo_t, hhi_t]
+  have hd1_lo : -R <= d1 by linear [hd1]
+  have hd1_hi : d1 <= R by linear [hd1]
+  have hd2_lo : -R <= d2 by linear [hd2]
+  have hd2_hi : d2 <= R by linear [hd2]
+  have dl1 : w1 * (-R) <= w1 * d1 by nonlinear [hw1, hd1_lo]
+  have dl2 : w2 * (-R) <= w2 * d2 by nonlinear [hw2, hd2_lo]
+  have du1 : w1 * d1 <= w1 * R by nonlinear [hw1, hd1_hi]
+  have du2 : w2 * d2 <= w2 * R by nonlinear [hw2, hd2_hi]
+  have hlo_r : -R = w1 * (-R) + w2 * (-R) by ring [hsum]
+  have hhi_r : R = w1 * R + w2 * R by ring [hsum]
+  have hd_abs : abs(d_blend) <= R by linear [hdb, dl1, dl2, du1, du2, hlo_r, hhi_r]
+  by auto
+
+# 29. Slab-Phase Stitch Gauge Consistency (ScrollFoliate v4.0).
+# Overlapping axial slabs aligned via sign s_k in {+1, -1} (s_k^2 = 1) and shift dW_k
+# invert identically under s_k, and when overlap residual |W_aligned - W_prev| <= eps_s
+# every raised-cosine convex blend W_blend = (1 - w)*W_prev + w*W_aligned (w in [0, 1])
+# preserves |W_blend - W_prev| <= eps_s across the seam.
+claim slab_phase_stitch_gauge_consistency
+  let s_k dW_k W_raw W_prev W_aligned W_blend w eps_s : real
+  given hs : s_k^2 = 1
+  given h_align : W_aligned = s_k * W_raw + dW_k
+  given h_res : abs(W_aligned - W_prev) <= eps_s
+  given hw : 0 <= w and w <= 1
+  given h_blend : W_blend = (1 - w) * W_prev + w * W_aligned
+  show abs(W_blend - W_prev) <= eps_s
+       and (s_k = 1 or s_k = -1)
+       and s_k * (W_aligned - dW_k) = W_raw
+  example s_k = -1.0, dW_k = 7.25, W_raw = 5.2, W_prev = 2.0,
+          W_aligned = 2.05, W_blend = 2.025, w = 0.5, eps_s = 0.08
+  have h_eps : 0 <= eps_s by linear [h_res]
+  have hdiff : W_blend - W_prev = w * (W_aligned - W_prev) by ring [h_blend]
+  have hlo : -eps_s <= W_aligned - W_prev by linear [h_res]
+  have hhi : W_aligned - W_prev <= eps_s by linear [h_res]
+  have h1 : w * (-eps_s) <= w * (W_aligned - W_prev) by nonlinear [hw, hlo]
+  have h2 : w * (W_aligned - W_prev) <= w * eps_s by nonlinear [hw, hhi]
+  have h3 : -eps_s <= w * (-eps_s) by nonlinear [hw, h_eps]
+  have h4 : w * eps_s <= eps_s by nonlinear [hw, h_eps]
+  have hbl : abs(W_blend - W_prev) <= eps_s by linear [hdiff, h1, h2, h3, h4]
+  have hinv_raw : s_k * (W_aligned - dW_k) = s_k^2 * W_raw by ring [h_align]
+  have hinv : s_k * (W_aligned - dW_k) = W_raw by nonlinear [hinv_raw, hs]
+  have hfac : (s_k - 1) * (s_k + 1) = 0 by ring [hs]
+  have hsign : s_k = 1 or s_k = -1 by nonlinear [hfac]
+  by auto
+
+# 30. Nyquist Phase-Lock Alias-Free Bound (ScrollFoliate v4.0).
+# Sampling a winding field of pitch Lambda > 0 at voxel spacing h > 0 satisfying
+# h <= alpha * Lambda (0 < alpha < 1/2) strictly bounds the per-step phase increment
+# 0 < h / Lambda <= alpha < 1/2 with strictly positive Nyquist margin.
+claim nyquist_phase_lock_alias_free_bound
+  let h Lambda alpha : real
+  given h_pos : 0 < h
+  given h_lam : 0 < Lambda
+  given h_alpha : 0 < alpha and alpha < 1/2
+  given h_nyq : h <= alpha * Lambda
+  show 0 < h / Lambda
+       and h / Lambda <= alpha
+       and h / Lambda < 1/2
+       and 0 < 1/2 - h / Lambda
+  example h = 28.8, Lambda = 76.0, alpha = 0.45
+  have hgt : 0 < h / Lambda by positive
+  have hle : h / Lambda <= alpha by nonlinear [h_nyq, h_lam]
+  have hlt : h / Lambda < 1/2 by linear [hle, h_alpha]
+  have hmar : 0 < 1/2 - h / Lambda by linear [hlt]
+  by auto
+
+# 31. Run-Level SP Consensus Convexity & Zero-Halo Gate (ScrollFoliate v4.0).
+# Under run-level consensus gating g in [0, 1] with empty-air halo gate
+# (m_ct = 0 -> p_clean = 0), fused density nu_eff = g * nu_sp + (1 - g) * nu_ct
+# stays inside [lo, hi], vanishes identically in air (m_ct = 0), preserves full
+# multi-peak split mass at g = 1, and preserves full CT dropout rescue at g = 0.
+claim run_level_sp_consensus_convexity_and_zero_halo
+  let g m_ct p_clean M_0 nu_sp nu_ct nu_eff lo hi : real
+  given hg : 0 <= g and g <= 1
+  given hM0 : 0 < M_0
+  given h_halo_gate : m_ct = 0 -> p_clean = 0
+  given hnu_sp : nu_sp = p_clean / M_0
+  given hnu_ct : nu_ct = m_ct / M_0
+  given hsp_b : lo <= nu_sp and nu_sp <= hi
+  given hct_b : lo <= nu_ct and nu_ct <= hi
+  given heff : nu_eff = g * nu_sp + (1 - g) * nu_ct
+  show lo <= nu_eff
+       and nu_eff <= hi
+       and (m_ct = 0 -> nu_eff = 0)
+       and (g = 1 -> nu_eff = nu_sp)
+       and (g = 0 -> nu_eff = nu_ct)
+  example g = 0.8, m_ct = 30.0, p_clean = 40.0, M_0 = 50.0,
+          nu_sp = 0.8, nu_ct = 0.6, nu_eff = 0.76, lo = 0.0, hi = 1.0
+  have hg0 : 0 <= g by linear [hg]
+  have h1mg : 0 <= 1 - g by linear [hg]
+  have hsp_lo : lo <= nu_sp by linear [hsp_b]
+  have hsp_hi : nu_sp <= hi by linear [hsp_b]
+  have hct_lo : lo <= nu_ct by linear [hct_b]
+  have hct_hi : nu_ct <= hi by linear [hct_b]
+  have hlo1 : g * lo <= g * nu_sp by nonlinear [hg0, hsp_lo]
+  have hlo2 : (1 - g) * lo <= (1 - g) * nu_ct by nonlinear [h1mg, hct_lo]
+  have hhi1 : g * nu_sp <= g * hi by nonlinear [hg0, hsp_hi]
+  have hhi2 : (1 - g) * nu_ct <= (1 - g) * hi by nonlinear [h1mg, hct_hi]
+  have hlo_id : g * lo + (1 - g) * lo = lo by ring
+  have hhi_id : g * hi + (1 - g) * hi = hi by ring
+  have heff_lo : lo <= nu_eff by linear [heff, hlo1, hlo2, hlo_id]
+  have heff_hi : nu_eff <= hi by linear [heff, hhi1, hhi2, hhi_id]
+  have h_air : m_ct = 0 -> nu_eff = 0 by {
+    intro hm0
+    have hp0 : p_clean = 0 by auto
+    have hsp0 : nu_sp = 0 by ring [hnu_sp, hp0]
+    have hct0 : nu_ct = 0 by ring [hnu_ct, hm0]
+    by ring [heff, hsp0, hct0]
+  }
+  have h_split : g = 1 -> nu_eff = nu_sp by {
+    intro hg1
+    by ring [heff, hg1]
+  }
+  have h_rescue : g = 0 -> nu_eff = nu_ct by {
+    intro hg0_eq
+    by ring [heff, hg0_eq]
+  }
+  by auto
+
+# 32. Viterbi Phase-Anchored Strict Wrap Ordering (ScrollFoliate v4.0).
+# Ordered M-wrap ray Viterbi with step constraint s(m) - s(m - 1) >= s_min > 0
+# (by induction over m steps) guarantees strictly ordered non-crossing wraps
+# s(0) + M * s_min <= s(M) and 0 < s(M) - s(0) for every M >= 1.
+claim viterbi_phase_anchored_strict_wrap_ordering
+  let s : int -> real
+  let M : nat
+  let s_min : posreal
+  given h_step : forall i = 0 to M - 1, s_min <= s(i + 1) - s(i)
+  show s(0) + M * s_min <= s(M)
+       and (1 <= M -> 0 < s(M) - s(0))
+  example M = 5, s_min = 28.0, s(i) = 10.0 + 35.0 * i
+  have hcum : s(0) + M * s_min <= s(M)
+  by induction on M {
+    have h0 : s(0) + 0 * s_min = s(0) by ring
+    by linear [h0]
+  } {
+    have hlast : s_min <= s(M + 1) - s(M) by apply h_step at M
+    have hnext : s(0) + (M + 1) * s_min = (s(0) + M * s_min) + s_min by ring
+    by linear [ih, hlast, hnext]
+  }
+  have hstrict : 1 <= M -> 0 < s(M) - s(0) by {
+    intro hm
+    have hpos : 0 < M * s_min by nonlinear [hm]
+    by linear [hcum, hpos]
+  }
+  by auto
+
+
+
+
+# 33. Winding-Field Iso-Surface Distinct Integer Level-Set Separation (ScrollFoliate v5.0).
+# For any continuous scalar winding field W with Lipschitz bound |W(y) - W(x)| <= G_max * ||y - x||
+# (G_max > 0), any two points on distinct integer level sets (1 <= |W(y) - W(x)|) have strict
+# 3D Euclidean separation 1 / G_max <= ||y - x|| and 0 < ||y - x||.
+claim isosurface_distinct_levelsets_strictly_disjoint
+  let dx dy dz Wx Wy G_max : real
+  given hG : 0 < G_max
+  given h_int : 1 <= abs(Wy - Wx)
+  given h_lip : abs(Wy - Wx) <= G_max * sqrt(dx^2 + dy^2 + dz^2)
+  show 1 / G_max <= sqrt(dx^2 + dy^2 + dz^2)
+       and 0 < sqrt(dx^2 + dy^2 + dz^2)
+  example dx = 30.0, dy = 40.0, dz = 0.0, Wx = 1.0, Wy = 2.0, G_max = 0.025
+  have h1 : 1 <= G_max * sqrt(dx^2 + dy^2 + dz^2) by linear [h_int, h_lip]
+  have hlb : 1 / G_max <= sqrt(dx^2 + dy^2 + dz^2) by nonlinear [h1, hG]
+  have hinv_pos : 0 < 1 / G_max by positive
+  have hpos : 0 < sqrt(dx^2 + dy^2 + dz^2) by linear [hlb, hinv_pos]
+  by auto
+
+# 34. Arc-Length Reparameterization Isometry & Symmetric Dirichlet Energy Bound (ScrollFoliate v5.0).
+# A sheared 2D grid Jacobian with unit arc-length column a = (1, 0) and slice column b = (tau, 1)
+# (|tau| <= beta, 0 <= beta) has exact positive determinant det(J) = 1 > 0 and exact
+# Frobenius/inverse-Frobenius Symmetric Dirichlet Energy ||J||_F^2 + ||J^{-1}||_F^2 = 4 + 2*tau^2
+# <= 4 + 2*beta^2 (exact 4 when tau = 0).
+claim arclength_reparam_isometry_bound
+  let a1 a2 b1 b2 tau beta detJ sde_J : real
+  given ha1 : a1 = 1
+  given ha2 : a2 = 0
+  given hb1 : b1 = tau
+  given hb2 : b2 = 1
+  given hbeta : 0 <= beta
+  given htau : abs(tau) <= beta
+  given hdet : detJ = a1 * b2 - b1 * a2
+  given hsde : sde_J = (a1^2 + a2^2 + b1^2 + b2^2)
+                       + ((b2 / detJ)^2 + (-b1 / detJ)^2 + (-a2 / detJ)^2 + (a1 / detJ)^2)
+  show detJ = 1
+       and 0 < detJ
+       and sde_J = 4 + 2 * tau^2
+       and sde_J <= 4 + 2 * beta^2
+       and (tau = 0 -> sde_J = 4)
+  example tau = 0.25, beta = 0.5
+  have hd : detJ = 1 by ring [hdet, ha1, ha2, hb1, hb2]
+  have hd_pos : 0 < detJ by linear [hd]
+  have hs : sde_J = 4 + 2 * tau^2 by rewrite hsde, hd, ha1, ha2, hb1, hb2 { ring }
+  have htsq : tau^2 <= beta^2 by apply abs_sq_le
+  have hle : sde_J <= 4 + 2 * beta^2 by linear [hs, htsq]
+  have hz : tau = 0 -> sde_J = 4 by {
+    intro ht0
+    by ring [hs, ht0]
+  }
+  by auto
+
+# 35. C99 3D Structure Tensor Symmetry & Positive Semi-Definiteness (ScrollFoliate v5.0).
+# Any non-negatively weighted 3x3 outer-product sum J = w1 * g1 g1^T + w2 * g2 g2^T
+# (w1 >= 0, w2 >= 0) is symmetric, satisfies v^T J v >= 0 for all v = (vx, vy, vz),
+# and has non-negative trace tr(J) >= 0.
+claim c99_structure_tensor_eigen_symmetry_psd
+  let w1 w2 g1x g1y g1z g2x g2y g2z vx vy vz : real
+  let jxx jyy jzz jxy jxz jyz jyx jzx jzy quad trJ : real
+  given hw1 : 0 <= w1
+  given hw2 : 0 <= w2
+  given hjxx : jxx = w1 * g1x * g1x + w2 * g2x * g2x
+  given hjyy : jyy = w1 * g1y * g1y + w2 * g2y * g2y
+  given hjzz : jzz = w1 * g1z * g1z + w2 * g2z * g2z
+  given hjxy : jxy = w1 * g1x * g1y + w2 * g2x * g2y
+  given hjyx : jyx = w1 * g1y * g1x + w2 * g2y * g2x
+  given hjxz : jxz = w1 * g1x * g1z + w2 * g2x * g2z
+  given hjzx : jzx = w1 * g1z * g1x + w2 * g2z * g2x
+  given hjyz : jyz = w1 * g1y * g1z + w2 * g2y * g2z
+  given hjzy : jzy = w1 * g1z * g1y + w2 * g2z * g2y
+  given hquad : quad = vx*(jxx*vx + jxy*vy + jxz*vz)
+                       + vy*(jyx*vx + jyy*vy + jyz*vz)
+                       + vz*(jzx*vx + jzy*vy + jzz*vz)
+  given htr : trJ = jxx + jyy + jzz
+  show jxy = jyx and jxz = jzx and jyz = jzy and 0 <= quad and 0 <= trJ
+  example w1 = 0.6, w2 = 0.4, g1x = 1.0, g1y = 2.0, g1z = 0.0,
+          g2x = 0.0, g2y = 1.0, g2z = 3.0, vx = 2.0, vy = -1.0, vz = 0.5
+  have hs_xy : jxy = jyx by ring [hjxy, hjyx]
+  have hs_xz : jxz = jzx by ring [hjxz, hjzx]
+  have hs_yz : jyz = jzy by ring [hjyz, hjzy]
+  have hr1 : jxx*vx + jxy*vy + jxz*vz = w1*g1x*(g1x*vx + g1y*vy + g1z*vz) + w2*g2x*(g2x*vx + g2y*vy + g2z*vz)
+    by rewrite hjxx, hjxy, hjxz { ring }
+  have hr2 : jyx*vx + jyy*vy + jyz*vz = w1*g1y*(g1x*vx + g1y*vy + g1z*vz) + w2*g2y*(g2x*vx + g2y*vy + g2z*vz)
+    by rewrite hjyx, hjyy, hjyz { ring }
+  have hr3 : jzx*vx + jzy*vy + jzz*vz = w1*g1z*(g1x*vx + g1y*vy + g1z*vz) + w2*g2z*(g2x*vx + g2y*vy + g2z*vz)
+    by rewrite hjzx, hjzy, hjzz { ring }
+  have hq_id : quad = w1 * (g1x*vx + g1y*vy + g1z*vz)^2 + w2 * (g2x*vx + g2y*vy + g2z*vz)^2
+    by rewrite hquad, hr1, hr2, hr3 { ring }
+  have hs1 : 0 <= (g1x*vx + g1y*vy + g1z*vz)^2 by nonlinear
+  have hs2 : 0 <= (g2x*vx + g2y*vy + g2z*vz)^2 by nonlinear
+  have ht1 : 0 <= w1 * (g1x*vx + g1y*vy + g1z*vz)^2 by nonlinear [hw1, hs1]
+  have ht2 : 0 <= w2 * (g2x*vx + g2y*vy + g2z*vz)^2 by nonlinear [hw2, hs2]
+  have hq_nn : 0 <= quad by linear [hq_id, ht1, ht2]
+  have htr_id : trJ = w1 * (g1x^2 + g1y^2 + g1z^2) + w2 * (g2x^2 + g2y^2 + g2z^2)
+    by rewrite htr, hjxx, hjyy, hjzz { ring }
+  have hg1_nn : 0 <= g1x^2 + g1y^2 + g1z^2 by nonlinear
+  have hg2_nn : 0 <= g2x^2 + g2y^2 + g2z^2 by nonlinear
+  have htr1 : 0 <= w1 * (g1x^2 + g1y^2 + g1z^2) by nonlinear [hw1, hg1_nn]
+  have htr2 : 0 <= w2 * (g2x^2 + g2y^2 + g2z^2) by nonlinear [hw2, hg2_nn]
+  have htr_nn : 0 <= trJ by linear [htr_id, htr1, htr2]
+  by auto
+
+# 36. Multi-Scroll Disjoint Wrap Area Monotonicity & Positivity (ScrollFoliate v5.0).
+# Non-negative disjoint wrap areas A1, A2, A3, A4 >= 0 sum monotonically to
+# A_tot = A1 + A2 + A3 + A4 >= 0, with each A_k <= A_tot and A_k > 0 -> 0 < A_tot.
+claim multiscroll_area_additivity_nonnegative
+  let A1 A2 A3 A4 A_tot : real
+  given h1 : 0 <= A1
+  given h2 : 0 <= A2
+  given h3 : 0 <= A3
+  given h4 : 0 <= A4
+  given htot : A_tot = A1 + A2 + A3 + A4
+  show 0 <= A_tot
+       and A1 <= A_tot and A2 <= A_tot and A3 <= A_tot and A4 <= A_tot
+       and (0 < A1 -> 0 < A_tot)
+       and (0 < A2 -> 0 < A_tot)
+       and (0 < A3 -> 0 < A_tot)
+       and (0 < A4 -> 0 < A_tot)
+  example A1 = 10.41, A2 = 11.11, A3 = 11.51, A4 = 12.42
+  by linear [h1, h2, h3, h4, htot]
+
+# 37. Submodular Binary/Ishikawa Min-Cut Global Optimality (ScrollFoliate v6.0).
+# For any submodular pairwise energy E00 + E11 <= E01 + E10 (non-negative directed
+# cut capacity c_uv = E01 + E10 - E00 - E11 >= 0) reparameterized onto an s-t graph
+# with feasible flow (f_su, f_sv, f_ut, f_vt, f_uv) of value F = f_su + f_sv, every
+# feasible labeling (x, y) in [0, 1]^2 satisfies E_xy = K + cut_xy >= K + F, and any
+# flow-saturated feasible cut (xs, ys) with cut_star <= F attains exact strong duality
+# cut_star = F and global optimality E_star <= E_xy (no strictly lower-energy cut exists).
+claim mincut_submodular_global_optimality
+  let E00 E01 E10 E11 : real
+  let w_su w_ut w_sv w_vt c_uv K : real
+  let f_su f_sv f_ut f_vt f_uv F : real
+  let x y xs ys E_xy E_star cut_xy cut_star : real
+  given h_submod : E00 + E11 <= E01 + E10
+  given h_cuv : c_uv = E01 + E10 - E00 - E11
+  given h_u : w_su - w_ut = E10 - E00
+  given h_v : w_sv - w_vt = E11 - E10
+  given h_K : K = E00 - w_ut - w_vt
+  given h_fsu : f_su <= w_su
+  given h_fsv : f_sv <= w_sv
+  given h_fut : f_ut <= w_ut
+  given h_fvt : f_vt <= w_vt
+  given h_fuv : 0 <= f_uv and f_uv <= c_uv
+  given h_cons_u : f_su = f_ut + f_uv
+  given h_cons_v : f_sv + f_uv = f_vt
+  given h_F : F = f_su + f_sv
+  given hx : 0 <= x and x <= 1
+  given hy : 0 <= y and y <= 1
+  given hxs : 0 <= xs and xs <= 1
+  given hys : 0 <= ys and ys <= 1
+  given h_Exy : E_xy = E00*(1 - x)*(1 - y) + E01*(1 - x)*y + E10*x*(1 - y) + E11*x*y
+  given h_Estar : E_star = E00*(1 - xs)*(1 - ys) + E01*(1 - xs)*ys + E10*xs*(1 - ys) + E11*xs*ys
+  given h_cutxy : cut_xy = w_su*x + w_ut*(1 - x) + w_sv*y + w_vt*(1 - y) + c_uv*(1 - x)*y
+  given h_cutstar : cut_star = w_su*xs + w_ut*(1 - xs) + w_sv*ys + w_vt*(1 - ys) + c_uv*(1 - xs)*ys
+  given h_tight : cut_star <= F
+  show 0 <= c_uv
+       and E_xy = K + cut_xy
+       and K + F <= E_xy
+       and cut_star = F
+       and E_star = K + F
+       and E_star <= E_xy
+       and not (E_xy < E_star)
+  example E00 = 2, E01 = 5, E10 = 6, E11 = 3,
+          w_su = 4, w_ut = 0, w_sv = 0, w_vt = 3,
+          f_su = 3, f_sv = 0, f_ut = 0, f_vt = 3, f_uv = 3,
+          x = 1, y = 1, xs = 0, ys = 0
+  have hc_nn : 0 <= c_uv by linear [h_submod, h_cuv]
+  have h_eq_xy : E_xy = K + cut_xy by {
+    have h1 : w_su = w_ut + (E10 - E00) by linear [h_u]
+    have h2 : w_sv = w_vt + (E11 - E10) by linear [h_v]
+    by rewrite h_Exy, h_K, h_cutxy, h1, h2, h_cuv { ring }
+  }
+  have h_eq_star : E_star = K + cut_star by {
+    have h1 : w_su = w_ut + (E10 - E00) by linear [h_u]
+    have h2 : w_sv = w_vt + (E11 - E10) by linear [h_v]
+    by rewrite h_Estar, h_K, h_cutstar, h1, h2, h_cuv { ring }
+  }
+  have h_gap_id : cut_xy - F
+                  = (w_su - f_su)*x + (w_sv - f_sv)*y
+                    + (w_ut - f_ut)*(1 - x) + (w_vt - f_vt)*(1 - y)
+                    + (c_uv - f_uv)*(1 - x)*y + f_uv*x*(1 - y)
+    by rewrite h_cutxy, h_F, h_cons_u, <- h_cons_v { ring }
+  have h1mx : 0 <= 1 - x by linear [hx]
+  have h1my : 0 <= 1 - y by linear [hy]
+  have ht1 : 0 <= (w_su - f_su)*x by nonlinear [h_fsu, hx]
+  have ht2 : 0 <= (w_sv - f_sv)*y by nonlinear [h_fsv, hy]
+  have ht3 : 0 <= (w_ut - f_ut)*(1 - x) by nonlinear [h_fut, h1mx]
+  have ht4 : 0 <= (w_vt - f_vt)*(1 - y) by nonlinear [h_fvt, h1my]
+  have hxy1 : 0 <= (1 - x)*y by nonlinear [h1mx, hy]
+  have hxy2 : 0 <= x*(1 - y) by nonlinear [hx, h1my]
+  have ht5 : 0 <= (c_uv - f_uv)*(1 - x)*y by nonlinear [h_fuv, hxy1]
+  have ht6 : 0 <= f_uv*x*(1 - y) by nonlinear [h_fuv, hxy2]
+  have h_cut_ge : F <= cut_xy by linear [h_gap_id, ht1, ht2, ht3, ht4, ht5, ht6]
+  have h_lb : K + F <= E_xy by linear [h_eq_xy, h_cut_ge]
+  have h_gap_star : cut_star - F
+                    = (w_su - f_su)*xs + (w_sv - f_sv)*ys
+                      + (w_ut - f_ut)*(1 - xs) + (w_vt - f_vt)*(1 - ys)
+                      + (c_uv - f_uv)*(1 - xs)*ys + f_uv*xs*(1 - ys)
+    by rewrite h_cutstar, h_F, h_cons_u, <- h_cons_v { ring }
+  have h1mxs : 0 <= 1 - xs by linear [hxs]
+  have h1mys : 0 <= 1 - ys by linear [hys]
+  have hs1 : 0 <= (w_su - f_su)*xs by nonlinear [h_fsu, hxs]
+  have hs2 : 0 <= (w_sv - f_sv)*ys by nonlinear [h_fsv, hys]
+  have hs3 : 0 <= (w_ut - f_ut)*(1 - xs) by nonlinear [h_fut, h1mxs]
+  have hs4 : 0 <= (w_vt - f_vt)*(1 - ys) by nonlinear [h_fvt, h1mys]
+  have hxsy1 : 0 <= (1 - xs)*ys by nonlinear [h1mxs, hys]
+  have hxsy2 : 0 <= xs*(1 - ys) by nonlinear [hxs, h1mys]
+  have hs5 : 0 <= (c_uv - f_uv)*(1 - xs)*ys by nonlinear [h_fuv, hxsy1]
+  have hs6 : 0 <= f_uv*xs*(1 - ys) by nonlinear [h_fuv, hxsy2]
+  have h_cutstar_ge : F <= cut_star by linear [h_gap_star, hs1, hs2, hs3, hs4, hs5, hs6]
+  have h_cutstar_eq : cut_star = F by linear [h_tight, h_cutstar_ge]
+  have h_star_eq : E_star = K + F by linear [h_eq_star, h_cutstar_eq]
+  have h_opt : E_star <= E_xy by linear [h_lb, h_star_eq]
+  have h_no_lower : not (E_xy < E_star) by linear [h_opt]
+  by auto
+
+# 38. Cyclic +1 Branch-Cut Winding Monotonicity Around the Axis (ScrollFoliate v6.0).
+# For angular stations theta(i) in [0, 2*pi) with integer winding labels k(i) obeying
+# either interior angular advance (k(i+1) = k(i), theta(i) < theta(i+1)) or a +1
+# cyclic branch-cut jump across the 2*pi seam (k(i+1) = k(i) + 1, theta(i+1) < theta(i)),
+# the unwrapped winding W(i) = k(i) + theta(i)/(2*pi) increases strictly by an increment
+# in (0, 1) at every step and increases strictly across any m >= 1 steps around the axis.
+claim cyclic_branch_cut_winding_monotone
+  let k : int -> int
+  let theta : int -> real
+  let m : nat
+  given h_ang : forall i = 0 to m, 0 <= theta(i) and theta(i) < 2*pi
+  given h_step : forall i = 0 to m - 1,
+    (k(i + 1) = k(i) and theta(i) < theta(i + 1))
+    or (k(i + 1) = k(i) + 1 and theta(i + 1) < theta(i))
+  show (forall i = 0 to m - 1,
+          0 < (k(i + 1) + theta(i + 1)/(2*pi)) - (k(i) + theta(i)/(2*pi))
+          and (k(i + 1) + theta(i + 1)/(2*pi)) - (k(i) + theta(i)/(2*pi)) < 1)
+       and (1 <= m ->
+          k(0) + theta(0)/(2*pi) < k(m) + theta(m)/(2*pi)
+          and (k(m) + theta(m)/(2*pi)) - (k(0) + theta(0)/(2*pi)) < m)
+  example m = 3, theta(i) = (3*i + 2) mod 6, k(i) = floor((3*i + 2)/6)
+  have h2pi : 0 < 2*pi by positive
+  have h_local : forall i = 0 to m - 1,
+    0 < (k(i + 1) + theta(i + 1)/(2*pi)) - (k(i) + theta(i)/(2*pi))
+    and (k(i + 1) + theta(i + 1)/(2*pi)) - (k(i) + theta(i)/(2*pi)) < 1 by {
+    intro i
+    have ha0 : 0 <= theta(i) and theta(i) < 2*pi by apply h_ang at i
+    have ha1 : 0 <= theta(i + 1) and theta(i + 1) < 2*pi by apply h_ang at i + 1
+    have hst : (k(i + 1) = k(i) and theta(i) < theta(i + 1))
+               or (k(i + 1) = k(i) + 1 and theta(i + 1) < theta(i)) by apply h_step at i
+    by cases hst {
+      have hdiff : (k(i + 1) + theta(i + 1)/(2*pi)) - (k(i) + theta(i)/(2*pi))
+                   = (theta(i + 1) - theta(i)) / (2*pi) by ring [case]
+      have hpos : 0 < (theta(i + 1) - theta(i)) / (2*pi) by nonlinear [case, h2pi]
+      have hlt_num : theta(i + 1) - theta(i) < 2*pi by linear [ha0, ha1]
+      have hlt : (theta(i + 1) - theta(i)) / (2*pi) < 1 by nonlinear [hlt_num, h2pi]
+      by linear [hdiff, hpos, hlt]
+    } {
+      have hdiff : (k(i + 1) + theta(i + 1)/(2*pi)) - (k(i) + theta(i)/(2*pi))
+                   = (2*pi + theta(i + 1) - theta(i)) / (2*pi) by ring [case]
+      have hpos_num : 0 < 2*pi + theta(i + 1) - theta(i) by linear [ha0, ha1]
+      have hpos : 0 < (2*pi + theta(i + 1) - theta(i)) / (2*pi) by nonlinear [hpos_num, h2pi]
+      have hlt_num : 2*pi + theta(i + 1) - theta(i) < 2*pi by linear [case]
+      have hlt : (2*pi + theta(i + 1) - theta(i)) / (2*pi) < 1 by nonlinear [hlt_num, h2pi]
+      by linear [hdiff, hpos, hlt]
+    }
+  }
+  have h_cum : 1 <= m ->
+    k(0) + theta(0)/(2*pi) < k(m) + theta(m)/(2*pi)
+    and (k(m) + theta(m)/(2*pi)) - (k(0) + theta(0)/(2*pi)) < m by {
+    have h_ind : (0 <= (k(m) + theta(m)/(2*pi)) - (k(0) + theta(0)/(2*pi)))
+                 and ((k(m) + theta(m)/(2*pi)) - (k(0) + theta(0)/(2*pi)) <= m)
+                 and (1 <= m -> 0 < (k(m) + theta(m)/(2*pi)) - (k(0) + theta(0)/(2*pi))
+                                and (k(m) + theta(m)/(2*pi)) - (k(0) + theta(0)/(2*pi)) < m)
+    by induction on m {
+      have h0 : (k(0) + theta(0)/(2*pi)) - (k(0) + theta(0)/(2*pi)) = 0 by ring
+      by linear [h0]
+    } {
+      have hlast : 0 < (k(m + 1) + theta(m + 1)/(2*pi)) - (k(m) + theta(m)/(2*pi))
+                   and (k(m + 1) + theta(m + 1)/(2*pi)) - (k(m) + theta(m)/(2*pi)) < 1
+        by apply h_local at m
+      have hsplit : (k(m + 1) + theta(m + 1)/(2*pi)) - (k(0) + theta(0)/(2*pi))
+                    = ((k(m) + theta(m)/(2*pi)) - (k(0) + theta(0)/(2*pi)))
+                      + ((k(m + 1) + theta(m + 1)/(2*pi)) - (k(m) + theta(m)/(2*pi)))
+        by ring
+      by linear [ih, hlast, hsplit]
+    }
+    by auto
+  }
+  by auto
+
+# 39. Radial-Belt CT Mass Normalization Scale Invariance (ScrollFoliate v6.0).
+# Integrating baseline-subtracted CT intensity over n ray samples and normalizing by
+# the radial-belt single-sheet reference integral M_ref > 0 over m samples is strictly
+# invariant under any positive multiplicative scanner gain alpha > 0 and additive
+# baseline shift beta, stays non-negative for C(i) >= c_air, and equals 1 at M_raw = M_ref.
+claim radial_belt_mass_normalization_scale_invariant
+  let C R : int -> real
+  let n m : nat
+  let alpha ds : posreal
+  let beta c_air M_raw M_ref M_raw_sc M_ref_sc : real
+  given h_Mraw : M_raw = (sum i = 1 to n, (C(i) - c_air)) * ds
+  given h_Mref : M_ref = (sum j = 1 to m, (R(j) - c_air)) * ds
+  given h_Mraw_sc : M_raw_sc = (sum i = 1 to n, ((alpha * C(i) + beta) - (alpha * c_air + beta))) * ds
+  given h_Mref_sc : M_ref_sc = (sum j = 1 to m, ((alpha * R(j) + beta) - (alpha * c_air + beta))) * ds
+  given h_ref_pos : 0 < M_ref
+  given h_C_nn : forall i = 1 to n, c_air <= C(i)
+  show 0 < M_ref_sc
+       and M_raw_sc = alpha * M_raw
+       and M_ref_sc = alpha * M_ref
+       and M_raw_sc / M_ref_sc = M_raw / M_ref
+       and 0 <= M_raw_sc / M_ref_sc
+       and (M_raw = M_ref -> M_raw_sc / M_ref_sc = 1)
+  example n = 3, m = 2, alpha = 2.5, ds = 0.5, beta = 100.0, c_air = 10.0,
+          C(i) = 12.0 + i, R(j) = 15.0 + j
+  have h_sum_C : (sum i = 1 to n, ((alpha * C(i) + beta) - (alpha * c_air + beta)))
+                 = alpha * (sum i = 1 to n, (C(i) - c_air))
+  by induction on n {
+    by auto
+  } {
+    have hs1 : (sum i = 1 to n + 1, ((alpha * C(i) + beta) - (alpha * c_air + beta)))
+               = (sum i = 1 to n, ((alpha * C(i) + beta) - (alpha * c_air + beta)))
+                 + ((alpha * C(n + 1) + beta) - (alpha * c_air + beta)) by auto
+    have hs2 : (sum i = 1 to n + 1, (C(i) - c_air))
+               = (sum i = 1 to n, (C(i) - c_air)) + (C(n + 1) - c_air) by auto
+    by rewrite hs1, hs2, ih { ring }
+  }
+  have h_sum_R : (sum j = 1 to m, ((alpha * R(j) + beta) - (alpha * c_air + beta)))
+                 = alpha * (sum j = 1 to m, (R(j) - c_air))
+  by induction on m {
+    by auto
+  } {
+    have hs1 : (sum j = 1 to m + 1, ((alpha * R(j) + beta) - (alpha * c_air + beta)))
+               = (sum j = 1 to m, ((alpha * R(j) + beta) - (alpha * c_air + beta)))
+                 + ((alpha * R(m + 1) + beta) - (alpha * c_air + beta)) by auto
+    have hs2 : (sum j = 1 to m + 1, (R(j) - c_air))
+               = (sum j = 1 to m, (R(j) - c_air)) + (R(m + 1) - c_air) by auto
+    by rewrite hs1, hs2, ih { ring }
+  }
+  have h_raw_eq : M_raw_sc = alpha * M_raw by rewrite h_Mraw_sc, h_Mraw, h_sum_C { ring }
+  have h_ref_eq : M_ref_sc = alpha * M_ref by rewrite h_Mref_sc, h_Mref, h_sum_R { ring }
+  have h_ref_sc_pos : 0 < M_ref_sc by nonlinear [h_ref_eq, h_ref_pos]
+  have h_inv : M_raw_sc / M_ref_sc = M_raw / M_ref by rewrite h_raw_eq, h_ref_eq { ring }
+  have h_sum_nn : 0 <= (sum i = 1 to n, (C(i) - c_air))
+  by induction on n {
+    by auto
+  } {
+    have hc : c_air <= C(n + 1) by apply h_C_nn at n + 1
+    have hs : (sum i = 1 to n + 1, (C(i) - c_air))
+              = (sum i = 1 to n, (C(i) - c_air)) + (C(n + 1) - c_air) by auto
+    by linear [ih, hc, hs]
+  }
+  have h_raw_nn : 0 <= M_raw by nonlinear [h_Mraw, h_sum_nn]
+  have h_ratio_nn : 0 <= M_raw_sc / M_ref_sc by {
+    have h1 : 0 <= M_raw / M_ref by nonlinear [h_raw_nn, h_ref_pos]
+    by linear [h_inv, h1]
+  }
+  have h_unit : M_raw = M_ref -> M_raw_sc / M_ref_sc = 1 by {
+    intro heq
+    by rewrite h_inv, heq { ring }
+  }
+  by auto
+
+# 40. Dual-Witness Cross-Modal False-Positive Product Bound (ScrollFoliate v6.0).
+# For the 2x2 joint probability distribution (q00, q01, q10, q11) over SP-gap and CT-trough
+# false-positive events with marginals p_sp = q10 + q11, p_ct = q01 + q11, and dual
+# intersection p_dual = q11, independence or negative association (q11*q00 <= q10*q01,
+# i.e. Cov <= 0) proves p_dual <= p_sp * p_ct <= min(p_sp, p_ct), with strict improvement
+# p_dual < min(p_sp, p_ct) whenever p_sp, p_ct in (0, 1).
+claim dual_witness_false_positive_product_bound
+  let q00 q01 q10 q11 p_sp p_ct p_dual : real
+  given hq00 : 0 <= q00
+  given hq01 : 0 <= q01
+  given hq10 : 0 <= q10
+  given hq11 : 0 <= q11
+  given h_prob : q00 + q01 + q10 + q11 = 1
+  given h_sp : p_sp = q10 + q11
+  given h_ct : p_ct = q01 + q11
+  given h_dual : p_dual = q11
+  given h_neg_assoc : q11 * q00 <= q10 * q01
+  show 0 <= p_sp and p_sp <= 1
+       and 0 <= p_ct and p_ct <= 1
+       and 0 <= p_dual
+       and p_dual - p_sp * p_ct = q11 * q00 - q10 * q01
+       and p_dual <= p_sp * p_ct
+       and p_sp * p_ct <= min(p_sp, p_ct)
+       and (0 < p_sp and p_sp < 1 and 0 < p_ct and p_ct < 1 -> p_dual < min(p_sp, p_ct))
+  example q00 = 0.30, q01 = 0.10, q10 = 0.55, q11 = 0.05
+  have hsp_b : 0 <= p_sp and p_sp <= 1 by linear [hq00, hq01, hq10, hq11, h_prob, h_sp]
+  have hct_b : 0 <= p_ct and p_ct <= 1 by linear [hq00, hq01, hq10, hq11, h_prob, h_ct]
+  have hd_nn : 0 <= p_dual by linear [hq11, h_dual]
+  have hcov : p_dual - p_sp * p_ct = q11 * q00 - q10 * q01 by {
+    have hq : q00 = 1 - q01 - q10 - q11 by linear [h_prob]
+    by rewrite h_dual, h_sp, h_ct, hq { ring }
+  }
+  have hprod : p_dual <= p_sp * p_ct by linear [hcov, h_neg_assoc]
+  have hle_sp : p_sp * p_ct <= p_sp by nonlinear [hsp_b, hct_b]
+  have hle_ct : p_sp * p_ct <= p_ct by nonlinear [hsp_b, hct_b]
+  have hle_min : p_sp * p_ct <= min(p_sp, p_ct) by linear [hle_sp, hle_ct]
+  have hstrict : 0 < p_sp and p_sp < 1 and 0 < p_ct and p_ct < 1 -> p_dual < min(p_sp, p_ct) by {
+    intro hint
+    have hlt_sp : p_sp * p_ct < p_sp by nonlinear [hint]
+    have hlt_ct : p_sp * p_ct < p_ct by nonlinear [hint]
+    by linear [hprod, hlt_sp, hlt_ct]
+  }
+  by auto
+
+# 41. Corridor-Bounded Recto-Snap Zero-Crossing Separation Theorem (ScrollFoliate v6.0).
+# Given M + 1 ordered wraps with adjacent separation t(k + 1) - t(k) >= g > 0 and normal
+# snapping displacements bounded by |delta(k)| <= 0.45 * g, every consecutive snapped pair
+# preserves strict separation >= 0.10 * g > 0 and cumulative stack separation >= 0.10 * M * g.
+claim corridor_bounded_recto_snap_zero_crossing
+  let t delta : int -> real
+  let M : nat
+  let g : posreal
+  given h_gap : forall k = 0 to M - 1, g <= t(k + 1) - t(k)
+  given h_corridor : forall k = 0 to M, abs(delta(k)) <= 0.45 * g
+  show (forall k = 0 to M - 1,
+          0.10 * g <= (t(k + 1) + delta(k + 1)) - (t(k) + delta(k))
+          and 0 < (t(k + 1) + delta(k + 1)) - (t(k) + delta(k)))
+       and 0.10 * M * g <= (t(M) + delta(M)) - (t(0) + delta(0))
+       and (1 <= M -> t(0) + delta(0) < t(M) + delta(M))
+  example M = 4, g = 20.0, t(k) = 25.0 * k, delta(k) = 8.0 * (1 - 2 * (k mod 2))
+  have h_pair : forall k = 0 to M - 1,
+    0.10 * g <= (t(k + 1) + delta(k + 1)) - (t(k) + delta(k))
+    and 0 < (t(k + 1) + delta(k + 1)) - (t(k) + delta(k)) by {
+    intro k
+    have hgk : g <= t(k + 1) - t(k) by apply h_gap at k
+    have hd0 : abs(delta(k)) <= 0.45 * g by apply h_corridor at k
+    have hd1 : abs(delta(k + 1)) <= 0.45 * g by apply h_corridor at k + 1
+    have hpos : 0 < 0.10 * g by positive
+    by linear [hgk, hd0, hd1, hpos]
+  }
+  have h_cum : 0.10 * M * g <= (t(M) + delta(M)) - (t(0) + delta(0))
+  by induction on M {
+    have h0 : (t(0) + delta(0)) - (t(0) + delta(0)) = 0 by ring
+    have h1 : 0.10 * 0 * g = 0 by ring
+    by linear [h0, h1]
+  } {
+    have hlast : 0.10 * g <= (t(M + 1) + delta(M + 1)) - (t(M) + delta(M))
+                 and 0 < (t(M + 1) + delta(M + 1)) - (t(M) + delta(M))
+      by apply h_pair at M
+    have hsplit : (t(M + 1) + delta(M + 1)) - (t(0) + delta(0))
+                  = ((t(M) + delta(M)) - (t(0) + delta(0)))
+                    + ((t(M + 1) + delta(M + 1)) - (t(M) + delta(M)))
+      by ring
+    have hrhs : 0.10 * (M + 1) * g = 0.10 * M * g + 0.10 * g by ring
+    by linear [ih, hlast, hsplit, hrhs]
+  }
+  have h_strict : 1 <= M -> t(0) + delta(0) < t(M) + delta(M) by {
+    intro hm
+    have hpos : 0 < 0.10 * M * g by nonlinear [hm]
+    by linear [h_cum, hpos]
+  }
+  by auto
+
+# 42. ARAP Alternating Local Polar-Rotation & Global Quadratic Descent (ScrollFoliate v6.0).
+# For a 2D ARAP triangle/cell stencil with non-negative weights w1, w2 >= 0 (W = w1 + w2 > 0;
+# setting w2 = 0 masks torn-gap edges), alternating the exact 2D SVD polar-rotation local
+# step (c_next, s_next) and exact weighted least-squares / Gauss-Seidel global step
+# (vx_next, vy_next) preserves 0 <= E_next <= E_mid <= E_t with exact Lyapunov energy drop
+# E_t - E_next = r * ((c - c_next)^2 + (s - s_next)^2) + W * ((vx - vx_next)^2 + (vy - vy_next)^2).
+claim arap_local_global_energy_nonincreasing
+  let w1 w2 a1x a1y a2x a2y p1x p1y p2x p2y : real
+  let vx vy vx_next vy_next c s c_next s_next r W A B : real
+  let E_t E_mid E_next : real
+  given hw1 : 0 <= w1
+  given hw2 : 0 <= w2
+  given hW : W = w1 + w2
+  given hW_pos : 0 < W
+  given hR : c^2 + s^2 = 1
+  given hRn : c_next^2 + s_next^2 = 1
+  given hr_nn : 0 <= r
+  given hA : A = w1 * ((vx - a1x) * p1x + (vy - a1y) * p1y)
+                 + w2 * ((vx - a2x) * p2x + (vy - a2y) * p2y)
+  given hB : B = w1 * ((vy - a1y) * p1x - (vx - a1x) * p1y)
+                 + w2 * ((vy - a2y) * p2x - (vx - a2x) * p2y)
+  given h_polar_c : r * c_next = A
+  given h_polar_s : r * s_next = B
+  given h_glob_x : W * vx_next = w1 * (a1x + c_next * p1x - s_next * p1y)
+                                 + w2 * (a2x + c_next * p2x - s_next * p2y)
+  given h_glob_y : W * vy_next = w1 * (a1y + s_next * p1x + c_next * p1y)
+                                 + w2 * (a2y + s_next * p2x + c_next * p2y)
+  given hEt : E_t = w1 * ((vx - a1x - (c * p1x - s * p1y))^2 + (vy - a1y - (s * p1x + c * p1y))^2)
+                    + w2 * ((vx - a2x - (c * p2x - s * p2y))^2 + (vy - a2y - (s * p2x + c * p2y))^2)
+  given hEmid : E_mid = w1 * ((vx - a1x - (c_next * p1x - s_next * p1y))^2 + (vy - a1y - (s_next * p1x + c_next * p1y))^2)
+                        + w2 * ((vx - a2x - (c_next * p2x - s_next * p2y))^2 + (vy - a2y - (s_next * p2x + c_next * p2y))^2)
+  given hEnext : E_next = w1 * ((vx_next - a1x - (c_next * p1x - s_next * p1y))^2 + (vy_next - a1y - (s_next * p1x + c_next * p1y))^2)
+                          + w2 * ((vx_next - a2x - (c_next * p2x - s_next * p2y))^2 + (vy_next - a2y - (s_next * p2x + c_next * p2y))^2)
+  show 0 <= E_next
+       and E_mid <= E_t
+       and E_next <= E_mid
+       and E_next <= E_t
+       and E_t - E_next = r * ((c - c_next)^2 + (s - s_next)^2)
+                          + W * ((vx - vx_next)^2 + (vy - vy_next)^2)
+  example w1 = 1.0, w2 = 1.0,
+          a1x = 0.0, a1y = 0.0, a2x = 0.0, a2y = 0.0,
+          p1x = 1.0, p1y = 0.0, p2x = 1.0, p2y = 0.0,
+          vx = 2.0, vy = 1.5, vx_next = 0.8, vy_next = 0.6,
+          c = 1.0, s = 0.0, c_next = 0.8, s_next = 0.6, r = 5.0
+  have hn1 : (c * p1x - s * p1y)^2 + (s * p1x + c * p1y)^2 = (c^2 + s^2) * (p1x^2 + p1y^2) by ring
+  have hm1 : (c_next * p1x - s_next * p1y)^2 + (s_next * p1x + c_next * p1y)^2 = (c_next^2 + s_next^2) * (p1x^2 + p1y^2) by ring
+  have h1 : (((vx - a1x - (c * p1x - s * p1y))^2 + (vy - a1y - (s * p1x + c * p1y))^2)
+             - ((vx - a1x - (c_next * p1x - s_next * p1y))^2 + (vy - a1y - (s_next * p1x + c_next * p1y))^2))
+            = 2 * (c_next - c) * ((vx - a1x) * p1x + (vy - a1y) * p1y)
+              + 2 * (s_next - s) * ((vy - a1y) * p1x - (vx - a1x) * p1y) by {
+    have hraw : (((vx - a1x - (c * p1x - s * p1y))^2 + (vy - a1y - (s * p1x + c * p1y))^2)
+                 - ((vx - a1x - (c_next * p1x - s_next * p1y))^2 + (vy - a1y - (s_next * p1x + c_next * p1y))^2))
+                = (((c * p1x - s * p1y)^2 + (s * p1x + c * p1y)^2)
+                   - ((c_next * p1x - s_next * p1y)^2 + (s_next * p1x + c_next * p1y)^2))
+                  + 2 * (c_next - c) * ((vx - a1x) * p1x + (vy - a1y) * p1y)
+                  + 2 * (s_next - s) * ((vy - a1y) * p1x - (vx - a1x) * p1y) by ring
+    have heq : (c * p1x - s * p1y)^2 + (s * p1x + c * p1y)^2
+               = (c_next * p1x - s_next * p1y)^2 + (s_next * p1x + c_next * p1y)^2
+      by rewrite hn1, hm1, hR, hRn { ring }
+    by linear [hraw, heq]
+  }
+  have hn2 : (c * p2x - s * p2y)^2 + (s * p2x + c * p2y)^2 = (c^2 + s^2) * (p2x^2 + p2y^2) by ring
+  have hm2 : (c_next * p2x - s_next * p2y)^2 + (s_next * p2x + c_next * p2y)^2 = (c_next^2 + s_next^2) * (p2x^2 + p2y^2) by ring
+  have h2 : (((vx - a2x - (c * p2x - s * p2y))^2 + (vy - a2y - (s * p2x + c * p2y))^2)
+             - ((vx - a2x - (c_next * p2x - s_next * p2y))^2 + (vy - a2y - (s_next * p2x + c_next * p2y))^2))
+            = 2 * (c_next - c) * ((vx - a2x) * p2x + (vy - a2y) * p2y)
+              + 2 * (s_next - s) * ((vy - a2y) * p2x - (vx - a2x) * p2y) by {
+    have hraw : (((vx - a2x - (c * p2x - s * p2y))^2 + (vy - a2y - (s * p2x + c * p2y))^2)
+                 - ((vx - a2x - (c_next * p2x - s_next * p2y))^2 + (vy - a2y - (s_next * p2x + c_next * p2y))^2))
+                = (((c * p2x - s * p2y)^2 + (s * p2x + c * p2y)^2)
+                   - ((c_next * p2x - s_next * p2y)^2 + (s_next * p2x + c_next * p2y)^2))
+                  + 2 * (c_next - c) * ((vx - a2x) * p2x + (vy - a2y) * p2y)
+                  + 2 * (s_next - s) * ((vy - a2y) * p2x - (vx - a2x) * p2y) by ring
+    have heq : (c * p2x - s * p2y)^2 + (s * p2x + c * p2y)^2
+               = (c_next * p2x - s_next * p2y)^2 + (s_next * p2x + c_next * p2y)^2
+      by rewrite hn2, hm2, hR, hRn { ring }
+    by linear [hraw, heq]
+  }
+  have h_loc_ab : E_t - E_mid = 2 * (c_next - c) * A + 2 * (s_next - s) * B by {
+    have hsplit : E_t - E_mid
+                  = w1 * (((vx - a1x - (c * p1x - s * p1y))^2 + (vy - a1y - (s * p1x + c * p1y))^2)
+                          - ((vx - a1x - (c_next * p1x - s_next * p1y))^2 + (vy - a1y - (s_next * p1x + c_next * p1y))^2))
+                    + w2 * (((vx - a2x - (c * p2x - s * p2y))^2 + (vy - a2y - (s * p2x + c * p2y))^2)
+                            - ((vx - a2x - (c_next * p2x - s_next * p2y))^2 + (vy - a2y - (s_next * p2x + c_next * p2y))^2))
+      by rewrite hEt, hEmid { ring }
+    by rewrite hsplit, h1, h2, hA, hB { ring }
+  }
+  have h_loc_drop : E_t - E_mid = r * ((c - c_next)^2 + (s - s_next)^2) by {
+    have hrot : 2 * (c_next - c) * (r * c_next) + 2 * (s_next - s) * (r * s_next)
+                = r * ((c - c_next)^2 + (s - s_next)^2)
+      by ring [hR, hRn]
+    by rewrite h_loc_ab, <- h_polar_c, <- h_polar_s { linear [hrot] }
+  }
+  have h_loc_nn : 0 <= r * ((c - c_next)^2 + (s - s_next)^2) by positive
+  have h_mid_le : E_mid <= E_t by linear [h_loc_drop, h_loc_nn]
+  have h_glob_drop : E_mid - E_next = W * ((vx - vx_next)^2 + (vy - vy_next)^2) by {
+    have h_res_x : w1 * (vx_next - (a1x + c_next * p1x - s_next * p1y))
+                   + w2 * (vx_next - (a2x + c_next * p2x - s_next * p2y)) = 0 by {
+      have hx1 : (w1 * (vx_next - (a1x + c_next * p1x - s_next * p1y))
+                  + w2 * (vx_next - (a2x + c_next * p2x - s_next * p2y)))
+                 = ((w1 + w2) * vx_next
+                    - (w1 * (a1x + c_next * p1x - s_next * p1y)
+                       + w2 * (a2x + c_next * p2x - s_next * p2y))) by ring
+      by rewrite hx1, <- hW, h_glob_x { ring }
+    }
+    have h_res_y : w1 * (vy_next - (a1y + s_next * p1x + c_next * p1y))
+                   + w2 * (vy_next - (a2y + s_next * p2x + c_next * p2y)) = 0 by {
+      have hy1 : (w1 * (vy_next - (a1y + s_next * p1x + c_next * p1y))
+                  + w2 * (vy_next - (a2y + s_next * p2x + c_next * p2y)))
+                 = ((w1 + w2) * vy_next
+                    - (w1 * (a1y + s_next * p1x + c_next * p1y)
+                       + w2 * (a2y + s_next * p2x + c_next * p2y))) by ring
+      by rewrite hy1, <- hW, h_glob_y { ring }
+    }
+    have hcollect : E_mid - E_next
+                    = (w1 + w2) * ((vx - vx_next)^2 + (vy - vy_next)^2)
+                      + 2 * (vx - vx_next) * (w1 * (vx_next - (a1x + c_next * p1x - s_next * p1y))
+                                              + w2 * (vx_next - (a2x + c_next * p2x - s_next * p2y)))
+                      + 2 * (vy - vy_next) * (w1 * (vy_next - (a1y + s_next * p1x + c_next * p1y))
+                                              + w2 * (vy_next - (a2y + s_next * p2x + c_next * p2y)))
+      by rewrite hEmid, hEnext { ring }
+    by rewrite hcollect, <- hW, h_res_x, h_res_y { ring }
+  }
+  have h_glob_nn : 0 <= W * ((vx - vx_next)^2 + (vy - vy_next)^2) by positive
+  have h_next_le_mid : E_next <= E_mid by linear [h_glob_drop, h_glob_nn]
+  have h_next_le_t : E_next <= E_t by linear [h_next_le_mid, h_mid_le]
+  have h_tot_drop : E_t - E_next = r * ((c - c_next)^2 + (s - s_next)^2)
+                                   + W * ((vx - vx_next)^2 + (vy - vy_next)^2)
+    by linear [h_loc_drop, h_glob_drop]
+  have h_en1 : 0 <= w1 * ((vx_next - a1x - (c_next * p1x - s_next * p1y))^2 + (vy_next - a1y - (s_next * p1x + c_next * p1y))^2) by positive
+  have h_en2 : 0 <= w2 * ((vx_next - a2x - (c_next * p2x - s_next * p2y))^2 + (vy_next - a2y - (s_next * p2x + c_next * p2y))^2) by positive
+  have h_Enext_nn : 0 <= E_next by linear [hEnext, h_en1, h_en2]
+  by auto
+
+# 43. Whole-Scroll Single-Valued Level-Set Zero Shared-Sheet Collision (ScrollFoliate v6.0).
+# For any single-valued winding field W with Lipschitz gradient bound G_max > 0, distinct
+# integer level-sets W(x) = k1 and W(x) = k2 (k1 != k2) share zero points, separate by at
+# least |k2 - k1|/G_max >= 1/G_max > 0, and have strictly disjoint tubular neighborhoods
+# of any radius r in [0, 1/(2*G_max)) (zero shared-sheet collisions).
+claim whole_scroll_levelset_zero_shared_collision
+  let W : int -> real
+  let x x1 x2 k1 k2 : int
+  let d d1 d2 r : real
+  let G_max : posreal
+  given h_distinct : k1 != k2
+  given h_s1 : W(x1) = k1
+  given h_s2 : W(x2) = k2
+  given h_lip : abs(W(x2) - W(x1)) <= G_max * d
+  given h_tri : d <= d1 + d2
+  given h_r : 0 <= r and r < 1 / (2 * G_max)
+  show not (W(x) = k1 and W(x) = k2)
+       and 1 <= abs(k2 - k1)
+       and abs(k2 - k1) / G_max <= d
+       and 1 / G_max <= d
+       and 0 < d
+       and 0 < d - 2 * r
+       and not (d1 <= r and d2 <= r)
+  example x = 10, x1 = 1, x2 = 2, k1 = 3, k2 = 5, d = 100.0, d1 = 60.0, d2 = 40.0,
+          r = 15.0, G_max = 0.025, W(i) = 2 * i + 1
+  have h_disj : not (W(x) = k1 and W(x) = k2) by {
+    by contradiction {
+      by linear [neg, h_distinct]
+    }
+  }
+  have h_int_gap : 1 <= abs(k2 - k1) by {
+    by cases hk : k1 < k2 {
+      by linear [hk]
+    } {
+      have hgt : k2 < k1 by linear [hk, h_distinct]
+      by linear [hgt]
+    }
+  }
+  have h_lip_k : abs(k2 - k1) <= G_max * d by rewrite <- h_s1, <- h_s2 { linear [h_lip] }
+  have h_dk : abs(k2 - k1) / G_max <= d by nonlinear [h_lip_k]
+  have h_d1 : 1 / G_max <= d by {
+    have h1 : 1 <= G_max * d by linear [h_int_gap, h_lip_k]
+    by nonlinear [h1]
+  }
+  have h_inv_pos : 0 < 1 / G_max by positive
+  have h_d_pos : 0 < d by linear [h_d1, h_inv_pos]
+  have h_2r : 2 * r < 1 / G_max by {
+    have h2 : 2 * (1 / (2 * G_max)) = 1 / G_max by ring
+    by linear [h_r, h2]
+  }
+  have h_clear : 0 < d - 2 * r by linear [h_d1, h_2r]
+  have h_no_tube : not (d1 <= r and d2 <= r) by {
+    by contradiction {
+      by linear [neg, h_tri, h_clear]
+    }
+  }
+  by auto
+
+# 44. External Refiner Monotonicity, Gap, & Certificate Bounds (ScrollFoliate v6.0).
+# Applying corridor-clamped refinement shifts delta(k) = clamp(r(k), -eta*g, eta*g)
+# (0 <= eta < 1/2) to strictly ordered external wraps with gap >= g > 0 preserves strict
+# ordering and positive gap >= (1 - 2*eta)*g > 0 across all M wraps, while both dual-witness
+# product and convex-blend certificates stay strictly inside [0, 1].
+claim external_refiner_preserves_monotonicity_and_bounds
+  let t r delta t_ref : int -> real
+  let M : nat
+  let g : posreal
+  let eta c_sp c_ct lam cert_dual cert_blend : real
+  given h_eta : 0 <= eta and eta < 1/2
+  given h_gap : forall k = 0 to M - 1, g <= t(k + 1) - t(k)
+  given h_clamp : forall k = 0 to M, delta(k) = min(max(r(k), -eta * g), eta * g)
+  given h_tref : forall k = 0 to M, t_ref(k) = t(k) + delta(k)
+  given h_csp : 0 <= c_sp and c_sp <= 1
+  given h_cct : 0 <= c_ct and c_ct <= 1
+  given h_lam : 0 <= lam and lam <= 1
+  given h_cdual : cert_dual = c_sp * c_ct
+  given h_cblend : cert_blend = lam * c_sp + (1 - lam) * c_ct
+  show (forall k = 0 to M, abs(delta(k)) <= eta * g)
+       and (forall k = 0 to M - 1,
+              (1 - 2 * eta) * g <= t_ref(k + 1) - t_ref(k)
+              and 0 < t_ref(k + 1) - t_ref(k))
+       and M * (1 - 2 * eta) * g <= t_ref(M) - t_ref(0)
+       and (1 <= M -> t_ref(0) < t_ref(M))
+       and 0 <= cert_dual and cert_dual <= 1 and cert_dual <= min(c_sp, c_ct)
+       and 0 <= cert_blend and cert_blend <= 1
+  example M = 3, g = 30.0, eta = 0.45, c_sp = 0.85, c_ct = 0.90, lam = 0.5,
+          t(k) = 35.0 * k, r(k) = 20.0 - 15.0 * k,
+          delta(k) = min(max(20.0 - 15.0 * k, -13.5), 13.5),
+          t_ref(k) = 35.0 * k + min(max(20.0 - 15.0 * k, -13.5), 13.5)
+  have hetag_nn : 0 <= eta * g by nonlinear [h_eta]
+  have h_del_b : forall k = 0 to M, abs(delta(k)) <= eta * g by {
+    intro k
+    have hdk : delta(k) = min(max(r(k), -eta * g), eta * g) by apply h_clamp at k
+    have hlo : -eta * g <= delta(k) by linear [hdk, hetag_nn]
+    have hhi : delta(k) <= eta * g by linear [hdk]
+    by linear [hlo, hhi]
+  }
+  have h1m2e : 0 < 1 - 2 * eta by linear [h_eta]
+  have hg_rem_pos : 0 < (1 - 2 * eta) * g by nonlinear [h1m2e]
+  have h_pair : forall k = 0 to M - 1,
+    (1 - 2 * eta) * g <= t_ref(k + 1) - t_ref(k)
+    and 0 < t_ref(k + 1) - t_ref(k) by {
+    intro k
+    have hgk : g <= t(k + 1) - t(k) by apply h_gap at k
+    have hd0 : abs(delta(k)) <= eta * g by apply h_del_b at k
+    have hd1 : abs(delta(k + 1)) <= eta * g by apply h_del_b at k + 1
+    have ht0 : t_ref(k) = t(k) + delta(k) by apply h_tref at k
+    have ht1 : t_ref(k + 1) = t(k + 1) + delta(k + 1) by apply h_tref at k + 1
+    have hid : g - eta * g - eta * g = (1 - 2 * eta) * g by ring
+    by linear [hgk, hd0, hd1, ht0, ht1, hid, hg_rem_pos]
+  }
+  have h_cum : M * (1 - 2 * eta) * g <= t_ref(M) - t_ref(0)
+  by induction on M {
+    have h0 : t_ref(0) - t_ref(0) = 0 by ring
+    have h1 : 0 * (1 - 2 * eta) * g = 0 by ring
+    by linear [h0, h1]
+  } {
+    have hlast : (1 - 2 * eta) * g <= t_ref(M + 1) - t_ref(M)
+                 and 0 < t_ref(M + 1) - t_ref(M)
+      by apply h_pair at M
+    have hsplit : t_ref(M + 1) - t_ref(0) = (t_ref(M) - t_ref(0)) + (t_ref(M + 1) - t_ref(M)) by ring
+    have hrhs : (M + 1) * (1 - 2 * eta) * g = M * (1 - 2 * eta) * g + (1 - 2 * eta) * g by ring
+    by linear [ih, hlast, hsplit, hrhs]
+  }
+  have h_strict : 1 <= M -> t_ref(0) < t_ref(M) by {
+    intro hm
+    have hpos : 0 < M * (1 - 2 * eta) * g by nonlinear [hm, hg_rem_pos]
+    by linear [h_cum, hpos]
+  }
+  have h_cd_nn : 0 <= cert_dual by {
+    have h0 : 0 <= c_sp * c_ct by nonlinear [h_csp, h_cct]
+    by linear [h_cdual, h0]
+  }
+  have h_cd_sp : cert_dual <= c_sp by {
+    have h1 : c_sp * c_ct <= c_sp by nonlinear [h_csp, h_cct]
+    by linear [h_cdual, h1]
+  }
+  have h_cd_ct : cert_dual <= c_ct by {
+    have h2 : c_sp * c_ct <= c_ct by nonlinear [h_csp, h_cct]
+    by linear [h_cdual, h2]
+  }
+  have h_cd_min : cert_dual <= min(c_sp, c_ct) by linear [h_cd_sp, h_cd_ct]
+  have h_cd_le1 : cert_dual <= 1 by linear [h_cd_sp, h_csp]
+  have h1ml : 0 <= 1 - lam by linear [h_lam]
+  have h_cb_lo1 : 0 <= lam * c_sp by nonlinear [h_lam, h_csp]
+  have h_cb_lo2 : 0 <= (1 - lam) * c_ct by nonlinear [h1ml, h_cct]
+  have h_cb_nn : 0 <= cert_blend by linear [h_cblend, h_cb_lo1, h_cb_lo2]
+  have h_cb_hi1 : lam * c_sp <= lam by nonlinear [h_lam, h_csp]
+  have h_cb_hi2 : (1 - lam) * c_ct <= 1 - lam by nonlinear [h1ml, h_cct]
+  have h_cb_le1 : cert_blend <= 1 by linear [h_cblend, h_cb_hi1, h_cb_hi2]
+  by auto
+
+# 45. Super-Node Coarsening Preserves Cut-Set, Ray Separation, & Global Min-Cut (ScrollFoliate v6.2).
+# Under a super-node coarsening map phi with zero ray collisions (phi(3*i) != phi(3*i + 2)),
+# zero branch-cut merges (phi(3*j + 1) != phi(3*j + 2)), nonzero cut offsets o_cut(j) != 0,
+# and strictly same-sheet internal merges (phi(3*k) = phi(3*k + 1)), lifting super-node
+# labelings L, L_star via x -> L(phi(x)) preserves every ray-separation and cut-set
+# inequality verbatim, zeroes all internal merged-edge penalties (E_mrg = E_mrg_s = 0),
+# preserves exact global objective E_raw = E_coarse, and transfers global min-cut
+# optimality E_raw_star <= E_raw without collapsing any feasible global min-cut.
+claim supernode_coarsening_preserves_cut_and_ray_separation
+  let phi L L_star o_cut : int -> int
+  let w_mrg : int -> real
+  let n_ray n_cut n_mrg : nat
+  let E_mrg E_mrg_s E_raw E_coarse E_raw_star E_coarse_star : real
+  given h_no_ray_coll : forall i = 1 to n_ray, phi(3 * i) != phi(3 * i + 2)
+  given h_no_cut_mrg : forall j = 1 to n_cut, phi(3 * j + 1) != phi(3 * j + 2)
+  given h_o_nz : forall j = 1 to n_cut, o_cut(j) != 0
+  given h_mrg_same : forall k = 1 to n_mrg, phi(3 * k) = phi(3 * k + 1)
+  given h_ray_sep : forall i = 1 to n_ray, 1 <= L(phi(3 * i + 2)) - L(phi(3 * i))
+  given h_ray_sep_s : forall i = 1 to n_ray, 1 <= L_star(phi(3 * i + 2)) - L_star(phi(3 * i))
+  given h_cut_ineq : forall j = 1 to n_cut, o_cut(j) <= L(phi(3 * j + 2)) - L(phi(3 * j + 1))
+  given h_cut_star : forall j = 1 to n_cut, L_star(phi(3 * j + 2)) - L_star(phi(3 * j + 1)) = o_cut(j)
+  given h_Em : E_mrg = sum k = 1 to n_mrg, w_mrg(k) * abs(L(phi(3 * k + 1)) - L(phi(3 * k)))
+  given h_Ems : E_mrg_s = sum k = 1 to n_mrg, w_mrg(k) * abs(L_star(phi(3 * k + 1)) - L_star(phi(3 * k)))
+  given h_Eraw : E_raw = E_mrg + E_coarse
+  given h_Eraw_s : E_raw_star = E_mrg_s + E_coarse_star
+  given h_opt : E_coarse_star <= E_coarse
+  show (forall i = 1 to n_ray,
+          phi(3 * i) != phi(3 * i + 2)
+          and L(phi(3 * i)) < L(phi(3 * i + 2))
+          and L_star(phi(3 * i)) < L_star(phi(3 * i + 2)))
+       and (forall j = 1 to n_cut,
+          phi(3 * j + 1) != phi(3 * j + 2)
+          and o_cut(j) <= L(phi(3 * j + 2)) - L(phi(3 * j + 1))
+          and L_star(phi(3 * j + 1)) != L_star(phi(3 * j + 2)))
+       and E_mrg = 0 and E_mrg_s = 0
+       and E_raw = E_coarse and E_raw_star = E_coarse_star
+       and E_raw_star <= E_raw and not (E_raw < E_raw_star)
+  example n_ray = 2, n_cut = 1, n_mrg = 2,
+          phi(x) = floor((x + 1) / 3), L(s) = 2 * s, L_star(s) = s,
+          o_cut(j) = 1, w_mrg(k) = 40,
+          E_mrg = 0, E_mrg_s = 0, E_raw = 30, E_coarse = 30,
+          E_raw_star = 0, E_coarse_star = 0
+  have h_rays_ok : forall i = 1 to n_ray,
+    phi(3 * i) != phi(3 * i + 2)
+    and L(phi(3 * i)) < L(phi(3 * i + 2))
+    and L_star(phi(3 * i)) < L_star(phi(3 * i + 2)) by {
+    intro i
+    have hnc : phi(3 * i) != phi(3 * i + 2) by apply h_no_ray_coll at i
+    have hs : 1 <= L(phi(3 * i + 2)) - L(phi(3 * i)) by apply h_ray_sep at i
+    have hss : 1 <= L_star(phi(3 * i + 2)) - L_star(phi(3 * i)) by apply h_ray_sep_s at i
+    by linear [hnc, hs, hss]
+  }
+  have h_cuts_ok : forall j = 1 to n_cut,
+    phi(3 * j + 1) != phi(3 * j + 2)
+    and o_cut(j) <= L(phi(3 * j + 2)) - L(phi(3 * j + 1))
+    and L_star(phi(3 * j + 1)) != L_star(phi(3 * j + 2)) by {
+    intro j
+    have hnc : phi(3 * j + 1) != phi(3 * j + 2) by apply h_no_cut_mrg at j
+    have hc : o_cut(j) <= L(phi(3 * j + 2)) - L(phi(3 * j + 1)) by apply h_cut_ineq at j
+    have hst : L_star(phi(3 * j + 2)) - L_star(phi(3 * j + 1)) = o_cut(j) by apply h_cut_star at j
+    have hnz : o_cut(j) != 0 by apply h_o_nz at j
+    have hneq : L_star(phi(3 * j + 1)) != L_star(phi(3 * j + 2)) by {
+      by contradiction {
+        by linear [neg, hst, hnz]
+      }
+    }
+    by linear [hnc, hc, hneq]
+  }
+  have h_mrg_zero : (sum k = 1 to n_mrg, w_mrg(k) * abs(L(phi(3 * k + 1)) - L(phi(3 * k)))) = 0
+  by induction on n_mrg {
+    by auto
+  } {
+    have hm : phi(3 * (n_mrg + 1)) = phi(3 * (n_mrg + 1) + 1) by apply h_mrg_same at n_mrg + 1
+    have hL_eq : L(phi(3 * (n_mrg + 1))) = L(phi(3 * (n_mrg + 1) + 1)) by rewrite hm { auto }
+    have hdiff0 : L(phi(3 * (n_mrg + 1) + 1)) - L(phi(3 * (n_mrg + 1))) = 0 by linear [hL_eq]
+    have habs0 : abs(L(phi(3 * (n_mrg + 1) + 1)) - L(phi(3 * (n_mrg + 1)))) = 0 by linear [hdiff0]
+    have hterm0 : w_mrg(n_mrg + 1) * abs(L(phi(3 * (n_mrg + 1) + 1)) - L(phi(3 * (n_mrg + 1)))) = 0 by ring [habs0]
+    have hs : (sum k = 1 to n_mrg + 1, w_mrg(k) * abs(L(phi(3 * k + 1)) - L(phi(3 * k))))
+              = (sum k = 1 to n_mrg, w_mrg(k) * abs(L(phi(3 * k + 1)) - L(phi(3 * k))))
+                + w_mrg(n_mrg + 1) * abs(L(phi(3 * (n_mrg + 1) + 1)) - L(phi(3 * (n_mrg + 1)))) by auto
+    by linear [ih, hs, hterm0]
+  }
+  have h_mrg_zero_s : (sum k = 1 to n_mrg, w_mrg(k) * abs(L_star(phi(3 * k + 1)) - L_star(phi(3 * k)))) = 0
+  by induction on n_mrg {
+    by auto
+  } {
+    have hm : phi(3 * (n_mrg + 1)) = phi(3 * (n_mrg + 1) + 1) by apply h_mrg_same at n_mrg + 1
+    have hL_eq : L_star(phi(3 * (n_mrg + 1))) = L_star(phi(3 * (n_mrg + 1) + 1)) by rewrite hm { auto }
+    have hdiff0 : L_star(phi(3 * (n_mrg + 1) + 1)) - L_star(phi(3 * (n_mrg + 1))) = 0 by linear [hL_eq]
+    have habs0 : abs(L_star(phi(3 * (n_mrg + 1) + 1)) - L_star(phi(3 * (n_mrg + 1)))) = 0 by linear [hdiff0]
+    have hterm0 : w_mrg(n_mrg + 1) * abs(L_star(phi(3 * (n_mrg + 1) + 1)) - L_star(phi(3 * (n_mrg + 1)))) = 0 by ring [habs0]
+    have hs : (sum k = 1 to n_mrg + 1, w_mrg(k) * abs(L_star(phi(3 * k + 1)) - L_star(phi(3 * k))))
+              = (sum k = 1 to n_mrg, w_mrg(k) * abs(L_star(phi(3 * k + 1)) - L_star(phi(3 * k))))
+                + w_mrg(n_mrg + 1) * abs(L_star(phi(3 * (n_mrg + 1) + 1)) - L_star(phi(3 * (n_mrg + 1)))) by auto
+    by linear [ih, hs, hterm0]
+  }
+  have hm0 : E_mrg = 0 by linear [h_Em, h_mrg_zero]
+  have hms0 : E_mrg_s = 0 by linear [h_Ems, h_mrg_zero_s]
+  have h_eq : E_raw = E_coarse by linear [h_Eraw, hm0]
+  have h_eq_s : E_raw_star = E_coarse_star by linear [h_Eraw_s, hms0]
+  have h_le : E_raw_star <= E_raw by linear [h_eq, h_eq_s, h_opt]
+  have h_no_lt : not (E_raw < E_raw_star) by linear [h_le]
+  by auto
+
+# 46. 16-Sector Uniform Angular Averaging Cancels Off-Center & Elliptical Bias (ScrollFoliate v6.2).
+# For r(theta) = a + b*theta + e1*cos(theta) + e2*cos(2*theta) sampled across 16 uniform
+# sectors theta(k) = theta0 + k*(pi/8) (k = 0..15), opposite-sector pairs cancel cos(theta)
+# and quarter-turn pairs cancel cos(2*theta) identically, so 16-sector averaging recovers
+# exact mean radius a + b*(theta0 + 15*pi/16), exact slope b, exact spiral pitch 2*pi*b,
+# and exact chirality sign independent of off-center shift e1 and ellipticity e2.
+claim radial_growth_16sector_cancels_ellipse_bias
+  let r : int -> real
+  let theta0 a b e1 e2 : real
+  given h_r : forall k = 0 to 16,
+    r(k) = a + b * (theta0 + k * (pi / 8))
+           + e1 * cos(theta0 + k * (pi / 8))
+           + e2 * cos(2 * (theta0 + k * (pi / 8)))
+  show (sum k = 0 to 15, e1 * cos(theta0 + k * (pi / 8))) = 0
+       and (sum k = 0 to 15, e2 * cos(2 * (theta0 + k * (pi / 8)))) = 0
+       and (sum k = 0 to 15, r(k)) / 16 = a + b * (theta0 + 15 * pi / 16)
+       and (sum k = 0 to 15, (r(k + 1) - r(k)) / (pi / 8)) / 16 = b
+       and 2 * pi * ((sum k = 0 to 15, (r(k + 1) - r(k)) / (pi / 8)) / 16) = 2 * pi * b
+       and (0 < b -> 0 < 2 * pi * ((sum k = 0 to 15, (r(k + 1) - r(k)) / (pi / 8)) / 16))
+       and (b < 0 -> 2 * pi * ((sum k = 0 to 15, (r(k + 1) - r(k)) / (pi / 8)) / 16) < 0)
+  example theta0 = 0, a = 25, b = 3, e1 = 6, e2 = 4,
+          r(k) = 25 + 3 * (k * (pi / 8)) + 6 * cos(k * (pi / 8)) + 4 * cos(2 * (k * (pi / 8)))
+  have hc1_pair : forall k = 0 to 7,
+    cos(theta0 + (k + 8) * (pi / 8)) = -cos(theta0 + k * (pi / 8)) by {
+    intro k
+    have ha : theta0 + (k + 8) * (pi / 8) = (theta0 + k * (pi / 8)) + pi by ring
+    have hppi : cos((theta0 + k * (pi / 8)) + pi) = -cos(theta0 + k * (pi / 8)) by apply cosppi
+    by rewrite ha { auto }
+  }
+  have hc2_pair : forall k = 0 to 11,
+    cos(2 * (theta0 + (k + 4) * (pi / 8))) = -cos(2 * (theta0 + k * (pi / 8))) by {
+    intro k
+    have ha : 2 * (theta0 + (k + 4) * (pi / 8)) = 2 * (theta0 + k * (pi / 8)) + pi by ring
+    have hppi : cos(2 * (theta0 + k * (pi / 8)) + pi) = -cos(2 * (theta0 + k * (pi / 8))) by apply cosppi
+    by rewrite ha { auto }
+  }
+  have hc1_0 : cos(theta0 + 8 * (pi / 8)) = -cos(theta0 + 0 * (pi / 8)) by apply hc1_pair at 0
+  have hc1_1 : cos(theta0 + 9 * (pi / 8)) = -cos(theta0 + 1 * (pi / 8)) by apply hc1_pair at 1
+  have hc1_2 : cos(theta0 + 10 * (pi / 8)) = -cos(theta0 + 2 * (pi / 8)) by apply hc1_pair at 2
+  have hc1_3 : cos(theta0 + 11 * (pi / 8)) = -cos(theta0 + 3 * (pi / 8)) by apply hc1_pair at 3
+  have hc1_4 : cos(theta0 + 12 * (pi / 8)) = -cos(theta0 + 4 * (pi / 8)) by apply hc1_pair at 4
+  have hc1_5 : cos(theta0 + 13 * (pi / 8)) = -cos(theta0 + 5 * (pi / 8)) by apply hc1_pair at 5
+  have hc1_6 : cos(theta0 + 14 * (pi / 8)) = -cos(theta0 + 6 * (pi / 8)) by apply hc1_pair at 6
+  have hc1_7 : cos(theta0 + 15 * (pi / 8)) = -cos(theta0 + 7 * (pi / 8)) by apply hc1_pair at 7
+  have h_e1_exp : (sum k = 0 to 15, e1 * cos(theta0 + k * (pi / 8)))
+    = e1 * cos(theta0 + 0 * (pi / 8)) + e1 * cos(theta0 + 1 * (pi / 8))
+      + e1 * cos(theta0 + 2 * (pi / 8)) + e1 * cos(theta0 + 3 * (pi / 8))
+      + e1 * cos(theta0 + 4 * (pi / 8)) + e1 * cos(theta0 + 5 * (pi / 8))
+      + e1 * cos(theta0 + 6 * (pi / 8)) + e1 * cos(theta0 + 7 * (pi / 8))
+      + e1 * cos(theta0 + 8 * (pi / 8)) + e1 * cos(theta0 + 9 * (pi / 8))
+      + e1 * cos(theta0 + 10 * (pi / 8)) + e1 * cos(theta0 + 11 * (pi / 8))
+      + e1 * cos(theta0 + 12 * (pi / 8)) + e1 * cos(theta0 + 13 * (pi / 8))
+      + e1 * cos(theta0 + 14 * (pi / 8)) + e1 * cos(theta0 + 15 * (pi / 8)) by auto
+  have h_e1_zero : (sum k = 0 to 15, e1 * cos(theta0 + k * (pi / 8))) = 0
+    by rewrite h_e1_exp, hc1_0, hc1_1, hc1_2, hc1_3, hc1_4, hc1_5, hc1_6, hc1_7 { ring }
+  have hc2_0 : cos(2 * (theta0 + 4 * (pi / 8))) = -cos(2 * (theta0 + 0 * (pi / 8))) by apply hc2_pair at 0
+  have hc2_1 : cos(2 * (theta0 + 5 * (pi / 8))) = -cos(2 * (theta0 + 1 * (pi / 8))) by apply hc2_pair at 1
+  have hc2_2 : cos(2 * (theta0 + 6 * (pi / 8))) = -cos(2 * (theta0 + 2 * (pi / 8))) by apply hc2_pair at 2
+  have hc2_3 : cos(2 * (theta0 + 7 * (pi / 8))) = -cos(2 * (theta0 + 3 * (pi / 8))) by apply hc2_pair at 3
+  have hc2_8 : cos(2 * (theta0 + 12 * (pi / 8))) = -cos(2 * (theta0 + 8 * (pi / 8))) by apply hc2_pair at 8
+  have hc2_9 : cos(2 * (theta0 + 13 * (pi / 8))) = -cos(2 * (theta0 + 9 * (pi / 8))) by apply hc2_pair at 9
+  have hc2_10 : cos(2 * (theta0 + 14 * (pi / 8))) = -cos(2 * (theta0 + 10 * (pi / 8))) by apply hc2_pair at 10
+  have hc2_11 : cos(2 * (theta0 + 15 * (pi / 8))) = -cos(2 * (theta0 + 11 * (pi / 8))) by apply hc2_pair at 11
+  have h_e2_exp : (sum k = 0 to 15, e2 * cos(2 * (theta0 + k * (pi / 8))))
+    = e2 * cos(2 * (theta0 + 0 * (pi / 8))) + e2 * cos(2 * (theta0 + 1 * (pi / 8)))
+      + e2 * cos(2 * (theta0 + 2 * (pi / 8))) + e2 * cos(2 * (theta0 + 3 * (pi / 8)))
+      + e2 * cos(2 * (theta0 + 4 * (pi / 8))) + e2 * cos(2 * (theta0 + 5 * (pi / 8)))
+      + e2 * cos(2 * (theta0 + 6 * (pi / 8))) + e2 * cos(2 * (theta0 + 7 * (pi / 8)))
+      + e2 * cos(2 * (theta0 + 8 * (pi / 8))) + e2 * cos(2 * (theta0 + 9 * (pi / 8)))
+      + e2 * cos(2 * (theta0 + 10 * (pi / 8))) + e2 * cos(2 * (theta0 + 11 * (pi / 8)))
+      + e2 * cos(2 * (theta0 + 12 * (pi / 8))) + e2 * cos(2 * (theta0 + 13 * (pi / 8)))
+      + e2 * cos(2 * (theta0 + 14 * (pi / 8))) + e2 * cos(2 * (theta0 + 15 * (pi / 8))) by auto
+  have h_e2_zero : (sum k = 0 to 15, e2 * cos(2 * (theta0 + k * (pi / 8)))) = 0
+    by rewrite h_e2_exp, hc2_0, hc2_1, hc2_2, hc2_3, hc2_8, hc2_9, hc2_10, hc2_11 { ring }
+  have h_r_exp : (sum k = 0 to 15, r(k))
+    = r(0) + r(1) + r(2) + r(3) + r(4) + r(5) + r(6) + r(7)
+      + r(8) + r(9) + r(10) + r(11) + r(12) + r(13) + r(14) + r(15) by auto
+  have hr0 : r(0) = a + b * (theta0 + 0 * (pi / 8)) + e1 * cos(theta0 + 0 * (pi / 8)) + e2 * cos(2 * (theta0 + 0 * (pi / 8))) by apply h_r at 0
+  have hr1 : r(1) = a + b * (theta0 + 1 * (pi / 8)) + e1 * cos(theta0 + 1 * (pi / 8)) + e2 * cos(2 * (theta0 + 1 * (pi / 8))) by apply h_r at 1
+  have hr2 : r(2) = a + b * (theta0 + 2 * (pi / 8)) + e1 * cos(theta0 + 2 * (pi / 8)) + e2 * cos(2 * (theta0 + 2 * (pi / 8))) by apply h_r at 2
+  have hr3 : r(3) = a + b * (theta0 + 3 * (pi / 8)) + e1 * cos(theta0 + 3 * (pi / 8)) + e2 * cos(2 * (theta0 + 3 * (pi / 8))) by apply h_r at 3
+  have hr4 : r(4) = a + b * (theta0 + 4 * (pi / 8)) + e1 * cos(theta0 + 4 * (pi / 8)) + e2 * cos(2 * (theta0 + 4 * (pi / 8))) by apply h_r at 4
+  have hr5 : r(5) = a + b * (theta0 + 5 * (pi / 8)) + e1 * cos(theta0 + 5 * (pi / 8)) + e2 * cos(2 * (theta0 + 5 * (pi / 8))) by apply h_r at 5
+  have hr6 : r(6) = a + b * (theta0 + 6 * (pi / 8)) + e1 * cos(theta0 + 6 * (pi / 8)) + e2 * cos(2 * (theta0 + 6 * (pi / 8))) by apply h_r at 6
+  have hr7 : r(7) = a + b * (theta0 + 7 * (pi / 8)) + e1 * cos(theta0 + 7 * (pi / 8)) + e2 * cos(2 * (theta0 + 7 * (pi / 8))) by apply h_r at 7
+  have hr8 : r(8) = a + b * (theta0 + 8 * (pi / 8)) + e1 * cos(theta0 + 8 * (pi / 8)) + e2 * cos(2 * (theta0 + 8 * (pi / 8))) by apply h_r at 8
+  have hr9 : r(9) = a + b * (theta0 + 9 * (pi / 8)) + e1 * cos(theta0 + 9 * (pi / 8)) + e2 * cos(2 * (theta0 + 9 * (pi / 8))) by apply h_r at 9
+  have hr10 : r(10) = a + b * (theta0 + 10 * (pi / 8)) + e1 * cos(theta0 + 10 * (pi / 8)) + e2 * cos(2 * (theta0 + 10 * (pi / 8))) by apply h_r at 10
+  have hr11 : r(11) = a + b * (theta0 + 11 * (pi / 8)) + e1 * cos(theta0 + 11 * (pi / 8)) + e2 * cos(2 * (theta0 + 11 * (pi / 8))) by apply h_r at 11
+  have hr12 : r(12) = a + b * (theta0 + 12 * (pi / 8)) + e1 * cos(theta0 + 12 * (pi / 8)) + e2 * cos(2 * (theta0 + 12 * (pi / 8))) by apply h_r at 12
+  have hr13 : r(13) = a + b * (theta0 + 13 * (pi / 8)) + e1 * cos(theta0 + 13 * (pi / 8)) + e2 * cos(2 * (theta0 + 13 * (pi / 8))) by apply h_r at 13
+  have hr14 : r(14) = a + b * (theta0 + 14 * (pi / 8)) + e1 * cos(theta0 + 14 * (pi / 8)) + e2 * cos(2 * (theta0 + 14 * (pi / 8))) by apply h_r at 14
+  have hr15 : r(15) = a + b * (theta0 + 15 * (pi / 8)) + e1 * cos(theta0 + 15 * (pi / 8)) + e2 * cos(2 * (theta0 + 15 * (pi / 8))) by apply h_r at 15
+  have hr16 : r(16) = a + b * (theta0 + 16 * (pi / 8)) + e1 * cos(theta0 + 16 * (pi / 8)) + e2 * cos(2 * (theta0 + 16 * (pi / 8))) by apply h_r at 16
+  have h_ravg_eq : (sum k = 0 to 15, r(k)) / 16 = a + b * (theta0 + 15 * pi / 16)
+    by rewrite h_r_exp, hr0, hr1, hr2, hr3, hr4, hr5, hr6, hr7, hr8, hr9, hr10, hr11, hr12, hr13, hr14, hr15,
+               hc1_0, hc1_1, hc1_2, hc1_3, hc1_4, hc1_5, hc1_6, hc1_7,
+               hc2_0, hc2_1, hc2_2, hc2_3, hc2_8, hc2_9, hc2_10, hc2_11 { ring }
+  have hc1_16 : cos(theta0 + 16 * (pi / 8)) = cos(theta0 + 0 * (pi / 8)) by {
+    have ha1 : theta0 + 16 * (pi / 8) = (theta0 + 8 * (pi / 8)) + pi by ring
+    have hp1 : cos((theta0 + 8 * (pi / 8)) + pi) = -cos(theta0 + 8 * (pi / 8)) by apply cosppi
+    have heq1 : cos(theta0 + 16 * (pi / 8)) = -cos(theta0 + 8 * (pi / 8)) by rewrite ha1 { auto }
+    by linear [heq1, hc1_0]
+  }
+  have hc2_16 : cos(2 * (theta0 + 16 * (pi / 8))) = cos(2 * (theta0 + 0 * (pi / 8))) by {
+    have ha1 : 2 * (theta0 + 16 * (pi / 8)) = 2 * (theta0 + 12 * (pi / 8)) + pi by ring
+    have ha2 : 2 * (theta0 + 8 * (pi / 8)) = 2 * (theta0 + 4 * (pi / 8)) + pi by ring
+    have hp1 : cos(2 * (theta0 + 12 * (pi / 8)) + pi) = -cos(2 * (theta0 + 12 * (pi / 8))) by apply cosppi
+    have hp2 : cos(2 * (theta0 + 4 * (pi / 8)) + pi) = -cos(2 * (theta0 + 4 * (pi / 8))) by apply cosppi
+    have heq1 : cos(2 * (theta0 + 16 * (pi / 8))) = -cos(2 * (theta0 + 12 * (pi / 8))) by rewrite ha1 { auto }
+    have heq2 : cos(2 * (theta0 + 8 * (pi / 8))) = -cos(2 * (theta0 + 4 * (pi / 8))) by rewrite ha2 { auto }
+    by linear [heq1, hc2_8, heq2, hc2_0]
+  }
+  have h_s_exp : (sum k = 0 to 15, (r(k + 1) - r(k)) / (pi / 8))
+    = (r(1) - r(0)) / (pi / 8) + (r(2) - r(1)) / (pi / 8)
+      + (r(3) - r(2)) / (pi / 8) + (r(4) - r(3)) / (pi / 8)
+      + (r(5) - r(4)) / (pi / 8) + (r(6) - r(5)) / (pi / 8)
+      + (r(7) - r(6)) / (pi / 8) + (r(8) - r(7)) / (pi / 8)
+      + (r(9) - r(8)) / (pi / 8) + (r(10) - r(9)) / (pi / 8)
+      + (r(11) - r(10)) / (pi / 8) + (r(12) - r(11)) / (pi / 8)
+      + (r(13) - r(12)) / (pi / 8) + (r(14) - r(13)) / (pi / 8)
+      + (r(15) - r(14)) / (pi / 8) + (r(16) - r(15)) / (pi / 8) by auto
+  have h_tele : r(16) - r(0) = 2 * pi * b by rewrite hr16, hr0, hc1_16, hc2_16 { ring }
+  have h_slope_eq : (sum k = 0 to 15, (r(k + 1) - r(k)) / (pi / 8)) / 16 = b
+    by rewrite h_s_exp {
+      have h1 : ((r(1) - r(0)) / (pi / 8) + (r(2) - r(1)) / (pi / 8)
+                 + (r(3) - r(2)) / (pi / 8) + (r(4) - r(3)) / (pi / 8)
+                 + (r(5) - r(4)) / (pi / 8) + (r(6) - r(5)) / (pi / 8)
+                 + (r(7) - r(6)) / (pi / 8) + (r(8) - r(7)) / (pi / 8)
+                 + (r(9) - r(8)) / (pi / 8) + (r(10) - r(9)) / (pi / 8)
+                 + (r(11) - r(10)) / (pi / 8) + (r(12) - r(11)) / (pi / 8)
+                 + (r(13) - r(12)) / (pi / 8) + (r(14) - r(13)) / (pi / 8)
+                 + (r(15) - r(14)) / (pi / 8) + (r(16) - r(15)) / (pi / 8)) / 16
+                = (r(16) - r(0)) / (2 * pi) by ring
+      by rewrite h1, h_tele { ring }
+    }
+  have h_dr360_eq : 2 * pi * ((sum k = 0 to 15, (r(k + 1) - r(k)) / (pi / 8)) / 16) = 2 * pi * b
+    by rewrite h_slope_eq { ring }
+  have h2pi_pos : 0 < 2 * pi by positive
+  have h_pos_chi : 0 < b -> 0 < 2 * pi * ((sum k = 0 to 15, (r(k + 1) - r(k)) / (pi / 8)) / 16) by {
+    intro hb
+    have hp : 0 < 2 * pi * b by nonlinear [h2pi_pos, hb]
+    by linear [h_dr360_eq, hp]
+  }
+  have h_neg_chi : b < 0 -> 2 * pi * ((sum k = 0 to 15, (r(k + 1) - r(k)) / (pi / 8)) / 16) < 0 by {
+    intro hb
+    have hn : 2 * pi * b < 0 by nonlinear [h2pi_pos, hb]
+    by linear [h_dr360_eq, hn]
+  }
+  by auto
+
+# 47. Cut-Edge Certificate Flags Every Wrap Slip Boundary (ScrollFoliate v6.2).
+# Along any connected sheet path of length m with true offsets o(i) = l_true(i) - l_true(i - 1)
+# and wrap error e(i) = l(i) - l_true(i), discrete telescoping proves
+# e(m) - e(0) = sum_{i=1}^{m} ((l(i) - l(i - 1)) - o(i)). Flagging every cut/inconsistent
+# edge (l(i) - l(i - 1) != o(i)) with cut(i) >= 1 (and cut(i) >= 0 everywhere) guarantees:
+# (1) any wrap slip e(m) - e(0) != 0 MUST traverse at least one flagged cut edge (1 <= sum cut),
+# and (2) any zero-cut certified path (sum cut = 0) guarantees exact 0 relative wrap error.
+claim cut_edge_certificate_flags_every_slip_boundary
+  let l l_true o cut : int -> int
+  let m : nat
+  given h_true : forall i = 1 to m, l_true(i) - l_true(i - 1) = o(i)
+  given h_cut_nn : forall i = 1 to m, 0 <= cut(i)
+  given h_cut_flag : forall i = 1 to m, l(i) - l(i - 1) != o(i) -> 1 <= cut(i)
+  show (l(m) - l_true(m)) - (l(0) - l_true(0)) = (sum i = 1 to m, ((l(i) - l(i - 1)) - o(i)))
+       and 0 <= (sum i = 1 to m, cut(i))
+       and ((sum i = 1 to m, cut(i)) = 0 -> forall i = 1 to m, l(i) - l(i - 1) = o(i))
+       and ((sum i = 1 to m, cut(i)) = 0 -> (l(m) - l_true(m)) - (l(0) - l_true(0)) = 0)
+       and ((l(m) - l_true(m)) - (l(0) - l_true(0)) != 0 -> 1 <= (sum i = 1 to m, cut(i)))
+  example m = 4, l_true(i) = 3, o(i) = 0, l(i) = 3 + i, cut(i) = 1
+  have h_tele : (l(m) - l_true(m)) - (l(0) - l_true(0)) = (sum i = 1 to m, ((l(i) - l(i - 1)) - o(i)))
+  by induction on m {
+    have h0 : (l(0) - l_true(0)) - (l(0) - l_true(0)) = 0 by ring
+    by linear [h0]
+  } {
+    have ht : l_true(m + 1) - l_true((m + 1) - 1) = o(m + 1) by apply h_true at m + 1
+    have hidx : (m + 1) - 1 = m by ring
+    have hlt_eq : l_true((m + 1) - 1) = l_true(m) by rewrite hidx { auto }
+    have hl_eq : l((m + 1) - 1) = l(m) by rewrite hidx { auto }
+    have hstep : ((l(m + 1) - l_true(m + 1)) - (l(m) - l_true(m)))
+                 = (l(m + 1) - l((m + 1) - 1)) - o(m + 1)
+      by linear [ht, hlt_eq, hl_eq]
+    have hsplit : (l(m + 1) - l_true(m + 1)) - (l(0) - l_true(0))
+                  = ((l(m) - l_true(m)) - (l(0) - l_true(0)))
+                    + ((l(m + 1) - l_true(m + 1)) - (l(m) - l_true(m))) by ring
+    have hs : (sum i = 1 to m + 1, ((l(i) - l(i - 1)) - o(i)))
+              = (sum i = 1 to m, ((l(i) - l(i - 1)) - o(i)))
+                + ((l(m + 1) - l((m + 1) - 1)) - o(m + 1)) by auto
+    by linear [ih, hstep, hsplit, hs]
+  }
+  have h_cons_zero_slip : (forall i = 1 to m, l(i) - l(i - 1) = o(i))
+                          -> (sum i = 1 to m, ((l(i) - l(i - 1)) - o(i))) = 0
+  by induction on m {
+    intro hc
+    by auto
+  } {
+    intro hc
+    have hsub : forall i = 1 to m, l(i) - l(i - 1) = o(i) by {
+      intro i
+      by apply hc at i
+    }
+    have hprev : (sum i = 1 to m, ((l(i) - l(i - 1)) - o(i))) = 0 by auto
+    have hlast : l(m + 1) - l((m + 1) - 1) = o(m + 1) by apply hc at m + 1
+    have hterm : (l(m + 1) - l((m + 1) - 1)) - o(m + 1) = 0 by linear [hlast]
+    have hs : (sum i = 1 to m + 1, ((l(i) - l(i - 1)) - o(i)))
+              = (sum i = 1 to m, ((l(i) - l(i - 1)) - o(i)))
+                + ((l(m + 1) - l((m + 1) - 1)) - o(m + 1)) by auto
+    by linear [hprev, hterm, hs]
+  }
+  have h_sum_and_zero : (0 <= (sum i = 1 to m, cut(i)))
+                        and ((sum i = 1 to m, cut(i)) = 0 -> forall i = 1 to m, cut(i) = 0)
+  by induction on m {
+    by auto
+  } {
+    have hc : 0 <= cut(m + 1) by apply h_cut_nn at m + 1
+    have hs : (sum i = 1 to m + 1, cut(i)) = (sum i = 1 to m, cut(i)) + cut(m + 1) by auto
+    have hnn : 0 <= (sum i = 1 to m + 1, cut(i)) by linear [ih, hc, hs]
+    have hze : (sum i = 1 to m + 1, cut(i)) = 0 -> forall i = 1 to m + 1, cut(i) = 0 by {
+      intro hz
+      have hcm0 : cut(m + 1) = 0 by linear [hz, hs, hc, ih]
+      have hpref0 : (sum i = 1 to m, cut(i)) = 0 by linear [hz, hs, hcm0]
+      have hprev : forall i = 1 to m, cut(i) = 0 by auto
+      intro i
+      by cases hi : i = m + 1 {
+        by rewrite hi { auto }
+      } {
+        have hlt : i <= m by linear [hi]
+        by apply hprev at i
+      }
+    }
+    by auto
+  }
+  have h_zero_cons : (sum i = 1 to m, cut(i)) = 0 -> forall i = 1 to m, l(i) - l(i - 1) = o(i) by {
+    intro hz
+    have hall0 : forall i = 1 to m, cut(i) = 0 by auto
+    intro i
+    have hci : cut(i) = 0 by apply hall0 at i
+    have hfl : l(i) - l(i - 1) != o(i) -> 1 <= cut(i) by apply h_cut_flag at i
+    by contradiction {
+      have h1 : 1 <= cut(i) by auto
+      by linear [hci, h1]
+    }
+  }
+  have h_zero_err : (sum i = 1 to m, cut(i)) = 0 -> (l(m) - l_true(m)) - (l(0) - l_true(0)) = 0 by {
+    intro hz
+    have hall : forall i = 1 to m, l(i) - l(i - 1) = o(i) by auto
+    have hsum0 : (sum i = 1 to m, ((l(i) - l(i - 1)) - o(i))) = 0 by auto
+    by linear [h_tele, hsum0]
+  }
+  have h_slip_flags : (l(m) - l_true(m)) - (l(0) - l_true(0)) != 0 -> 1 <= (sum i = 1 to m, cut(i)) by {
+    intro hslip
+    by contradiction {
+      have hz : (sum i = 1 to m, cut(i)) = 0 by linear [neg, h_sum_and_zero]
+      have he0 : (l(m) - l_true(m)) - (l(0) - l_true(0)) = 0 by auto
+      by linear [hslip, he0]
+    }
+  }
+  by auto
+
+# 48. Strict Per-Axis Edge Certification Bounds Anisotropy & Zero Long Edges (ScrollFoliate v6.2).
+# Independent per-axis edge bounds beta*du_med <= e_u <= alpha*du_med and
+# beta*dv_med <= e_v <= alpha*dv_med (0 < beta <= alpha) bound directional stretch ratios
+# strictly inside [beta, alpha] on each axis independently of grid anisotropy du_med / dv_med,
+# bound relative stretch anisotropy inside [beta/alpha, alpha/beta], satisfy isotropic ceilings
+# alpha * max(du_med, dv_med), and certify exact long_edges = long_u + long_v = 0.
+claim strict_per_axis_edge_certification_bounds_anisotropy
+  let e_u e_v : int -> real
+  let lu lv : int -> int
+  let m_u m_v : nat
+  let du_med dv_med alpha beta : posreal
+  let long_u long_v long_edges : int
+  given h_ab : beta <= alpha
+  given hu_b : forall i = 0 to m_u - 1, beta * du_med <= e_u(i) and e_u(i) <= alpha * du_med
+  given hv_b : forall j = 0 to m_v - 1, beta * dv_med <= e_v(j) and e_v(j) <= alpha * dv_med
+  given hlu : forall i = 0 to m_u - 1, e_u(i) <= alpha * du_med -> lu(i) = 0
+  given hlv : forall j = 0 to m_v - 1, e_v(j) <= alpha * dv_med -> lv(j) = 0
+  given h_long_u : long_u = sum i = 0 to m_u - 1, lu(i)
+  given h_long_v : long_v = sum j = 0 to m_v - 1, lv(j)
+  given h_long_tot : long_edges = long_u + long_v
+  show (forall i = 0 to m_u - 1,
+          beta <= e_u(i) / du_med and e_u(i) / du_med <= alpha
+          and e_u(i) <= alpha * max(du_med, dv_med))
+       and (forall j = 0 to m_v - 1,
+          beta <= e_v(j) / dv_med and e_v(j) / dv_med <= alpha
+          and e_v(j) <= alpha * max(du_med, dv_med))
+       and (forall i = 0 to m_u - 1, forall j = 0 to m_v - 1,
+          beta / alpha <= (e_u(i) / du_med) / (e_v(j) / dv_med)
+          and (e_u(i) / du_med) / (e_v(j) / dv_med) <= alpha / beta)
+       and long_u = 0 and long_v = 0 and long_edges = 0
+  example m_u = 3, m_v = 3, du_med = 4.0, dv_med = 12.0, alpha = 2.0, beta = 0.5,
+          e_u(i) = 4.0 + 0.5 * i, e_v(j) = 12.0 + 1.0 * j, lu(i) = 0, lv(j) = 0
+  have hu_prop : forall i = 0 to m_u - 1,
+    beta <= e_u(i) / du_med and e_u(i) / du_med <= alpha
+    and e_u(i) <= alpha * max(du_med, dv_med) by {
+    intro i
+    have hb : beta * du_med <= e_u(i) and e_u(i) <= alpha * du_med by apply hu_b at i
+    have hlo : beta <= e_u(i) / du_med by nonlinear [hb]
+    have hhi : e_u(i) / du_med <= alpha by nonlinear [hb]
+    have hmx : du_med <= max(du_med, dv_med) by linear
+    have hiso : alpha * du_med <= alpha * max(du_med, dv_med) by nonlinear [hmx]
+    have heiso : e_u(i) <= alpha * max(du_med, dv_med) by linear [hb, hiso]
+    by auto
+  }
+  have hv_prop : forall j = 0 to m_v - 1,
+    beta <= e_v(j) / dv_med and e_v(j) / dv_med <= alpha
+    and e_v(j) <= alpha * max(du_med, dv_med) by {
+    intro j
+    have hb : beta * dv_med <= e_v(j) and e_v(j) <= alpha * dv_med by apply hv_b at j
+    have hlo : beta <= e_v(j) / dv_med by nonlinear [hb]
+    have hhi : e_v(j) / dv_med <= alpha by nonlinear [hb]
+    have hmx : dv_med <= max(du_med, dv_med) by linear
+    have hiso : alpha * dv_med <= alpha * max(du_med, dv_med) by nonlinear [hmx]
+    have heiso : e_v(j) <= alpha * max(du_med, dv_med) by linear [hb, hiso]
+    by auto
+  }
+  have h_aniso : forall i = 0 to m_u - 1, forall j = 0 to m_v - 1,
+    beta / alpha <= (e_u(i) / du_med) / (e_v(j) / dv_med)
+    and (e_u(i) / du_med) / (e_v(j) / dv_med) <= alpha / beta by {
+    intro i
+    intro j
+    have hui : beta <= e_u(i) / du_med and e_u(i) / du_med <= alpha
+               and e_u(i) <= alpha * max(du_med, dv_med) by apply hu_prop at i
+    have hvj : beta <= e_v(j) / dv_med and e_v(j) / dv_med <= alpha
+               and e_v(j) <= alpha * max(du_med, dv_med) by apply hv_prop at j
+    have hv_pos : 0 < e_v(j) / dv_med by linear [hvj]
+    have h1 : beta * (e_v(j) / dv_med) <= beta * alpha by nonlinear [hvj]
+    have h2 : beta * alpha <= alpha * (e_u(i) / du_med) by nonlinear [hui]
+    have h_lo_mul : beta * (e_v(j) / dv_med) <= alpha * (e_u(i) / du_med) by linear [h1, h2]
+    have h_lo : beta / alpha <= (e_u(i) / du_med) / (e_v(j) / dv_med) by nonlinear [h_lo_mul, hv_pos]
+    have h3 : beta * (e_u(i) / du_med) <= beta * alpha by nonlinear [hui]
+    have h4 : beta * alpha <= alpha * (e_v(j) / dv_med) by nonlinear [hvj]
+    have h_hi_mul : beta * (e_u(i) / du_med) <= alpha * (e_v(j) / dv_med) by linear [h3, h4]
+    have h_hi : (e_u(i) / du_med) / (e_v(j) / dv_med) <= alpha / beta by nonlinear [h_hi_mul, hv_pos]
+    by auto
+  }
+  have h_lu0 : (sum i = 0 to m_u - 1, lu(i)) = 0
+  by induction on m_u {
+    by auto
+  } {
+    have hb : beta * du_med <= e_u(m_u) and e_u(m_u) <= alpha * du_med by apply hu_b at m_u
+    have hz : e_u(m_u) <= alpha * du_med -> lu(m_u) = 0 by apply hlu at m_u
+    have hl0 : lu(m_u) = 0 by auto
+    have hs : (sum i = 0 to (m_u + 1) - 1, lu(i)) = (sum i = 0 to m_u - 1, lu(i)) + lu(m_u) by auto
+    by linear [ih, hs, hl0]
+  }
+  have h_lv0 : (sum j = 0 to m_v - 1, lv(j)) = 0
+  by induction on m_v {
+    by auto
+  } {
+    have hb : beta * dv_med <= e_v(m_v) and e_v(m_v) <= alpha * dv_med by apply hv_b at m_v
+    have hz : e_v(m_v) <= alpha * dv_med -> lv(m_v) = 0 by apply hlv at m_v
+    have hl0 : lv(m_v) = 0 by auto
+    have hs : (sum j = 0 to (m_v + 1) - 1, lv(j)) = (sum j = 0 to m_v - 1, lv(j)) + lv(m_v) by auto
+    by linear [ih, hs, hl0]
+  }
+  have h_lu_eq : long_u = 0 by linear [h_long_u, h_lu0]
+  have h_lv_eq : long_v = 0 by linear [h_long_v, h_lv0]
+  have h_tot_eq : long_edges = 0 by linear [h_long_tot, h_lu_eq, h_lv_eq]
+  by auto
+
+# 49. CT-Guided Harmonic Hole Bridge Zero-Crossing Corridor Theorem (ScrollFoliate v6.2).
+# By the discrete maximum principle of Laplace harmonic inpainting, each bridged hole coordinate
+# t_harm(k) lies in the convex hull w1*n1(k) + w2*n2(k) (w1, w2 >= 0, w1 + w2 = 1) of its valid
+# boundary anchor envelope with adjacent-wrap gap >= g > 0, preserving t_harm(k + 1) - t_harm(k) >= g.
+# Clamping the CT papyrus-crest snap strictly inside [-0.35*g, +0.35*g] guarantees adjacent-wrap
+# separation >= 0.30*g > 0 across every bridged pair and cumulative stack separation >= 0.30*M*g.
+claim ct_guided_hole_bridge_zero_crossing_corridor
+  let n1 n2 t_harm r delta t_bridge : int -> real
+  let M : nat
+  let g : posreal
+  let w1 w2 : real
+  given hw1 : 0 <= w1
+  given hw2 : 0 <= w2
+  given hwsum : w1 + w2 = 1
+  given h_nb1 : forall k = 0 to M - 1, g <= n1(k + 1) - n1(k)
+  given h_nb2 : forall k = 0 to M - 1, g <= n2(k + 1) - n2(k)
+  given h_harm : forall k = 0 to M, t_harm(k) = w1 * n1(k) + w2 * n2(k)
+  given h_clamp : forall k = 0 to M, delta(k) = min(max(r(k), -0.35 * g), 0.35 * g)
+  given h_bridge : forall k = 0 to M, t_bridge(k) = t_harm(k) + delta(k)
+  show (forall k = 0 to M - 1, g <= t_harm(k + 1) - t_harm(k))
+       and (forall k = 0 to M, abs(delta(k)) <= 0.35 * g)
+       and (forall k = 0 to M - 1,
+              0.30 * g <= t_bridge(k + 1) - t_bridge(k)
+              and 0 < t_bridge(k + 1) - t_bridge(k))
+       and 0.30 * M * g <= t_bridge(M) - t_bridge(0)
+       and (1 <= M -> t_bridge(0) < t_bridge(M))
+  example M = 3, g = 20.0, w1 = 0.5, w2 = 0.5,
+          n1(k) = 25.0 * k + 1.0, n2(k) = 25.0 * k - 1.0, t_harm(k) = 25.0 * k,
+          r(k) = 10.0 - 8.0 * k, delta(k) = min(max(10.0 - 8.0 * k, -7.0), 7.0),
+          t_bridge(k) = 25.0 * k + min(max(10.0 - 8.0 * k, -7.0), 7.0)
+  have h_hgap : forall k = 0 to M - 1, g <= t_harm(k + 1) - t_harm(k) by {
+    intro k
+    have h1 : g <= n1(k + 1) - n1(k) by apply h_nb1 at k
+    have h2 : g <= n2(k + 1) - n2(k) by apply h_nb2 at k
+    have ht0 : t_harm(k) = w1 * n1(k) + w2 * n2(k) by apply h_harm at k
+    have ht1 : t_harm(k + 1) = w1 * n1(k + 1) + w2 * n2(k + 1) by apply h_harm at k + 1
+    have hp1 : w1 * g <= w1 * (n1(k + 1) - n1(k)) by nonlinear [hw1, h1]
+    have hp2 : w2 * g <= w2 * (n2(k + 1) - n2(k)) by nonlinear [hw2, h2]
+    have hgid : g = w1 * g + w2 * g by ring [hwsum]
+    have htid : t_harm(k + 1) - t_harm(k)
+                = w1 * (n1(k + 1) - n1(k)) + w2 * (n2(k + 1) - n2(k))
+      by ring [ht0, ht1]
+    by linear [hp1, hp2, hgid, htid]
+  }
+  have h35_nn : 0 <= 0.35 * g by positive
+  have h_del_b : forall k = 0 to M, abs(delta(k)) <= 0.35 * g by {
+    intro k
+    have hdk : delta(k) = min(max(r(k), -0.35 * g), 0.35 * g) by apply h_clamp at k
+    have hlo : -0.35 * g <= delta(k) by linear [hdk, h35_nn]
+    have hhi : delta(k) <= 0.35 * g by linear [hdk]
+    by linear [hlo, hhi]
+  }
+  have h30_pos : 0 < 0.30 * g by positive
+  have h_pair : forall k = 0 to M - 1,
+    0.30 * g <= t_bridge(k + 1) - t_bridge(k)
+    and 0 < t_bridge(k + 1) - t_bridge(k) by {
+    intro k
+    have hgk : g <= t_harm(k + 1) - t_harm(k) by apply h_hgap at k
+    have hd0 : abs(delta(k)) <= 0.35 * g by apply h_del_b at k
+    have hd1 : abs(delta(k + 1)) <= 0.35 * g by apply h_del_b at k + 1
+    have hb0 : t_bridge(k) = t_harm(k) + delta(k) by apply h_bridge at k
+    have hb1 : t_bridge(k + 1) = t_harm(k + 1) + delta(k + 1) by apply h_bridge at k + 1
+    by linear [hgk, hd0, hd1, hb0, hb1, h30_pos]
+  }
+  have h_cum : 0.30 * M * g <= t_bridge(M) - t_bridge(0)
+  by induction on M {
+    have h0 : t_bridge(0) - t_bridge(0) = 0 by ring
+    have h1 : 0.30 * 0 * g = 0 by ring
+    by linear [h0, h1]
+  } {
+    have hlast : 0.30 * g <= t_bridge(M + 1) - t_bridge(M)
+                 and 0 < t_bridge(M + 1) - t_bridge(M) by apply h_pair at M
+    have hsplit : t_bridge(M + 1) - t_bridge(0)
+                  = (t_bridge(M) - t_bridge(0)) + (t_bridge(M + 1) - t_bridge(M)) by ring
+    have hrhs : 0.30 * (M + 1) * g = 0.30 * M * g + 0.30 * g by ring
+    by linear [ih, hlast, hsplit, hrhs]
+  }
+  have h_strict : 1 <= M -> t_bridge(0) < t_bridge(M) by {
+    intro hm
+    have hpos : 0 < 0.30 * M * g by nonlinear [hm]
+    by linear [h_cum, hpos]
+  }
+  by auto
+
+# 50. Ray Constraint Cut-Ray Deduplication & Unit-Step Monotonicity (ScrollFoliate v6.2).
+# Merging cut-ray duplicates within merge_tol > 0 preserves the radial interval [r_a, r_b]
+# and rejects any pair with min(c_a, c_b) < min_cert, while emitting maximal contiguous runs
+# split wherever dw != +1 or c < min_cert guarantees every emitted fit_spiral.py collection
+# of m + 1 points (m >= 1) has exact linear winding w(k) = w(0) + k, exact unit steps,
+# strict radial monotonicity r(0) + m*merge_tol <= r(m), and zero duplicate radii.
+claim ray_constraint_cut_dedup_monotone_step
+  let w : int -> int
+  let r c : int -> real
+  let m : nat
+  let merge_tol : posreal
+  let min_cert r_a r_b r_m c_a c_b c_m : real
+  given h_dup_ord : r_a <= r_b and r_b - r_a < merge_tol
+  given h_rm : r_m = (r_a + r_b) / 2
+  given h_cm : c_m = min(c_a, c_b)
+  given h_dedup : forall i = 0 to m - 1, merge_tol <= r(i + 1) - r(i)
+  given h_unit : forall i = 0 to m - 1, w(i + 1) - w(i) = 1
+  given h_cert : forall i = 0 to m, min_cert <= c(i)
+  show r_a <= r_m and r_m <= r_b
+       and (c_a < min_cert or c_b < min_cert -> c_m < min_cert)
+       and (min_cert <= c_m -> min_cert <= c_a and min_cert <= c_b)
+       and w(m) = w(0) + m
+       and r(0) + m * merge_tol <= r(m)
+       and (forall i = 0 to m - 1, w(i) < w(i + 1) and 0 < r(i + 1) - r(i))
+       and (1 <= m -> w(0) < w(m) and r(0) < r(m))
+  example m = 3, merge_tol = 3.5, min_cert = 80.0,
+          r_a = 40.0, r_b = 41.2, c_a = 92.0, c_b = 88.0,
+          w(i) = 10 + i, r(i) = 40.0 + 14.0 * i, c(i) = 90.0
+  have h_rm_b : r_a <= r_m and r_m <= r_b by linear [h_dup_ord, h_rm]
+  have h_cm_rej : c_a < min_cert or c_b < min_cert -> c_m < min_cert by {
+    intro hor
+    by cases hor {
+      by linear [case, h_cm]
+    } {
+      by linear [case, h_cm]
+    }
+  }
+  have h_cm_acc : min_cert <= c_m -> min_cert <= c_a and min_cert <= c_b by {
+    intro hacc
+    by linear [hacc, h_cm]
+  }
+  have h_w_lin : w(m) = w(0) + m
+  by induction on m {
+    by ring
+  } {
+    have hst : w(m + 1) - w(m) = 1 by apply h_unit at m
+    by linear [ih, hst]
+  }
+  have h_r_cum : r(0) + m * merge_tol <= r(m)
+  by induction on m {
+    have h0 : r(0) + 0 * merge_tol = r(0) by ring
+    by linear [h0]
+  } {
+    have hst : merge_tol <= r(m + 1) - r(m) by apply h_dedup at m
+    have hrhs : r(0) + (m + 1) * merge_tol = (r(0) + m * merge_tol) + merge_tol by ring
+    by linear [ih, hst, hrhs]
+  }
+  have h_local : forall i = 0 to m - 1, w(i) < w(i + 1) and 0 < r(i + 1) - r(i) by {
+    intro i
+    have hw : w(i + 1) - w(i) = 1 by apply h_unit at i
+    have hr : merge_tol <= r(i + 1) - r(i) by apply h_dedup at i
+    by linear [hw, hr]
+  }
+  have h_end_strict : 1 <= m -> w(0) < w(m) and r(0) < r(m) by {
+    intro hm
+    have hmt : 0 < m * merge_tol by nonlinear [hm]
+    by linear [hm, h_w_lin, h_r_cum, hmt]
+  }
+  by auto
+
+# 51. Seam-Adaptive Uncoarsening Strictly Enlarges Feasible Space & Monotonically Improves Energy (ScrollFoliate v6.2).
+# Uncoarsening any non-empty subset of k_exp >= 1 multi-node super-nodes (each with >= 2 raw
+# nodes, adding delta_n >= k_exp new hybrid nodes) into raw nodes refines the coarsening map
+# phi_c into hybrid map phi_h via proj(phi_h(x)) = phi_c(x), strictly increasing node count
+# to n_hyb = n_sup + delta_n >= n_sup + k_exp > n_sup and strictly enlarging the discrete
+# L-label feasible space {0, ..., L - 1}^n (L >= 2):
+#   L^n_sup < 2*L^n_sup <= (1 + k_exp)*L^n_sup <= L^n_hyb.
+# Every feasible coarsened assignment l_c in {0, ..., L - 1}^n_sup lifts to a hybrid-feasible
+# constant-on-block assignment l_h(h) = l_c(proj(h)) in {0, ..., L - 1}^n_hyb whose
+# newly-exposed intra-supernode penalty vanishes identically (E_int_h = 0), whose
+# cross-supernode energy matches term-by-term (E_ext_h = E_c), and whose exact hybrid
+# objective equals the coarsened objective (E_h_lift = E_c >= 0). Any split hybrid assignment
+# l_split assigning distinct labels to two raw nodes (x_a, x_b) of an uncoarsened super-node
+# forces phi_h(x_a) != phi_h(x_b) and cannot equal the lift of any coarsened assignment
+# l_any_c. Consequently, the exact hybrid global minimum satisfies
+#   E_star_h <= E_h_lift = E_c = E_star_c
+# with non-negative energy improvement E_star_c - E_star_h >= 0.
+claim seam_uncoarsening_monotone_energy_improvement
+  let phi_c phi_h proj : int -> int
+  let l_c l_h l_split l_any_c : int -> int
+  let u_i v_i u_e v_e o_e : int -> int
+  let w_i w_e : int -> real
+  let n_sup n_hyb k_exp delta_n L n_int n_ext : nat
+  let x_a x_b h_q : int
+  let E_int_h E_ext_h E_c E_h_lift E_star_h E_star_c : real
+  given h_kpos : 1 <= k_exp
+  given h_L : 2 <= L
+  given h_delta : k_exp <= delta_n
+  given h_nhyb : n_hyb = n_sup + delta_n
+  given h_refine : forall x : int, proj(phi_h(x)) = phi_c(x)
+  given h_proj_rng : forall h = 1 to n_hyb, 1 <= proj(h) and proj(h) <= n_sup
+  given h_c_feas : forall s = 1 to n_sup, 0 <= l_c(s) and l_c(s) <= L - 1
+  given h_lift : forall h : int, l_h(h) = l_c(proj(h))
+  given h_hq : 1 <= h_q and h_q <= n_hyb
+  given h_ab_same : phi_c(x_a) = phi_c(x_b)
+  given h_split : l_split(phi_h(x_a)) != l_split(phi_h(x_b))
+  given h_int_same : forall k = 1 to n_int, phi_c(u_i(k)) = phi_c(v_i(k))
+  given h_we_nn : forall e = 1 to n_ext, 0 <= w_e(e)
+  given h_Eint_h : E_int_h = sum k = 1 to n_int, w_i(k) * abs(l_h(phi_h(v_i(k))) - l_h(phi_h(u_i(k))))
+  given h_Ec : E_c = sum e = 1 to n_ext, w_e(e) * abs(l_c(phi_c(v_e(e))) - l_c(phi_c(u_e(e))) - o_e(e))
+  given h_Eext_h : E_ext_h = sum e = 1 to n_ext, w_e(e) * abs(l_h(phi_h(v_e(e))) - l_h(phi_h(u_e(e))) - o_e(e))
+  given h_Eh_lift : E_h_lift = E_int_h + E_ext_h
+  given h_Estar_c : E_star_c = E_c
+  given h_hyb_opt : (forall h = 1 to n_hyb, 0 <= l_h(h) and l_h(h) <= L - 1)
+                    -> E_star_h <= E_h_lift
+  show n_sup + k_exp <= n_hyb
+       and n_sup < n_hyb
+       and (1 + k_exp) * L^n_sup <= L^n_hyb
+       and 2 * L^n_sup <= L^n_hyb
+       and L^n_sup < L^n_hyb
+       and 0 <= l_h(h_q) and l_h(h_q) <= L - 1
+       and l_h(phi_h(x_a)) = l_c(phi_c(x_a))
+       and l_h(phi_h(x_a)) = l_h(phi_h(x_b))
+       and phi_h(x_a) != phi_h(x_b)
+       and not (l_split(phi_h(x_a)) = l_any_c(phi_c(x_a))
+                and l_split(phi_h(x_b)) = l_any_c(phi_c(x_b)))
+       and E_int_h = 0
+       and E_ext_h = E_c
+       and E_h_lift = E_c
+       and 0 <= E_c and 0 <= E_h_lift
+       and E_star_h <= E_star_c
+       and 0 <= E_star_c - E_star_h
+       and not (E_star_c < E_star_h)
+  example n_sup = 3, k_exp = 1, delta_n = 1, n_hyb = 4, L = 2, n_int = 1, n_ext = 2,
+          x_a = 3, x_b = 4, h_q = 2,
+          phi_c(x) = floor((x + 1) / 2), phi_h(x) = x,
+          proj(h) = floor((h + 1) / 2),
+          l_c(s) = min(max(s - 2, 0), 1), l_h(h) = min(max(floor((h + 1) / 2) - 2, 0), 1),
+          l_split(h) = min(max(floor((h - 1) / 3), 0), 1), l_any_c(s) = 0,
+          u_i(k) = 3, v_i(k) = 4, w_i(k) = 2,
+          u_e(e) = 3 * e - 2, v_e(e) = e + 3, o_e(e) = 2 - e, w_e(e) = 20,
+          E_int_h = 0, E_ext_h = 40, E_c = 40, E_h_lift = 40, E_star_h = 2, E_star_c = 40
+  have h_n_growth : n_sup + k_exp <= n_hyb by linear [h_nhyb, h_delta]
+  have h_n_strict : n_sup < n_hyb by linear [h_kpos, h_n_growth]
+  have h_Lpow_pos : 0 < L^n_sup by positive
+  have h_Lpow_split : L^(n_sup + delta_n) = L^n_sup * L^delta_n by ring
+  have h_bern : 1 + delta_n <= L^delta_n
+  by induction on delta_n {
+    have h0 : L^0 = 1 by ring
+    by linear [h0]
+  } {
+    have hstep : L^(delta_n + 1) = L^delta_n * L by ring
+    have hm : (1 + delta_n) * 2 <= L^delta_n * L by nonlinear [ih, h_L]
+    by linear [hstep, hm]
+  }
+  have h_1pk : 1 + k_exp <= L^delta_n by linear [h_delta, h_bern]
+  have h_card_mul : (1 + k_exp) * L^n_sup <= L^n_sup * L^delta_n by nonlinear [h_1pk, h_Lpow_pos]
+  have h_card_grow : (1 + k_exp) * L^n_sup <= L^n_hyb by rewrite h_nhyb, h_Lpow_split { auto [h_card_mul] }
+  have h_2l : 2 * L^n_sup <= (1 + k_exp) * L^n_sup by nonlinear [h_kpos, h_Lpow_pos]
+  have h_card_2x : 2 * L^n_sup <= L^n_hyb by linear [h_2l, h_card_grow]
+  have h_card_lt : L^n_sup < L^n_hyb by linear [h_Lpow_pos, h_card_2x]
+  have h_hyb_feas : forall h = 1 to n_hyb, 0 <= l_h(h) and l_h(h) <= L - 1 by {
+    intro h
+    have hpr : 1 <= proj(h) and proj(h) <= n_sup by apply h_proj_rng at h
+    have hcf : 0 <= l_c(proj(h)) and l_c(proj(h)) <= L - 1 by apply h_c_feas at proj(h)
+    have hlf : l_h(h) = l_c(proj(h)) by apply h_lift at h
+    by linear [hcf, hlf]
+  }
+  have h_hq_feas : 0 <= l_h(h_q) and l_h(h_q) <= L - 1 by apply h_hyb_feas at h_q
+  have h_raw_lift : forall x : int, l_h(phi_h(x)) = l_c(phi_c(x)) by {
+    intro x
+    have hr : proj(phi_h(x)) = phi_c(x) by apply h_refine at x
+    have hl : l_h(phi_h(x)) = l_c(proj(phi_h(x))) by apply h_lift at phi_h(x)
+    by rewrite hl, hr { ring }
+  }
+  have h_ab_a : l_h(phi_h(x_a)) = l_c(phi_c(x_a)) by apply h_raw_lift at x_a
+  have h_ab_b : l_h(phi_h(x_b)) = l_c(phi_c(x_b)) by apply h_raw_lift at x_b
+  have h_ab_const : l_h(phi_h(x_a)) = l_h(phi_h(x_b)) by rewrite h_ab_a, h_ab_b, h_ab_same { ring }
+  have h_neq_h : phi_h(x_a) != phi_h(x_b) by {
+    by contradiction {
+      have heq_h : phi_h(x_a) = phi_h(x_b) by linear [neg]
+      have heq_l : l_split(phi_h(x_a)) = l_split(phi_h(x_b)) by rewrite heq_h { ring }
+      by linear [heq_l, h_split]
+    }
+  }
+  have h_not_lift : not (l_split(phi_h(x_a)) = l_any_c(phi_c(x_a))
+                         and l_split(phi_h(x_b)) = l_any_c(phi_c(x_b))) by {
+    by contradiction {
+      have hlc_eq : l_any_c(phi_c(x_a)) = l_any_c(phi_c(x_b)) by rewrite h_ab_same { ring }
+      by linear [neg, hlc_eq, h_split]
+    }
+  }
+  have h_int_sum0 : (sum k = 1 to n_int, w_i(k) * abs(l_h(phi_h(v_i(k))) - l_h(phi_h(u_i(k))))) = 0
+  by induction on n_int {
+    by auto []
+  } {
+    have hsm : phi_c(u_i(n_int + 1)) = phi_c(v_i(n_int + 1)) by apply h_int_same at n_int + 1
+    have hlu : l_h(phi_h(u_i(n_int + 1))) = l_c(phi_c(u_i(n_int + 1))) by apply h_raw_lift at u_i(n_int + 1)
+    have hlv : l_h(phi_h(v_i(n_int + 1))) = l_c(phi_c(v_i(n_int + 1))) by apply h_raw_lift at v_i(n_int + 1)
+    have heql : l_h(phi_h(v_i(n_int + 1))) = l_h(phi_h(u_i(n_int + 1))) by rewrite hlu, hlv, hsm { ring }
+    have hdiff0 : l_h(phi_h(v_i(n_int + 1))) - l_h(phi_h(u_i(n_int + 1))) = 0 by linear [heql]
+    have habs0 : abs(l_h(phi_h(v_i(n_int + 1))) - l_h(phi_h(u_i(n_int + 1)))) = 0 by linear [hdiff0]
+    have ht : w_i(n_int + 1) * abs(l_h(phi_h(v_i(n_int + 1))) - l_h(phi_h(u_i(n_int + 1)))) = 0 by rewrite habs0 { ring }
+    have hs : (sum k = 1 to n_int + 1, w_i(k) * abs(l_h(phi_h(v_i(k))) - l_h(phi_h(u_i(k)))))
+              = (sum k = 1 to n_int, w_i(k) * abs(l_h(phi_h(v_i(k))) - l_h(phi_h(u_i(k)))))
+                + w_i(n_int + 1) * abs(l_h(phi_h(v_i(n_int + 1))) - l_h(phi_h(u_i(n_int + 1)))) by auto
+    by rewrite hs, ih, ht { ring }
+  }
+  have h_Eint_0 : E_int_h = 0 by linear [h_Eint_h, h_int_sum0]
+  have h_ext_joint : ((sum e = 1 to n_ext, w_e(e) * abs(l_h(phi_h(v_e(e))) - l_h(phi_h(u_e(e))) - o_e(e)))
+                      = (sum e = 1 to n_ext, w_e(e) * abs(l_c(phi_c(v_e(e))) - l_c(phi_c(u_e(e))) - o_e(e))))
+                     and (0 <= (sum e = 1 to n_ext, w_e(e) * abs(l_c(phi_c(v_e(e))) - l_c(phi_c(u_e(e))) - o_e(e))))
+  by induction on n_ext {
+    by auto []
+  } {
+    have hlu : l_h(phi_h(u_e(n_ext + 1))) = l_c(phi_c(u_e(n_ext + 1))) by apply h_raw_lift at u_e(n_ext + 1)
+    have hlv : l_h(phi_h(v_e(n_ext + 1))) = l_c(phi_c(v_e(n_ext + 1))) by apply h_raw_lift at v_e(n_ext + 1)
+    have ht : w_e(n_ext + 1) * abs(l_h(phi_h(v_e(n_ext + 1))) - l_h(phi_h(u_e(n_ext + 1))) - o_e(n_ext + 1))
+              = w_e(n_ext + 1) * abs(l_c(phi_c(v_e(n_ext + 1))) - l_c(phi_c(u_e(n_ext + 1))) - o_e(n_ext + 1))
+      by rewrite hlu, hlv { ring }
+    have hs1 : (sum e = 1 to n_ext + 1, w_e(e) * abs(l_h(phi_h(v_e(e))) - l_h(phi_h(u_e(e))) - o_e(e)))
+               = (sum e = 1 to n_ext, w_e(e) * abs(l_h(phi_h(v_e(e))) - l_h(phi_h(u_e(e))) - o_e(e)))
+                 + w_e(n_ext + 1) * abs(l_h(phi_h(v_e(n_ext + 1))) - l_h(phi_h(u_e(n_ext + 1))) - o_e(n_ext + 1)) by auto
+    have hs2 : (sum e = 1 to n_ext + 1, w_e(e) * abs(l_c(phi_c(v_e(e))) - l_c(phi_c(u_e(e))) - o_e(e)))
+               = (sum e = 1 to n_ext, w_e(e) * abs(l_c(phi_c(v_e(e))) - l_c(phi_c(u_e(e))) - o_e(e)))
+                 + w_e(n_ext + 1) * abs(l_c(phi_c(v_e(n_ext + 1))) - l_c(phi_c(u_e(n_ext + 1))) - o_e(n_ext + 1)) by auto
+    have hih_eq : (sum e = 1 to n_ext, w_e(e) * abs(l_h(phi_h(v_e(e))) - l_h(phi_h(u_e(e))) - o_e(e)))
+                  = (sum e = 1 to n_ext, w_e(e) * abs(l_c(phi_c(v_e(e))) - l_c(phi_c(u_e(e))) - o_e(e))) by auto [ih]
+    have hih_nn : 0 <= (sum e = 1 to n_ext, w_e(e) * abs(l_c(phi_c(v_e(e))) - l_c(phi_c(u_e(e))) - o_e(e))) by auto [ih]
+    have heq_step : (sum e = 1 to n_ext + 1, w_e(e) * abs(l_h(phi_h(v_e(e))) - l_h(phi_h(u_e(e))) - o_e(e)))
+                    = (sum e = 1 to n_ext + 1, w_e(e) * abs(l_c(phi_c(v_e(e))) - l_c(phi_c(u_e(e))) - o_e(e)))
+      by linear [hih_eq, hs1, hs2, ht]
+    have hw : 0 <= w_e(n_ext + 1) by apply h_we_nn at n_ext + 1
+    have ha : 0 <= abs(l_c(phi_c(v_e(n_ext + 1))) - l_c(phi_c(u_e(n_ext + 1))) - o_e(n_ext + 1)) by positive
+    have htnn : 0 <= w_e(n_ext + 1) * abs(l_c(phi_c(v_e(n_ext + 1))) - l_c(phi_c(u_e(n_ext + 1))) - o_e(n_ext + 1)) by nonlinear [hw, ha]
+    have hnn_step : 0 <= (sum e = 1 to n_ext + 1, w_e(e) * abs(l_c(phi_c(v_e(e))) - l_c(phi_c(u_e(e))) - o_e(e)))
+      by linear [hih_nn, hs2, htnn]
+    by auto [heq_step, hnn_step]
+  }
+  have h_ext_eq_sum : (sum e = 1 to n_ext, w_e(e) * abs(l_h(phi_h(v_e(e))) - l_h(phi_h(u_e(e))) - o_e(e)))
+                      = (sum e = 1 to n_ext, w_e(e) * abs(l_c(phi_c(v_e(e))) - l_c(phi_c(u_e(e))) - o_e(e))) by auto [h_ext_joint]
+  have h_Ec_sum_nn : 0 <= (sum e = 1 to n_ext, w_e(e) * abs(l_c(phi_c(v_e(e))) - l_c(phi_c(u_e(e))) - o_e(e))) by auto [h_ext_joint]
+  have h_Eext_eq : E_ext_h = E_c by linear [h_Eext_h, h_Ec, h_ext_eq_sum]
+  have h_E_eq : E_h_lift = E_c by linear [h_Eh_lift, h_Eint_0, h_Eext_eq]
+  have h_Ec_nn : 0 <= E_c by linear [h_Ec, h_Ec_sum_nn]
+  have h_Eh_nn : 0 <= E_h_lift by linear [h_E_eq, h_Ec_nn]
+  have h_opt_lift : E_star_h <= E_h_lift by auto [h_hyb_opt, h_hyb_feas]
+  have h_opt_c : E_star_h <= E_c by linear [h_E_eq, h_opt_lift]
+  have h_opt_star : E_star_h <= E_star_c by linear [h_Estar_c, h_opt_c]
+  have h_drop_nn : 0 <= E_star_c - E_star_h by linear [h_opt_star]
+  have h_no_inc : not (E_star_c < E_star_h) by linear [h_opt_star]
+  by auto [h_n_growth, h_n_strict, h_card_grow, h_card_2x, h_card_lt, h_hq_feas, h_ab_a, h_ab_const, h_neq_h, h_not_lift, h_Eint_0, h_Eext_eq, h_E_eq, h_Ec_nn, h_Eh_nn, h_opt_star, h_drop_nn, h_no_inc]

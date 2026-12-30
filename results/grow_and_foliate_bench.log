@@ -1,0 +1,23 @@
+
+=== PART A: SINGLE-SEED SHEET GROWTH ACROSS 4 SCROLLS (v1.0 vs v2.0 WAVEFRONT) ===
+  Saved pherc0175a_grown.tifxyz roundtrip_ok=True
+  [PHerc0175A     ] BASE cov=0.576 j=  71 t=2.40s | V1 cov=0.988 j=   0 f=0 t=0.99s | WF cov=0.979 CT=145.7 j=   0 f=0 sde95= 5.00 t=0.78s
+  [PHerc0139_2um  ] BASE cov=0.747 j=   1 t=0.68s | V1 cov=0.996 j=   0 f=1 t=0.47s | WF cov=0.972 CT=126.7 j=   0 f=0 sde95= 5.76 t=0.58s
+  [PHerc0211_orig] reserved check PASSED: z=[8192,8704) < 12944
+  [PHerc0211_orig ] BASE cov=0.785 j=  19 t=1.34s | V1 cov=0.997 j=   0 f=0 t=0.29s | WF cov=0.998 CT=147.0 j=   0 f=0 sde95= 4.53 t=0.39s
+  [PHerc0358_dec23] reserved check PASSED: z=[6144,6528) < 9802
+  [PHerc0358_dec23] BASE cov=0.711 j= 241 t=0.68s | V1 cov=0.988 j=  33 f=10 t=0.21s | WF cov=0.904 CT=131.7 j=   0 f=0 sde95=34.50 t=0.70s
+
+=== PART B: REAL 6-WRAP FOLIATION ON PHerc0139 w025 -> w030 (7 REGIONS, 35 HOPS) ===
+  [1-CLICK r0 WF] Right=36.1% ND=41.9% <=25um=15.9% RMSE=71.2um cross=0 j=0 f=23 t=4.82s
+  [r0_120_120] pitch=140.5um | FX110 R=45.9% | G110 R=31.5% | CP R=17.9% | GV R=16.0% x= 870 | GR R=19.0% x=2243 | FOL R=81.4% rmse=60.8um x=0 j=0 t=4.51s
+  [r1_120_680] pitch=165.4um | FX110 R=28.6% | G110 R=35.0% | CP R=27.6% | GV R=37.7% x=1230 | GR R=35.6% x=2672 | FOL R=73.3% rmse=78.5um x=0 j=0 t=4.46s
+  [r2_120_840] pitch=169.9um | FX110 R=20.9% | G110 R=28.4% | CP R=40.1% | GV R=37.9% x=2588 | GR R=35.8% x=3904 | FOL R=56.0% rmse=74.2um x=0 j=0 t=4.66s
+  [r3_200_680] pitch=142.4um | FX110 R=38.7% | G110 R=33.6% | CP R= 1.6% | GV R= 8.5% x=1348 | GR R= 8.7% x=3160 | FOL R=75.3% rmse=49.1um x=0 j=0 t=4.23s
+  [r4_200_760] pitch=172.6um | FX110 R=44.2% | G110 R=44.4% | CP R=20.4% | GV R=26.8% x=1268 | GR R=23.2% x=2994 | FOL R=68.9% rmse=52.0um x=0 j=0 t=4.26s
+  [r5_280_760] pitch=123.0um | FX110 R= 4.5% | G110 R=11.0% | CP R=35.9% | GV R=24.6% x=1111 | GR R=35.4% x=2936 | FOL R=66.6% rmse=54.2um x=0 j=0 t=4.11s
+  [r6_360_200] pitch=157.2um | FX110 R=30.8% | G110 R=43.3% | CP R=31.0% | GV R=39.4% x=1373 | GR R=44.8% x=2802 | FOL R=63.2% rmse=87.7um x=0 j=0 t=4.58s
+
+=== PART C: UNSEGMENTED DEC 23 .vcd3d.zarr 1-CLICK 6-WINDING FOLIATION (GEOMETRY/FIBER ONLY) ===
+  [PHerc0358] z=[6144,6528)<9802 | 6 wraps pitch=184.3um cov=0.790 coh=0.318 x=0 j=0 flips=0 min_sep=49.3um t=2.31s
+  [PHerc0125] z=[7424,7808)<13913 | 6 wraps pitch=189.3um cov=0.961 coh=0.284 x=0 j=0 flips=0 min_sep=31.0um t=1.81s

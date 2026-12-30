@@ -1,0 +1,121 @@
+{
+  "scroll": "PHerc0358",
+  "volume_id": "20261223203033",
+  "voxel_um": 9.362,
+  "seed_xyz": [
+    5236.0,
+    3776.0,
+    6304.0
+  ],
+  "crop_z_range": [
+    6144,
+    6528
+  ],
+  "reserved_z_range": [
+    9802,
+    15013
+  ],
+  "n_layers": 6,
+  "layer_offsets": [
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3
+  ],
+  "grid_hw": [
+    21,
+    21
+  ],
+  "pitch_median_um": 184.28547045851957,
+  "paper_coverage_mean": 0.790249433106576,
+  "ct_mean": 132.6298802693685,
+  "fiber_coherence_mean": 0.3183107836662073,
+  "crossing_count": 0,
+  "diag_per_layer_flipped_triangles": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "min_inter_sheet_sep_um": 49.29576082757934,
+  "long_edges_total": 0,
+  "long_edge_rate": 0.0,
+  "flipped_triangles_total": 0,
+  "sde_p95_mean": 6.389806649508643,
+  "runtime_s": 2.306343124997511,
+  "grow_method": "grow_sheet_wavefront",
+  "ink_detection_performed": false,
+  "layers": [
+    {
+      "path": "outputs/pherc0358_dec23_foliated_stack/wrap_00_off-2.tifxyz",
+      "shape": [
+        21,
+        21
+      ],
+      "valid_vertices": 390,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/pherc0358_dec23_foliated_stack/wrap_01_off-1.tifxyz",
+      "shape": [
+        21,
+        21
+      ],
+      "valid_vertices": 433,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/pherc0358_dec23_foliated_stack/wrap_02_off+0.tifxyz",
+      "shape": [
+        21,
+        21
+      ],
+      "valid_vertices": 441,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/pherc0358_dec23_foliated_stack/wrap_03_off+1.tifxyz",
+      "shape": [
+        21,
+        21
+      ],
+      "valid_vertices": 385,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/pherc0358_dec23_foliated_stack/wrap_04_off+2.tifxyz",
+      "shape": [
+        21,
+        21
+      ],
+      "valid_vertices": 325,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/pherc0358_dec23_foliated_stack/wrap_05_off+3.tifxyz",
+      "shape": [
+        21,
+        21
+      ],
+      "valid_vertices": 342,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    }
+  ],
+  "all_roundtrip_ok": true
+}

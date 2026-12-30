@@ -1,0 +1,122 @@
+=== MLAB COMPARE PAIRED SIGNIFICANCE RESULTS ===
+  ms_long_edge_rate_vs_villa_default    : diff=+0.130251 p=1.000e-05 verdict=a is higher
+  ms_long_edge_rate_vs_villa_scaled     : diff=+0.074424 p=1.000e-05 verdict=a is higher
+  ms_edge_max_um_vs_villa_scaled        : diff=+106.981450 p=1.000e-05 verdict=a is higher
+  ms_sde_p95_vs_villa_default           : diff=+11.358163 p=1.000e-05 verdict=a is higher
+  ms_sde_p95_vs_villa_scaled            : diff=+7.436886 p=1.000e-05 verdict=a is higher
+  ms_paper_cov_vs_raw                   : diff=-0.336297 p=1.000e-05 verdict=b is higher
+  ms_paper_cov_vs_villa_scaled          : diff=-0.033598 p=6.795e-02 verdict=no difference shown
+  ms_fiber_coherence_vs_villa_scaled    : diff=-0.042810 p=1.000e-05 verdict=b is higher
+  ms_delivery_vs_villa_scaled           : diff=-0.075351 p=1.000e-05 verdict=b is higher
+  ss58_pocket_rmse_vs_villa_scaled      : diff=+36.727573 p=1.000e-05 verdict=a is higher
+  ss58_whole_rmse_vs_villa_scaled       : diff=+9.118701 p=1.000e-05 verdict=a is higher
+  ss58_recovery_rate_vs_villa_scaled    : diff=-0.561914 p=1.000e-05 verdict=b is higher
+  ss58_long_edge_rate_vs_villa_scaled   : diff=+0.074574 p=1.000e-05 verdict=a is higher
+  ss58_sde_p95_vs_villa_scaled          : diff=+5.392339 p=1.000e-05 verdict=a is higher
+  ss90_pocket_rmse_vs_villa_scaled      : diff=+75.122953 p=1.000e-05 verdict=a is higher
+  ss90_whole_rmse_vs_villa_scaled       : diff=+16.948992 p=1.000e-05 verdict=a is higher
+  ss90_recovery_rate_vs_villa_scaled    : diff=-0.809101 p=1.000e-05 verdict=b is higher
+  ss90_long_edge_rate_vs_villa_scaled   : diff=+0.076530 p=1.000e-05 verdict=a is higher
+  ss90_sde_p95_vs_villa_scaled          : diff=+5.513498 p=1.000e-05 verdict=a is higher
+  dec23_paper_cov_vs_unaligned          : diff=-0.399847 p=4.883e-04 verdict=b is higher
+  dec23_corr_vs_unaligned               : diff=-0.661662 p=4.883e-04 verdict=b is higher
+  dec23_corr_vs_affine_only             : diff=-0.455489 p=4.883e-04 verdict=b is higher
+  dec23_long_edge_rate_vs_villa_scaled  : diff=+0.033717 p=4.883e-04 verdict=a is higher
+  dec23_sde_p95_vs_villa_scaled         : diff=+2.113997 p=4.883e-04 verdict=a is higher
+  dec23_delivery_vs_villa_scaled        : diff=-0.129027 p=4.883e-04 verdict=b is higher
+  dec23_paper_int_sobel_vs_orig         : diff=-2.146862 p=4.883e-04 verdict=b is higher
+  dec23_paper_int_sobel_vs_unaligned    : diff=+0.195539 p=4.761e-01 verdict=no difference shown
+  dec23_whole_sobel_vs_orig             : diff=-2.354967 p=4.883e-04 verdict=b is higher
+  grow_paper_cov_vs_streamline          : diff=-0.287628 p=1.250e-01 verdict=cannot tell: with 4 units the smallest possible p is 0.125, and no result could reach 0.05
+  grow_ct_mean_vs_streamline            : diff=-31.759617 p=1.250e-01 verdict=cannot tell: with 4 units the smallest possible p is 0.125, and no result could reach 0.05
+  grow_long_edge_rate_vs_streamline     : diff=+0.039774 p=1.250e-01 verdict=cannot tell: with 4 units the smallest possible p is 0.125, and no result could reach 0.05
+  grow_sde_p95_vs_streamline            : diff=+9.488273 p=3.750e-01 verdict=cannot tell: with 4 units the smallest possible p is 0.125, and no result could reach 0.05
+  grow_wf_paper_cov_vs_streamline       : diff=-0.258678 p=1.250e-01 verdict=cannot tell: with 4 units the smallest possible p is 0.125, and no result could reach 0.05
+  grow_wf_paper_cov_vs_v1               : diff=+0.028951 p=2.500e-01 verdict=cannot tell: with 4 units the smallest possible p is 0.125, and no result could reach 0.05
+  grow_wf_long_edge_rate_vs_streamline  : diff=+0.044854 p=1.250e-01 verdict=cannot tell: with 4 units the smallest possible p is 0.125, and no result could reach 0.05
+  grow_wf_sde_p95_vs_streamline         : diff=+3.058950 p=3.750e-01 verdict=cannot tell: with 4 units the smallest possible p is 0.125, and no result could reach 0.05
+  fol_right_pct_vs_fixed_110um          : diff=-38.730867 p=1.562e-02 verdict=b is higher
+  fol_right_pct_vs_greedy_110um         : diff=-36.800292 p=1.562e-02 verdict=b is higher
+  fol_rmse_um_vs_fixed_110um            : diff=+0.387528 p=1.000e+00 verdict=no difference shown
+  fol_right_pct_vs_constant_pitch       : diff=-44.323980 p=1.562e-02 verdict=b is higher
+  fol_right_pct_vs_greedy_villa         : diff=-41.967019 p=1.562e-02 verdict=b is higher
+  fol_right_pct_vs_greedy_recto         : diff=-40.323433 p=1.562e-02 verdict=b is higher
+  fol_rmse_um_vs_greedy_recto           : diff=+118.406669 p=1.562e-02 verdict=a is higher
+  fol_crossings_vs_greedy_recto         : diff=+2958.714286 p=1.562e-02 verdict=a is higher
+  fol_long_edge_rate_vs_greedy_villa    : diff=+0.526744 p=1.562e-02 verdict=a is higher
+  greek2_wf_cov_vs_streamline           : diff=-0.172448 p=6.250e-02 verdict=no difference shown
+  greek2_wf_cov_vs_v1                   : diff=-0.036779 p=5.312e-01 verdict=no difference shown
+  greek2_wf_pr_auc_vs_streamline        : diff=-0.123836 p=6.250e-02 verdict=no difference shown
+  greek2_wf_pr_auc_vs_v1                : diff=-0.035400 p=2.188e-01 verdict=no difference shown
+  greek2_wf_slab_pr_auc_vs_streamline   : diff=-0.127495 p=6.250e-02 verdict=no difference shown
+  greek2_wf_dice_vs_streamline          : diff=-0.174682 p=6.250e-02 verdict=no difference shown
+  greek2_wf_slab_dice_vs_streamline     : diff=-0.168499 p=6.250e-02 verdict=no difference shown
+  greek2_wf_dice_vs_v1                  : diff=-0.034813 p=2.812e-01 verdict=no difference shown
+  greek2_af_pr_auc_vs_wf                : diff=-0.000039 p=9.688e-01 verdict=no difference shown
+  greek2_af_slab_pr_auc_vs_wf           : diff=+0.000503 p=5.000e-01 verdict=no difference shown
+  greek2_af_dice_vs_wf                  : diff=-0.002084 p=2.188e-01 verdict=no difference shown
+  greek2_af_slab_dice_vs_wf             : diff=+0.000703 p=5.625e-01 verdict=no difference shown
+  greek2_af_ink_on_stroke_vs_wf         : diff=-0.732791 p=6.250e-02 verdict=no difference shown
+  greek2_af_pr_auc_vs_streamline        : diff=-0.123875 p=6.250e-02 verdict=no difference shown
+  greek2_af_slab_pr_auc_vs_streamline   : diff=-0.126992 p=6.250e-02 verdict=no difference shown
+  greek2_af_dice_vs_streamline          : diff=-0.176766 p=6.250e-02 verdict=no difference shown
+  greek2_af_slab_dice_vs_streamline     : diff=-0.167795 p=6.250e-02 verdict=no difference shown
+  abl_long_edge_rate_vs_argmax          : diff=+0.259776 p=1.000e-05 verdict=a is higher
+  abl_long_edge_rate_vs_sgm_only        : diff=+0.087907 p=1.000e-05 verdict=a is higher
+  abl_long_edge_rate_vs_dp_2d_only      : diff=+0.000000 p=1.000e+00 verdict=cannot tell: only 0 of 24 units differ, so the smallest possible p is 1, and no result could reach 0.05
+  abl_sde_p95_vs_dp_2d_only             : diff=-0.214462 p=1.000e-05 verdict=b is higher
+  abl_ridge_cov_vs_no_ridge_log         : diff=-0.001957 p=1.639e-01 verdict=no difference shown
+  abl_paper_cov_vs_no_ridge_log         : diff=-0.000609 p=3.337e-01 verdict=no difference shown
+  abl_flips_vs_no_focal_box             : diff=+0.000000 p=1.000e+00 verdict=cannot tell: only 0 of 24 units differ, so the smallest possible p is 1, and no result could reach 0.05
+  abl_surfpred_paper_cov                : diff=-0.000701 p=8.320e-01 verdict=no difference shown
+  phase3d_hyb_v4_vs_neural_only_right_pct: diff=-48.678936 p=1.562e-02 verdict=b is higher
+  phase3d_hyb_v4_vs_neural_only_r_any_pct: diff=-37.491800 p=3.125e-02 verdict=b is higher
+  phase3d_hyb_v4_vs_neural_only_rmse_um : diff=+64.444502 p=3.125e-02 verdict=a is higher
+  phase3d_hyb_v4_vs_v2_foliate_right_pct: diff=-22.839832 p=1.562e-02 verdict=b is higher
+  phase3d_hyb_v4_vs_v2_foliate_rmse_um  : diff=+32.197308 p=1.562e-02 verdict=a is higher
+  phase3d_hyb_v4_vs_raw_ct_v4_right_pct : diff=-16.116983 p=1.094e-01 verdict=no difference shown
+  phase3d_hyb_v4_vs_raw_ct_v4_r_any_pct : diff=-15.642310 p=1.406e-01 verdict=no difference shown
+  phase3d_hyb_v4_vs_raw_ct_v4_rmse_um   : diff=+21.348294 p=3.125e-02 verdict=a is higher
+  phase3d_raw_ct_v4_vs_neural_only_right_pct: diff=-32.561953 p=7.812e-02 verdict=no difference shown
+  phase3d_raw_ct_v4_vs_neural_only_r_any_pct: diff=-21.849490 p=2.344e-01 verdict=no difference shown
+  phase3d_raw_ct_v4_vs_neural_only_rmse_um: diff=+43.096208 p=9.375e-02 verdict=no difference shown
+  phase3d_raw_ct_v4_vs_v2_foliate_right_pct: diff=-6.722850 p=3.438e-01 verdict=no difference shown
+  phase3d_raw_ct_v4_vs_v2_foliate_rmse_um: diff=+10.849014 p=2.812e-01 verdict=no difference shown
+  v4_l1_refined_vs_v2_wf_af_l1_pr_auc   : diff=-0.025299 p=6.250e-02 verdict=no difference shown
+  v4_l1_refined_vs_v2_wf_af_l1_dice     : diff=-0.041457 p=3.125e-02 verdict=b is higher
+  v4_l1_refined_vs_v2_wf_af_l1_stroke_ink: diff=-9.923884 p=3.125e-02 verdict=b is higher
+  v4_l1_refined_vs_v2_wf_af_l2_pr_auc   : diff=-0.022926 p=6.250e-02 verdict=no difference shown
+  v4_l1_refined_vs_v2_wf_af_l2_dice     : diff=-0.035166 p=3.125e-02 verdict=b is higher
+  v4_l1_refined_vs_v2_wf_af_l2_stroke_ink: diff=-8.874512 p=3.125e-02 verdict=b is higher
+  v4_l1_refined_vs_streamline_l1_pr_auc : diff=-0.150515 p=3.125e-02 verdict=b is higher
+  v4_l1_refined_vs_streamline_l1_dice   : diff=-0.225305 p=3.125e-02 verdict=b is higher
+  v4_l1_refined_vs_streamline_l1_stroke_ink: diff=-38.635640 p=3.125e-02 verdict=b is higher
+  v4_l1_refined_vs_streamline_l2_pr_auc : diff=-0.146802 p=3.125e-02 verdict=b is higher
+  v4_l1_refined_vs_streamline_l2_dice   : diff=-0.211932 p=6.250e-02 verdict=no difference shown
+  v4_l1_refined_vs_streamline_l2_stroke_ink: diff=-36.917847 p=3.125e-02 verdict=b is higher
+  v4_l1_refined_vs_published_human_mesh_l1_pr_auc: diff=+0.064595 p=6.250e-02 verdict=no difference shown
+  v4_l1_refined_vs_published_human_mesh_l1_dice: diff=+0.038226 p=3.438e-01 verdict=no difference shown
+  v4_l1_refined_vs_published_human_mesh_l1_stroke_ink: diff=-1.834146 p=8.125e-01 verdict=no difference shown
+  v4_l1_refined_vs_published_human_mesh_l2_pr_auc: diff=+0.091459 p=3.125e-02 verdict=a is higher
+  v4_l1_refined_vs_published_human_mesh_l2_dice: diff=+0.068334 p=3.125e-02 verdict=a is higher
+  v4_l1_refined_vs_published_human_mesh_l2_stroke_ink: diff=-0.542914 p=9.375e-01 verdict=no difference shown
+  phase3d_hyb_v5_vs_neural_only_right_pct: diff=-48.637026 p=1.562e-02 verdict=b is higher
+  phase3d_hyb_v5_vs_neural_only_r_any_pct: diff=-37.457179 p=3.125e-02 verdict=b is higher
+  phase3d_hyb_v5_vs_neural_only_rmse_um : diff=+64.468406 p=3.125e-02 verdict=a is higher
+  phase3d_hyb_v5_vs_v2_foliate_right_pct: diff=-22.797923 p=1.562e-02 verdict=b is higher
+  phase3d_hyb_v5_vs_v2_foliate_rmse_um  : diff=+32.221211 p=1.562e-02 verdict=a is higher
+  phase3d_hyb_v5_vs_raw_ct_v5_right_pct : diff=-16.168003 p=1.094e-01 verdict=no difference shown
+  phase3d_hyb_v5_vs_raw_ct_v5_r_any_pct : diff=-15.762573 p=1.406e-01 verdict=no difference shown
+  phase3d_hyb_v5_vs_raw_ct_v5_rmse_um   : diff=+21.500115 p=1.562e-02 verdict=a is higher
+  phase3d_raw_ct_v5_vs_neural_only_right_pct: diff=-32.469023 p=7.812e-02 verdict=no difference shown
+  phase3d_raw_ct_v5_vs_neural_only_r_any_pct: diff=-21.694606 p=2.500e-01 verdict=no difference shown
+  phase3d_raw_ct_v5_vs_neural_only_rmse_um: diff=+42.968291 p=9.375e-02 verdict=no difference shown
+  phase3d_raw_ct_v5_vs_v2_foliate_right_pct: diff=-6.629920 p=3.438e-01 verdict=no difference shown
+  phase3d_raw_ct_v5_vs_v2_foliate_rmse_um: diff=+10.721096 p=2.812e-01 verdict=no difference shown
+  phase3d_raw_ct_vs_neural_only_right_pct: diff=-27.889942 p=1.250e-01 verdict=no difference shown
+  phase3d_hyb_gated_vs_neural_only_right_pct: diff=-23.447522 p=1.406e-01 verdict=no difference shown
+
+=== MLAB BENCH (PHerc0139_2um_w0 115x115, 5 rounds, cached CT) ===
+no difference shown: 1.003x (0.937 to 1.074), and a differs from itself by up to 1.148x
+a: 1.743 s, b: 1.749 s, mean of 10 runs each
+Note: outputs were not compared; pass `same` to check that both give the right answer.

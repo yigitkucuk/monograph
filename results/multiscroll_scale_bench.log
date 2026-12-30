@@ -1,0 +1,30 @@
+=== 7-SCROLL 100+ cm2 O(1)-RAM ISO-SURFACE SCALE PROOF (v5.0.0, GEOMETRY-ONLY, ZERO INK) ===
+
+[PHerc0358 20261223203033] reserved check: allowed=True overlaps_reserved=False z=[4480,8320) < 9802
+  XY crop (hint_verified): [4096,5120) x [3072,4096) mean=109.4 nz_min=1.00 std=14.5 grad=48.3
+  [PHerc0358] slabs=42 wraps=15 area=26.29cm2 cov=0.978 min_sep=2.66101367471814um sde_p95_max=8.726945974196006 x=0 j=0 f=0 jac=0 rt_ok=True t=112.1s rss=1133MB
+
+[PHerc0125 20261223220532] reserved check: allowed=True overlaps_reserved=False z=[6144,9984) < 13913
+  XY crop (hint_verified): [5120,6144) x [4096,5120) mean=100.6 nz_min=1.00 std=12.3 grad=42.9
+  [PHerc0125] slabs=42 wraps=9 area=29.75cm2 cov=0.895 min_sep=5.023174606492503um sde_p95_max=56.08858213240392 x=0 j=0 f=0 jac=0 rt_ok=True t=173.3s rss=1238MB
+
+[PHerc0211 20261223201402] reserved check: allowed=True overlaps_reserved=False z=[6400,10240) < 12962
+  XY crop (hint_verified): [2048,3072) x [3072,4096) mean=93.9 nz_min=1.00 std=13.7 grad=52.5
+  [PHerc0211] slabs=42 wraps=17 area=39.32cm2 cov=0.935 min_sep=2.7789283958758446um sde_p95_max=24.825390278027335 x=0 j=0 f=0 jac=0 rt_ok=True t=203.9s rss=1238MB
+
+[PHerc0191 20261223220531] reserved check: allowed=True overlaps_reserved=False z=[6144,9984) < 12669
+  XY crop (hint_verified): [2048,3072) x [4096,5120) mean=94.7 nz_min=1.00 std=16.2 grad=62.2
+  [PHerc0191] slabs=42 wraps=11 area=19.77cm2 cov=0.824 min_sep=2.6146687423156343um sde_p95_max=1846.1660814517872 x=0 j=0 f=0 jac=0 rt_ok=True t=189.1s rss=1355MB
+
+[PHerc0257 20261223202814] reserved check: allowed=True overlaps_reserved=False z=[6144,9984) < 12598
+  XY crop (l4_auto_picked): [4096,5120) x [3072,4096) mean=95.8 nz_min=1.00 std=13.9 grad=55.8
+  [PHerc0257] transient network error on attempt 1/3 (HTTPSConnectionPool(host='vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com', port=443): Read timed out.); retrying with fresh client...
+  [PHerc0257] slabs=42 wraps=7 area=12.69cm2 cov=0.761 min_sep=2.9723715061998273um sde_p95_max=67.71507303610842 x=0 j=0 f=0 jac=0 rt_ok=True t=1097.5s rss=1460MB
+
+[PHerc0813 20261223203449] reserved check: allowed=True overlaps_reserved=False z=[5632,9472) < 11340
+  XY crop (l4_auto_picked): [4096,5120) x [5120,6144) mean=91.7 nz_min=1.00 std=16.2 grad=62.8
+  [PHerc0813] slabs=42 wraps=15 area=26.20cm2 cov=0.882 min_sep=2.489656764561319um sde_p95_max=13.909975201084679 x=0 j=0 f=0 jac=0 rt_ok=True t=1085.5s rss=1460MB
+
+[PHerc0800 20250521135224] reserved check: allowed=True overlaps_reserved=False z=[10240,14080) < 16198
+  XY crop (hint_verified): [4096,5120) x [5120,6144) mean=96.9 nz_min=1.00 std=14.3 grad=64.0
+  [PHerc0800] slabs=42 wraps=8 area=14.63cm2 cov=0.915 min_sep=33.2274967514728um sde_p95_max=8.023387613793822 x=0 j=0 f=0 jac=0 rt_ok=True t=606.7s rss=1460MB

@@ -1,0 +1,15 @@
+=== PART A: HERO FULL-PASSAGE DIRECT ISO-SURFACE (PHercParis4 30.7x38.4 mm, 477 deg, 1 click CTR_L2) ===
+  [iso_raw  1-click] shape=[201, 283] cov=0.6682 area=14.24cm2 d_cov=75.0um d_all=123.5um s0(PR=0.279, Dice=0.162, str=13.9) sl(PR=0.297, Dice=0.224, str=25.7) SDE=4.59/9.76 j=0 f=0 jac=0 kf=19 t=186.0s rss=1096MB
+  [iso+AF   1-click] shape=[201, 283] cov=0.6712 area=14.33cm2 d_cov=74.8um d_all=123.1um s0(PR=0.280, Dice=0.169, str=14.9) sl(PR=0.299, Dice=0.228, str=26.9) SDE=4.58/9.62 j=0 f=0 jac=0 rt_ok=True t=189.0s (+3.0s AF) rss=1113MB
+
+=== PART B: FULL-PASSAGE 5-WRAP ZERO-CROSSING ISO-SURFACE STACK (k=-4..0 + 4 mid-gap air controls) ===
+  Solved 5-wrap iso stack: wraps=5 area=57.09cm2 min_sep=2.4122360351584646um x=0 j=0 f=0 jac=0 t=238.2s solve_rss=5316MB
+  [k=-4 W=+8.27] area=8.69cm2 cov=0.692 ct= 90.5 s0_p95= 26.4 sl_p95=120.0 j=0 f=1 jac=0 rt=True
+  [k=-3 W=+9.27] area=9.83cm2 cov=0.702 ct= 91.7 s0_p95= 68.1 sl_p95=185.2 j=0 f=4 jac=0 rt=True
+  [k=-2 W=+10.27] area=11.61cm2 cov=0.674 ct= 89.4 s0_p95= 39.3 sl_p95=162.1 j=0 f=21 jac=0 rt=True
+  [k=-1 W=+11.27] area=12.77cm2 cov=0.672 ct= 89.9 s0_p95= 45.2 sl_p95=169.9 j=0 f=0 jac=0 rt=True
+  [k=+0 W=+12.27] area=14.20cm2 cov=0.702 ct= 91.8 s0_p95= 62.2 sl_p95=192.5 j=0 f=0 jac=0 rt=True
+  [mid=-3.5] ct= 74.4 s0_p95= 15.0 sl_p95=125.9
+  [mid=-2.5] ct= 74.1 s0_p95= 18.1 sl_p95=136.3
+  [mid=-1.5] ct= 73.4 s0_p95= 10.4 sl_p95=104.2
+  [mid=-0.5] ct= 72.8 s0_p95= 15.0 sl_p95=133.6

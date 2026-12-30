@@ -1,0 +1,185 @@
+{
+  "scroll": "PHerc0125",
+  "volume_id": "20261223220532",
+  "voxel_um": 9.362,
+  "ct_zarr": "PHerc0125/volumes/20261223220532-9.362um-1.2m-113keV-vctomo-pag1000-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+  "crop_lo_xyz": [
+    5120,
+    4096,
+    6144
+  ],
+  "crop_hi_xyz": [
+    6144,
+    5120,
+    9984
+  ],
+  "crop_extent_mm": [
+    9.586688,
+    9.586688,
+    35.95008
+  ],
+  "xy_pick_mode": "hint_verified",
+  "xy_l4_stats": {
+    "l4_mean": 100.56868489583333,
+    "nonzero_min": 1.0,
+    "l4_std": 12.320310910542807,
+    "l4_grad": 42.92767333984375
+  },
+  "reserved_audit": {
+    "allowed": true,
+    "eligible_scroll": true,
+    "scroll": "PHerc0125",
+    "volume": "20261223220532",
+    "z0": 6144,
+    "z1": 9984,
+    "reserved_range": [
+      13913,
+      20976
+    ],
+    "orig_volume_id": "20250821151825",
+    "orig_z_shape": 20840,
+    "orig_reserved_start": 13893,
+    "purpose": "multiscroll_scale_v5",
+    "overlaps_reserved": false,
+    "ink_detection_performed": false
+  },
+  "overlaps_reserved": false,
+  "allowed": true,
+  "ink_detection_performed": false,
+  "n_slabs": 42,
+  "n_wraps": 9,
+  "total_unwrapped_area_cm2": 29.753418663973335,
+  "per_wrap_area_cm2": [
+    0.32632798460768714,
+    1.575261599288514,
+    2.9898357130118,
+    3.2988813611564387,
+    4.323164497699953,
+    4.3589954648780935,
+    4.449733773654,
+    4.370423459299274,
+    4.060794810377574
+  ],
+  "paper_cov": 0.895293015991553,
+  "per_wrap_paper_cov": [
+    0.8395002402691014,
+    0.7449951171875,
+    0.833080753409829,
+    0.8898222715912246,
+    0.9430687596727836,
+    0.939764295067656,
+    0.9462599066333731,
+    0.9548950095445868,
+    0.9662507905479216
+  ],
+  "min_sep_um": 5.023174606492503,
+  "sde_p95_max": 56.08858213240392,
+  "x": 0,
+  "j": 0,
+  "f": 0,
+  "jac": 0,
+  "wall_s": 173.26187458299682,
+  "peak_rss_mb": 1238.13888,
+  "layers": [
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0125/wrap_00_off+0.tifxyz",
+      "shape": [
+        240,
+        80
+      ],
+      "valid_vertices": 2081,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0125/wrap_01_off+1.tifxyz",
+      "shape": [
+        240,
+        119
+      ],
+      "valid_vertices": 8192,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0125/wrap_02_off+2.tifxyz",
+      "shape": [
+        233,
+        173
+      ],
+      "valid_vertices": 13857,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0125/wrap_03_off+3.tifxyz",
+      "shape": [
+        240,
+        194
+      ],
+      "valid_vertices": 14404,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0125/wrap_04_off+4.tifxyz",
+      "shape": [
+        240,
+        116
+      ],
+      "valid_vertices": 18092,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0125/wrap_05_off+5.tifxyz",
+      "shape": [
+        240,
+        99
+      ],
+      "valid_vertices": 18328,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0125/wrap_06_off+6.tifxyz",
+      "shape": [
+        240,
+        96
+      ],
+      "valid_vertices": 18422,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0125/wrap_07_off+7.tifxyz",
+      "shape": [
+        240,
+        99
+      ],
+      "valid_vertices": 18335,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    },
+    {
+      "path": "outputs/multiscroll_scale_stacks/PHerc0125/wrap_08_off+8.tifxyz",
+      "shape": [
+        240,
+        102
+      ],
+      "valid_vertices": 17393,
+      "roundtrip_mask_exact": true,
+      "roundtrip_max_abs_err_vox": 0.0,
+      "roundtrip_ok": true
+    }
+  ],
+  "all_roundtrip_ok": true
+}

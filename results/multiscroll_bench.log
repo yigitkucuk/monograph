@@ -1,0 +1,57 @@
+
+=== PHerc1667_1um (PHerc1667, 1.129 um, vol=20260323082859) ===
+  Loaded CT crop shape=(605, 1412, 359) (306.7 MB) origin_xyz=[1493, 7934, 4163] in 0.34s
+  [PHerc1667_1um_w0] 103x103 (step=2.78v) | RAW cov=0.557 | VILLA_SC deliv=0.988 cov=0.988 jumps=2266 (0.1098) sde95=25.45 | RECTO deliv=1.000 cov=0.981 jumps=0 (0.0000) sde95=4.70 (0.32s)
+  [PHerc1667_1um_w1] 103x103 (step=2.78v) | RAW cov=0.718 | VILLA_SC deliv=0.996 cov=0.996 jumps=2893 (0.1386) sde95=28.45 | RECTO deliv=1.000 cov=0.975 jumps=0 (0.0000) sde95=4.73 (0.29s)
+  [PHerc1667_1um_w2] 103x103 (step=2.78v) | RAW cov=0.478 | VILLA_SC deliv=0.994 cov=0.994 jumps=3301 (0.1587) sde95=43.98 | RECTO deliv=1.000 cov=0.992 jumps=0 (0.0000) sde95=4.74 (0.29s)
+
+=== PHerc1667_2um (PHerc1667, 2.399 um, vol=20251217075048) ===
+  Loaded CT crop shape=(491, 1260, 213) (131.8 MB) origin_xyz=[10909, 6202, 31934] in 0.13s
+  [PHerc1667_2um_w0] 96x96 (step=3.46v) | RAW cov=0.643 | VILLA_SC deliv=0.974 cov=0.974 jumps=2613 (0.1495) sde95=15.59 | RECTO deliv=1.000 cov=0.889 jumps=0 (0.0000) sde95=4.79 (0.12s)
+  [PHerc1667_2um_w1] 96x96 (step=3.44v) | RAW cov=0.739 | VILLA_SC deliv=0.983 cov=0.983 jumps=2190 (0.1237) sde95=12.48 | RECTO deliv=1.000 cov=0.932 jumps=0 (0.0000) sde95=4.70 (0.11s)
+  [PHerc1667_2um_w2] 96x96 (step=3.42v) | RAW cov=0.429 | VILLA_SC deliv=0.971 cov=0.971 jumps=2993 (0.1724) sde95=18.02 | RECTO deliv=1.000 cov=0.914 jumps=0 (0.0000) sde95=4.66 (0.12s)
+
+=== PHerc0139_2um (PHerc0139, 2.399 um, vol=20260102150214) ===
+  Loaded CT crop shape=(525, 244, 1322) (169.3 MB) origin_xyz=[11961, 12593, 8949] in 0.25s
+  [PHerc0139_2um_w0] 96x96 (step=3.96v) | RAW cov=0.792 | VILLA_SC deliv=0.988 cov=0.988 jumps=2284 (0.1280) sde95=13.58 | RECTO deliv=1.000 cov=0.985 jumps=0 (0.0000) sde95=4.55 (0.13s)
+  [PHerc0139_2um_w1] 96x96 (step=3.95v) | RAW cov=0.700 | VILLA_SC deliv=0.987 cov=0.987 jumps=1044 (0.0584) sde95=8.90 | RECTO deliv=1.000 cov=0.943 jumps=0 (0.0000) sde95=4.58 (0.11s)
+  [PHerc0139_2um_w2] 96x96 (step=3.98v) | RAW cov=0.749 | VILLA_SC deliv=0.984 cov=0.984 jumps=2384 (0.1345) sde95=14.08 | RECTO deliv=1.000 cov=0.975 jumps=0 (0.0000) sde95=4.57 (0.11s)
+
+=== PHercParis4_2um (PHercParis4, 2.400 um, vol=20260411134726) ===
+  Loaded CT crop shape=(544, 212, 1355) (156.3 MB) origin_xyz=[15685, 9896, 36224] in 0.14s
+  [PHercParis4_2um_w0] 96x96 (step=4.01v) | RAW cov=0.589 | VILLA_SC deliv=0.992 cov=0.992 jumps=1799 (0.1001) sde95=11.55 | RECTO deliv=1.000 cov=0.991 jumps=0 (0.0000) sde95=4.57 (0.14s)
+  [PHercParis4_2um_w1] 96x96 (step=4.00v) | RAW cov=0.294 | VILLA_SC deliv=0.987 cov=0.987 jumps=1438 (0.0806) sde95=10.50 | RECTO deliv=1.000 cov=0.840 jumps=0 (0.0000) sde95=4.81 (0.12s)
+  [PHercParis4_2um_w2] 96x96 (step=4.02v) | RAW cov=0.469 | VILLA_SC deliv=0.993 cov=0.993 jumps=1141 (0.0634) sde95=9.12 | RECTO deliv=1.000 cov=0.996 jumps=0 (0.0000) sde95=4.44 (0.12s)
+
+=== PHerc0172_8um (PHerc0172, 7.910 um, vol=20261206143101) ===
+  Loaded CT crop shape=(372, 163, 997) (60.5 MB) origin_xyz=[3217, 1442, 10738] in 0.11s
+  [PHerc0172_8um_w0] 121x121 (step=2.48v) | RAW cov=0.724 | VILLA_SC deliv=0.899 cov=0.899 jumps=663 (0.0272) sde95=6.58 | RECTO deliv=1.000 cov=0.966 jumps=0 (0.0000) sde95=4.63 (0.12s)
+  [PHerc0172_8um_w1] 121x121 (step=2.48v) | RAW cov=0.580 | VILLA_SC deliv=0.907 cov=0.907 jumps=741 (0.0302) sde95=6.63 | RECTO deliv=1.000 cov=0.956 jumps=0 (0.0000) sde95=4.66 (0.12s)
+  [PHerc0172_8um_w2] 121x121 (step=2.48v) | RAW cov=0.648 | VILLA_SC deliv=0.903 cov=0.903 jumps=703 (0.0288) sde95=6.56 | RECTO deliv=1.000 cov=0.973 jumps=0 (0.0000) sde95=4.63 (0.13s)
+
+=== PHerc0800_9um (PHerc0800, 8.640 um, vol=20250521135224) ===
+  Reserved-region check PASSED: z=[11360, 12328) disjoint from (16198, 24298)
+  Loaded CT crop shape=(968, 460, 421) (187.5 MB) origin_xyz=[3115, 5835, 11360] in 0.22s
+  [PHerc0800_9um_w0] 121x121 (step=2.50v) | RAW cov=0.728 | VILLA_SC deliv=0.826 cov=0.826 jumps=562 (0.0264) sde95=6.48 | RECTO deliv=1.000 cov=0.969 jumps=0 (0.0000) sde95=4.60 (0.13s)
+  [PHerc0800_9um_w1] 121x121 (step=2.50v) | RAW cov=0.629 | VILLA_SC deliv=0.900 cov=0.900 jumps=649 (0.0265) sde95=5.97 | RECTO deliv=1.000 cov=0.971 jumps=0 (0.0000) sde95=4.56 (0.12s)
+  [PHerc0800_9um_w2] 121x121 (step=2.52v) | RAW cov=0.596 | VILLA_SC deliv=0.920 cov=0.920 jumps=607 (0.0240) sde95=5.61 | RECTO deliv=1.000 cov=0.980 jumps=0 (0.0000) sde95=4.51 (0.12s)
+
+=== PHerc1447_9um (PHerc1447, 8.640 um, vol=20250521151220) ===
+  Reserved-region check PASSED: z=[12767, 13148) disjoint from (16198, 24297)
+  Loaded CT crop shape=(381, 196, 1016) (75.9 MB) origin_xyz=[3221, 2510, 12767] in 0.12s
+  [PHerc1447_9um_w0] 121x121 (step=2.50v) | RAW cov=0.592 | VILLA_SC deliv=0.896 cov=0.896 jumps=422 (0.0175) sde95=5.63 | RECTO deliv=1.000 cov=0.980 jumps=0 (0.0000) sde95=4.55 (0.11s)
+  [PHerc1447_9um_w1] 121x121 (step=2.50v) | RAW cov=0.521 | VILLA_SC deliv=0.892 cov=0.892 jumps=645 (0.0269) sde95=6.13 | RECTO deliv=1.000 cov=0.960 jumps=0 (0.0000) sde95=4.62 (0.11s)
+  [PHerc1447_9um_w2] 121x121 (step=2.48v) | RAW cov=0.514 | VILLA_SC deliv=0.895 cov=0.895 jumps=671 (0.0277) sde95=6.16 | RECTO deliv=1.000 cov=0.963 jumps=0 (0.0000) sde95=4.57 (0.11s)
+
+=== PHerc0211_9um (PHerc0211, 9.362 um, vol=20250821151803) ===
+  Reserved-region check PASSED: z=[7841, 8245) disjoint from (12944, 19416)
+  Loaded CT crop shape=(404, 146, 1009) (59.5 MB) origin_xyz=[2703, 3974, 7841] in 0.07s
+  [PHerc0211_9um_w0] 121x121 (step=2.51v) | RAW cov=0.692 | VILLA_SC deliv=0.762 cov=0.762 jumps=903 (0.0489) sde95=7.70 | RECTO deliv=1.000 cov=0.946 jumps=0 (0.0000) sde95=4.60 (0.10s)
+  [PHerc0211_9um_w1] 121x121 (step=2.50v) | RAW cov=0.752 | VILLA_SC deliv=0.750 cov=0.750 jumps=735 (0.0406) sde95=6.85 | RECTO deliv=1.000 cov=0.952 jumps=0 (0.0000) sde95=4.64 (0.12s)
+  [PHerc0211_9um_w2] 121x121 (step=2.51v) | RAW cov=0.793 | VILLA_SC deliv=0.802 cov=0.802 jumps=875 (0.0436) sde95=7.47 | RECTO deliv=1.000 cov=0.970 jumps=0 (0.0000) sde95=4.58 (0.16s)
+
+=== AGGREGATE ACROSS 7 SCROLLS / 8 VOLUMES / 24 WINDOWS (8.29x span: 1.129-9.362 um) ===
+  raw_tifxyz    : deliv=1.0000 paper_cov=0.6219 ridge_cov=0.3780 CT=95.3 jumps=     0 (0.0000) emax=14.9um sde95=4.00 flips=0 coh=0.499 t=0.00s
+  villa_default : deliv=0.8428 paper_cov=0.8425 ridge_cov=0.8395 CT=135.6 jumps= 58921 (0.1303) emax=155.8um sde95=15.98 flips=6 coh=0.396 t=0.09s
+  villa_scaled  : deliv=0.9246 paper_cov=0.9246 ridge_cov=0.9208 CT=135.6 jumps= 34522 (0.0744) emax=128.7um sde95=12.06 flips=2 coh=0.406 t=0.13s
+  recto_snap    : deliv=1.0000 paper_cov=0.9582 ridge_cov=0.8944 CT=131.9 jumps=     0 (0.0000) emax=21.7um sde95=4.62 flips=0 coh=0.448 t=0.14s

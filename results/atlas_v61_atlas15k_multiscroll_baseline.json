@@ -1,0 +1,162 @@
+{
+  "schema": "atlas15k_multiscroll_bench_v1",
+  "generated_utc": "2026-12-29T08:04:24Z",
+  "dataset": "Qualzz20/ATLAS-15k",
+  "protocol": {
+    "reference": "sheetwalk/bench/atlas.py + surfaces.py verbatim",
+    "every": 8,
+    "thick_vox": 4.0,
+    "near_vox": 20.0,
+    "beside_vox": 15.0,
+    "sure_threshold_pct": 80.0,
+    "bootstrap_resamples": 2000,
+    "input_scale": 1.0
+  },
+  "atlas15k_compliance_audit": {
+    "n_shards": 18,
+    "total_rows": 14678,
+    "allowed_rows": 12868,
+    "excluded_rows": 1810,
+    "scored_scrolls_total_rows": 1178,
+    "scored_scrolls_allowed_rows": 1178,
+    "scored_scrolls_excluded_rows": 0,
+    "eligible_scrolls_scored": [],
+    "geometry_only_verified_scrolls": [
+      "PHerc0139"
+    ],
+    "compliance_100pct_geometry_only": true
+  },
+  "published_baselines": {
+    "source": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/refs/sheetwalk/docs/how_right.md",
+    "sheetwalk_1.1.0_herculex10": {
+      "patches": 3331,
+      "points": 2554696,
+      "on_4vox_pct": 84.7,
+      "chance_4vox_pct": 54.0,
+      "above_chance_pp": 30.7,
+      "ci_95_on_4vox_pct": [
+        82.5,
+        86.3
+      ]
+    },
+    "herculex_10": {
+      "patches": 3331,
+      "points": 2554696,
+      "on_4vox_pct": 70.3,
+      "chance_4vox_pct": 43.0,
+      "above_chance_pp": 27.3,
+      "ci_95_on_4vox_pct": [
+        68.3,
+        72.2
+      ]
+    },
+    "protocol_note": "how_right.md line 274 (84.7% sheetwalk vs 70.3% HerculeX) uses herculex.py point-to-triangle distance on <=12 bands per scroll (3,331 patches, 10 scrolls). This scorer implements sheetwalk/bench/atlas.py + surfaces.py plane-projected vertex distance on ALL 3DINK_PRIZE_ALLOWED==True patches with 2,000-resample cluster bootstrap 95% CIs by patch."
+  },
+  "aggregate_all_scored": {
+    "n_scrolls": 1,
+    "n_patches": 1178,
+    "n_points": 901735,
+    "on_pct": 47.61,
+    "chance_on_pct": 26.42,
+    "on_above_chance_pp": 21.19,
+    "same_pct": 80.28,
+    "chance_same_pct": 60.5,
+    "same_above_chance_pp": 19.78,
+    "firm_same_pct": 81.47,
+    "firm_share_pct": 92.12,
+    "cert_firm_same_pct": 79.91,
+    "cert_firm_share_pct": 47.27,
+    "macro_mean_on_pct": 47.61,
+    "macro_mean_same_pct": 80.28,
+    "macro_mean_on_above_chance_pp": 21.19,
+    "macro_mean_same_above_chance_pp": 19.78
+  },
+  "aggregate_herculex_10_subset": {
+    "n_scrolls": 0
+  },
+  "per_scroll": [
+    {
+      "scroll": "PHerc0139",
+      "status": "ok",
+      "bundle_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v61_native_downloads/PHerc0139/PHerc0139",
+      "bundle_volume_id": "20250728140407",
+      "atlas_scan_id": "20250728140407",
+      "transform_used": "identity_same_scan",
+      "sense_used": -1,
+      "eligible_grand_prize": false,
+      "geometry_only": true,
+      "in_herculex_10": false,
+      "sure_scale_applied": 100.0,
+      "cert_scale_applied": 100.0,
+      "n_windings_pieces": 442,
+      "bundle_z_range": [
+        3072.0,
+        7932.0
+      ],
+      "total_rows": 1178,
+      "allowed_rows": 1178,
+      "excluded_rows": 0,
+      "n_patches": 1178,
+      "n_points": 901735,
+      "n_points_in_bundle_z": 479135,
+      "in_bundle_z_pct": 53.13,
+      "n_on": 429335,
+      "n_same_on": 344667,
+      "n_firm": 395488,
+      "n_same_firm": 322188,
+      "n_cert_firm": 202967,
+      "n_same_cert_firm": 162199,
+      "n_ch_on": 238269,
+      "n_ch_same_on": 144145,
+      "on_pct": 47.61,
+      "within_20_pct": 52.55,
+      "chance_on_pct": 26.42,
+      "on_above_chance_pp": 21.19,
+      "on_in_bundle_z_pct": 89.42,
+      "within_20_in_bundle_z_pct": 98.66,
+      "chance_on_in_bundle_z_pct": 49.64,
+      "on_in_bundle_z_above_chance_pp": 39.78,
+      "same_pct": 80.28,
+      "chance_same_pct": 60.5,
+      "same_above_chance_pp": 19.78,
+      "same_in_bundle_z_pct": 80.28,
+      "chance_same_in_bundle_z_pct": 60.5,
+      "same_in_bundle_z_above_chance_pp": 19.79,
+      "firm_same_pct": 81.47,
+      "firm_same_in_bundle_z_pct": 81.47,
+      "firm_share_pct": 92.12,
+      "chance_firm_same_pct": 61.24,
+      "cert_firm_same_pct": 79.91,
+      "cert_firm_share_pct": 47.27,
+      "ci_on": {
+        "mean": 0.476121,
+        "ci_lo": 0.449399,
+        "ci_hi": 0.502136,
+        "n_groups": 1178,
+        "n_items": 901735
+      },
+      "ci_on_in_bundle_z": {
+        "mean": 0.894211,
+        "ci_lo": 0.88523,
+        "ci_hi": 0.902713,
+        "n_groups": 659,
+        "n_items": 479135
+      },
+      "ci_same": {
+        "mean": 0.802793,
+        "ci_lo": 0.786186,
+        "ci_hi": 0.818864,
+        "n_groups": 660,
+        "n_items": 429335
+      },
+      "ci_firm_same": {
+        "mean": 0.814659,
+        "ci_lo": 0.798096,
+        "ci_hi": 0.829332,
+        "n_groups": 658,
+        "n_items": 395488
+      },
+      "elapsed_s": 72.46
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+=== PHASE 1: SOLVER-ONLY (RAW CT, ZERO INK/MESH, FRESH S3ZarrClient PER COLUMN) ===
+
+--- [SOLVE 1/6] KISPOT_20231012184424 (ΚΙCΠ / ΡΗΤΟ) seed_L2=[4317.73, 5084.81, 14284.26] gen=70 step=14.0 ---
+  v2_wavefront_1click : valid=19844/19881 cov=nan j=0 f=0 t=80.3s (hits=None/miss=None)
+  v2_autofocus        : ply_bias=-0.3um fwhm=32.0um slab_um=[-18.0, -9.0, 0.0, 9.0, 18.0] t_total=129.9s
+  streamline_1click   : valid=19881/19881 t=35.1s
+  v1_cartesian_1click : valid=19881/19881 t=52.9s
+  v4_l1_refined_1click: valid=78701/78961 sel=axial j=0 f=0 jac=0 t_ref=23.2s t_tot=153.1s solver_rss=1710.8MB
+
+--- [SOLVE 2/6] THHP_20231106155351 (ΘΗΠ) seed_L2=[4128.1, 3792.0, 11371.74] gen=60 step=14.0 ---
+  v2_wavefront_1click : valid=14641/14641 cov=nan j=0 f=0 t=50.6s (hits=None/miss=None)
+  v2_autofocus        : ply_bias=-0.3um fwhm=27.7um slab_um=[-18.0, -9.0, 0.0, 9.0, 18.0] t_total=51.0s
+  streamline_1click   : valid=14641/14641 t=17.1s
+  v1_cartesian_1click : valid=14641/14641 t=31.9s
+  v4_l1_refined_1click: valid=58081/58081 sel=axial j=0 f=0 jac=0 t_ref=11.8s t_tot=62.8s solver_rss=1738.2MB
+
+--- [SOLVE 3/6] NTOY_20231210121321 (ΝΤΟΥ) seed_L2=[3866.3, 6055.8, 17520.0] gen=64 step=14.0 ---
+  v2_wavefront_1click : valid=15935/16641 cov=nan j=0 f=0 t=54.0s (hits=None/miss=None)
+  v2_autofocus        : ply_bias=-0.0um fwhm=32.0um slab_um=[-18.0, -9.0, 0.0, 9.0, 18.0] t_total=54.5s
+  streamline_1click   : valid=16641/16641 t=10.8s
+  v1_cartesian_1click : valid=16536/16641 t=34.7s
+  v4_l1_refined_1click: valid=61101/66049 sel=axial j=0 f=0 jac=0 t_ref=24.6s t_tot=79.0s solver_rss=1847.1MB
+
+--- [SOLVE 4/6] PO_20230702185753 (Ρ Ο) seed_L2=[4806.57, 5214.17, 17152.47] gen=32 step=12.0 ---
+  v2_wavefront_1click : valid=4224/4225 cov=nan j=0 f=0 t=13.0s (hits=None/miss=None)
+  v2_autofocus        : ply_bias=-0.2um fwhm=29.8um slab_um=[-18.0, -9.0, 0.0, 9.0, 18.0] t_total=13.1s
+  streamline_1click   : valid=4225/4225 t=0.7s
+  v1_cartesian_1click : valid=4225/4225 t=2.2s
+  v4_l1_refined_1click: valid=16635/16641 sel=axial j=0 f=0 jac=0 t_ref=2.6s t_tot=15.7s solver_rss=1847.1MB
+
+--- [SOLVE 5/6] TH_20231016151002 (Θ Η) seed_L2=[4520.0, 5143.35, 16111.6] gen=32 step=12.0 ---
+  v2_wavefront_1click : valid=4222/4225 cov=nan j=0 f=0 t=13.2s (hits=None/miss=None)
+  v2_autofocus        : ply_bias=-0.4um fwhm=30.2um slab_um=[-18.0, -9.0, 0.0, 9.0, 18.0] t_total=13.3s
+  streamline_1click   : valid=4225/4225 t=2.2s
+  v1_cartesian_1click : valid=4225/4225 t=1.6s
+  v4_l1_refined_1click: valid=16625/16641 sel=axial j=0 f=0 jac=0 t_ref=2.1s t_tot=15.4s solver_rss=1847.1MB
+
+--- [SOLVE 6/6] AT_20231031143852 (Α Τ) seed_L2=[4411.54, 2997.82, 8587.98] gen=32 step=12.0 ---
+  v2_wavefront_1click : valid=4225/4225 cov=nan j=0 f=0 t=12.1s (hits=None/miss=None)
+  v2_autofocus        : ply_bias=+0.5um fwhm=24.1um slab_um=[-18.0, -9.0, 0.0, 9.0, 18.0] t_total=12.2s
+  streamline_1click   : valid=4225/4225 t=0.7s
+  v1_cartesian_1click : valid=4225/4225 t=2.0s
+  v4_l1_refined_1click: valid=16641/16641 sel=axial j=0 f=0 jac=0 t_ref=2.3s t_tot=14.4s solver_rss=1847.1MB
+
+=== PHASE 1 COMPLETE: solver_peak_rss_mb=1847.1 MB ===
+
+=== PHASE 2: POST-HOC EVAL (L2 exact/slab & L1 exact) ===
+
+--- [EVAL 1/6] KISPOT_20231012184424 (ΚΙCΠ / ΡΗΤΟ) ---
+  [L2] streamline_1click            : cov=0.679 PR=0.321 (slab 0.366) Dice=0.192 (slab 0.314) str=14.7 (slab 33.9) d= 57.7um j=5917 f=7174 sde95=63.14 t=35.1s
+  [L2] v1_cartesian_1click          : cov=0.597 PR=0.368 (slab 0.404) Dice=0.271 (slab 0.362) str=25.9 (slab 44.5) d= 49.2um j=  23 f=129 sde95=5.94 t=52.9s
+  [L2] v2_wavefront_1click          : cov=0.818 PR=0.431 (slab 0.476) Dice=0.363 (slab 0.462) str=36.0 (slab 63.3) d= 44.9um j=   0 f=  0 sde95=22.93 t=80.3s
+  [L2] v2_wavefront_autofocus_1click: cov=0.818 PR=0.433 (slab 0.477) Dice=0.365 (slab 0.460) str=36.7 (slab 63.5) d= 44.8um j=   0 f=  0 sde95=22.17 t=129.9s
+  [L2] v4_l1_refined_1click         : cov=0.807 PR=0.460 (slab 0.487) Dice=0.401 (slab 0.471) str=46.7 (slab 66.2) d= 44.1um j=   0 f=  0 sde95=17.75 t=153.1s
+  [L2] published_human_mesh         : cov=1.000 PR=0.631 (slab 0.714) Dice=0.558 (slab 0.674) str=62.5 (slab 108.8) d=  0.0um j=   0 f=  0 sde95=4.01 t=0.0s
+  [L1] streamline_1click            : cov=0.679 PR=0.303 Dice=0.159 IoU=0.087 str=14.3 j=5917 f=7174 jac=None
+  [L1] v2_wavefront_autofocus_1click: cov=0.818 PR=0.417 Dice=0.333 IoU=0.200 str=37.3 j=0 f=0 jac=0
+  [L1] v4_l1_refined_1click         : cov=0.807 PR=0.442 Dice=0.377 IoU=0.232 str=48.1 j=0 f=0 jac=0
+  [L1] published_human_mesh         : cov=1.000 PR=0.593 Dice=0.504 IoU=0.337 str=63.4 j=0 f=0 jac=0
+
+--- [EVAL 2/6] THHP_20231106155351 (ΘΗΠ) ---
+  [L2] streamline_1click            : cov=0.693 PR=0.454 (slab 0.496) Dice=0.299 (slab 0.407) str=24.6 (slab 47.8) d= 57.6um j=6177 f=6711 sde95=102.74 t=17.1s
+  [L2] v1_cartesian_1click          : cov=0.930 PR=0.513 (slab 0.561) Dice=0.390 (slab 0.516) str=37.3 (slab 69.2) d= 46.8um j=  92 f=573 sde95=13.06 t=31.9s
+  [L2] v2_wavefront_1click          : cov=0.961 PR=0.499 (slab 0.540) Dice=0.380 (slab 0.499) str=37.8 (slab 66.9) d= 45.9um j=   0 f=  0 sde95=16.30 t=50.6s
+  [L2] v2_wavefront_autofocus_1click: cov=0.961 PR=0.495 (slab 0.538) Dice=0.377 (slab 0.494) str=37.7 (slab 66.4) d= 46.2um j=   0 f=  0 sde95=15.96 t=51.0s
+  [L2] v4_l1_refined_1click         : cov=0.955 PR=0.536 (slab 0.576) Dice=0.428 (slab 0.531) str=45.7 (slab 70.9) d= 44.0um j=   0 f=  0 sde95=14.65 t=62.8s
+  [L2] published_human_mesh         : cov=1.000 PR=0.609 (slab 0.680) Dice=0.469 (slab 0.617) str=42.4 (slab 82.6) d=  0.0um j=   0 f=  0 sde95=4.02 t=0.0s
+  [L1] streamline_1click            : cov=0.693 PR=0.443 Dice=0.254 IoU=0.146 str=24.7 j=6177 f=6711 jac=None
+  [L1] v2_wavefront_autofocus_1click: cov=0.961 PR=0.482 Dice=0.346 IoU=0.209 str=37.6 j=0 f=0 jac=0
+  [L1] v4_l1_refined_1click         : cov=0.955 PR=0.524 Dice=0.397 IoU=0.248 str=47.0 j=0 f=0 jac=0
+  [L1] published_human_mesh         : cov=1.000 PR=0.582 Dice=0.414 IoU=0.261 str=42.2 j=0 f=0 jac=0
+
+--- [EVAL 3/6] NTOY_20231210121321 (ΝΤΟΥ) ---
+  [L2] streamline_1click            : cov=0.405 PR=0.507 (slab 0.534) Dice=0.308 (slab 0.417) str=25.7 (slab 48.0) d= 28.2um j=9425 f=9314 sde95=152.74 t=10.8s
+  [L2] v1_cartesian_1click          : cov=0.888 PR=0.623 (slab 0.663) Dice=0.526 (slab 0.625) str=63.1 (slab 99.7) d= 51.8um j= 267 f=515 sde95=14.81 t=34.7s
+  [L2] v2_wavefront_1click          : cov=0.781 PR=0.626 (slab 0.668) Dice=0.493 (slab 0.586) str=58.7 (slab 87.9) d= 54.1um j=   0 f=  0 sde95=33.27 t=54.0s
+  [L2] v2_wavefront_autofocus_1click: cov=0.781 PR=0.627 (slab 0.667) Dice=0.496 (slab 0.584) str=58.8 (slab 88.1) d= 54.1um j=   0 f=  0 sde95=32.21 t=54.5s
+  [L2] v4_l1_refined_1click         : cov=0.766 PR=0.645 (slab 0.674) Dice=0.532 (slab 0.592) str=66.8 (slab 90.2) d= 53.5um j=   0 f=  0 sde95=26.61 t=79.0s
+  [L2] published_human_mesh         : cov=1.000 PR=0.743 (slab 0.814) Dice=0.583 (slab 0.724) str=59.5 (slab 111.4) d=  0.0um j=   0 f=  0 sde95=4.01 t=0.0s
+  [L1] streamline_1click            : cov=0.405 PR=0.490 Dice=0.267 IoU=0.154 str=26.1 j=9425 f=9314 jac=None
+  [L1] v2_wavefront_autofocus_1click: cov=0.781 PR=0.605 Dice=0.459 IoU=0.298 str=59.9 j=0 f=0 jac=0
+  [L1] v4_l1_refined_1click         : cov=0.766 PR=0.630 Dice=0.503 IoU=0.336 str=68.7 j=0 f=0 jac=0
+  [L1] published_human_mesh         : cov=1.000 PR=0.701 Dice=0.522 IoU=0.353 str=60.0 j=0 f=0 jac=0
+
+--- [EVAL 4/6] PO_20230702185753 (Ρ Ο) ---
+  [L2] streamline_1click            : cov=0.778 PR=0.556 (slab 0.614) Dice=0.504 (slab 0.593) str=49.5 (slab 93.8) d= 32.4um j= 835 f=702 sde95=26.76 t=0.7s
+  [L2] v1_cartesian_1click          : cov=0.912 PR=0.536 (slab 0.605) Dice=0.475 (slab 0.569) str=54.0 (slab 92.5) d= 44.0um j=   8 f= 45 sde95=6.32 t=2.2s
+  [L2] v2_wavefront_1click          : cov=0.841 PR=0.524 (slab 0.589) Dice=0.446 (slab 0.537) str=49.5 (slab 83.8) d= 47.0um j=   0 f=  0 sde95=8.79 t=13.0s
+  [L2] v2_wavefront_autofocus_1click: cov=0.841 PR=0.524 (slab 0.588) Dice=0.446 (slab 0.538) str=49.9 (slab 84.0) d= 47.0um j=   0 f=  0 sde95=8.77 t=13.1s
+  [L2] v4_l1_refined_1click         : cov=0.835 PR=0.557 (slab 0.602) Dice=0.488 (slab 0.554) str=60.8 (slab 88.0) d= 44.5um j=   0 f=  0 sde95=8.04 t=15.7s
+  [L2] published_human_mesh         : cov=1.000 PR=0.685 (slab 0.782) Dice=0.639 (slab 0.731) str=78.4 (slab 134.1) d=  0.0um j=   0 f=  0 sde95=4.01 t=0.0s
+  [L1] streamline_1click            : cov=0.778 PR=0.524 Dice=0.437 IoU=0.280 str=49.9 j=835 f=702 jac=None
+  [L1] v2_wavefront_autofocus_1click: cov=0.841 PR=0.502 Dice=0.412 IoU=0.259 str=50.6 j=0 f=0 jac=0
+  [L1] v4_l1_refined_1click         : cov=0.835 PR=0.539 Dice=0.466 IoU=0.304 str=62.7 j=0 f=0 jac=0
+  [L1] published_human_mesh         : cov=1.000 PR=0.638 Dice=0.586 IoU=0.414 str=79.4 j=0 f=0 jac=0
+
+--- [EVAL 5/6] TH_20231016151002 (Θ Η) ---
+  [L2] streamline_1click            : cov=0.639 PR=0.220 (slab 0.236) Dice=0.022 (slab 0.064) str= 1.5 (slab  6.3) d= 85.9um j= 351 f=607 sde95=20.84 t=2.2s
+  [L2] v1_cartesian_1click          : cov=0.843 PR=0.503 (slab 0.530) Dice=0.423 (slab 0.494) str=52.4 (slab 81.1) d= 64.4um j=   1 f= 54 sde95=5.93 t=1.6s
+  [L2] v2_wavefront_1click          : cov=0.855 PR=0.555 (slab 0.595) Dice=0.487 (slab 0.571) str=58.0 (slab 91.7) d= 47.5um j=   0 f=  0 sde95=15.23 t=13.2s
+  [L2] v2_wavefront_autofocus_1click: cov=0.855 PR=0.552 (slab 0.594) Dice=0.488 (slab 0.570) str=58.5 (slab 92.0) d= 47.5um j=   0 f=  0 sde95=14.55 t=13.3s
+  [L2] v4_l1_refined_1click         : cov=0.849 PR=0.549 (slab 0.588) Dice=0.496 (slab 0.558) str=64.6 (slab 90.0) d= 46.0um j=   0 f=  0 sde95=11.10 t=15.4s
+  [L2] published_human_mesh         : cov=1.000 PR=0.595 (slab 0.689) Dice=0.500 (slab 0.646) str=51.8 (slab 102.5) d=  0.0um j=   0 f=  0 sde95=4.01 t=0.0s
+  [L1] streamline_1click            : cov=0.639 PR=0.217 Dice=0.016 IoU=0.008 str= 1.4 j=351 f=607 jac=None
+  [L1] v2_wavefront_autofocus_1click: cov=0.855 PR=0.536 Dice=0.452 IoU=0.292 str=58.9 j=0 f=0 jac=0
+  [L1] v4_l1_refined_1click         : cov=0.849 PR=0.534 Dice=0.469 IoU=0.306 str=66.2 j=0 f=0 jac=0
+  [L1] published_human_mesh         : cov=1.000 PR=0.553 Dice=0.440 IoU=0.282 str=51.4 j=0 f=0 jac=0
+
+--- [EVAL 6/6] AT_20231031143852 (Α Τ) ---
+  [L2] streamline_1click            : cov=0.909 PR=0.486 (slab 0.573) Dice=0.356 (slab 0.500) str=28.4 (slab 64.8) d= 60.1um j= 241 f=278 sde95=11.72 t=0.7s
+  [L2] v1_cartesian_1click          : cov=0.746 PR=0.531 (slab 0.581) Dice=0.434 (slab 0.519) str=47.7 (slab 75.7) d= 65.5um j=   0 f=  0 sde95=4.58 t=2.0s
+  [L2] v2_wavefront_1click          : cov=0.881 PR=0.650 (slab 0.716) Dice=0.560 (slab 0.651) str=68.4 (slab 105.7) d= 44.0um j=   0 f=  0 sde95=6.42 t=12.1s
+  [L2] v2_wavefront_autofocus_1click: cov=0.881 PR=0.655 (slab 0.718) Dice=0.569 (slab 0.654) str=71.0 (slab 106.6) d= 43.7um j=   0 f=  0 sde95=6.40 t=12.2s
+  [L2] v4_l1_refined_1click         : cov=0.878 PR=0.677 (slab 0.730) Dice=0.607 (slab 0.671) str=81.3 (slab 109.8) d= 41.2um j=   0 f=  0 sde95=6.29 t=14.4s
+  [L2] published_human_mesh         : cov=1.000 PR=0.709 (slab 0.821) Dice=0.612 (slab 0.755) str=68.2 (slab 121.9) d=  0.0um j=   0 f=  0 sde95=4.01 t=0.0s
+  [L1] streamline_1click            : cov=0.909 PR=0.445 Dice=0.302 IoU=0.178 str=28.4 j=241 f=278 jac=None
+  [L1] v2_wavefront_autofocus_1click: cov=0.881 PR=0.632 Dice=0.537 IoU=0.367 str=72.8 j=0 f=0 jac=0
+  [L1] v4_l1_refined_1click         : cov=0.878 PR=0.656 Dice=0.576 IoU=0.404 str=83.9 j=0 f=0 jac=0
+  [L1] published_human_mesh         : cov=1.000 PR=0.646 Dice=0.552 IoU=0.381 str=69.2 j=0 f=0 jac=0

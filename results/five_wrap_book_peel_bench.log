@@ -1,0 +1,22 @@
+=== PART A: HERO 5/5 INKED ZERO-CROSSING 5-WRAP BOOK-PEEL (PHercParis4 20231012184424, 10x10 mm) ===
+  Solved shared-gauge 5-wrap book-peel: slabs=27 pde_vox=38.4um (L4 st=1) nyq=True m0=85.8um x=0 j=0 f=0 jac=0 min_sep=1.5426228994844193um area=4.60cm2 wall=134.5s solve_rss=1507MB
+  [k=-4 W=+3.65 X=3896.0] cov=0.629 ct= 87.0 s0_p95= 96.4 sl_p95=170.6 area=0.78cm2 j=0 f=0 jac=0
+  [k=-3 W=+4.65 X=3883.8] cov=0.716 ct= 94.2 s0_p95= 81.0 sl_p95=192.0 area=0.81cm2 j=0 f=0 jac=0
+  [k=-2 W=+5.65 X=3867.6] cov=0.719 ct= 95.6 s0_p95=108.9 sl_p95=200.9 area=0.94cm2 j=0 f=0 jac=0
+  [k=-1 W=+6.65 X=3847.4] cov=0.718 ct= 95.3 s0_p95=173.6 sl_p95=218.7 area=1.01cm2 j=0 f=0 jac=0
+  [k=+0 W=+7.65 X=3830.0] cov=0.852 ct=107.9 s0_p95=137.6 sl_p95=206.5 area=1.06cm2 j=0 f=0 jac=0
+  [mid=-3.5] ct= 66.2 s0_p95=  6.7 sl_p95= 86.3
+  [mid=-2.5] ct= 63.7 s0_p95=  4.0 sl_p95= 33.5
+  [mid=-1.5] ct= 60.5 s0_p95=  3.7 sl_p95= 23.5
+  [mid=-0.5] ct= 66.2 s0_p95=  7.3 sl_p95=108.0
+
+=== PART B(i): 6.7x6.7 mm HAIRPIN SLAB-LOCK GAIN (slab-locked vs unlocked atlas vs v2 wavefront) ===
+  Hairpin SlabPhase: (174, 174, 175) slabs=7 pde_vox=38.4um m0=83.1um t=31.4s
+  [v2_wavefront      ] cov=0.9032 valid=1.000 area=0.48cm2 j=0 f=0 jac=0 t=10.9s
+  [atlas_unlocked    ] cov=0.8780 valid=1.000 area=0.51cm2 j=0 f=0 jac=0 t=1.3s
+  [atlas_slab_locked ] cov=0.8351 valid=0.997 area=0.43cm2 j=0 f=0 jac=0 t=1.7s
+
+=== PART B(ii): 30.7x38.4 mm (477 deg) PASSAGE — 1-CLICK vs 6-SEED (sparse slab_local) ===
+  pub slice shape=(160, 200, 3) valid=32000 gt_sup=19147 gt_ink=4405
+  [1-click slab_local] cov=0.2537 d_med=77.85739110959351um s0(PR=0.25209190941446596, Dice=0.07168610816542947, str=5.647071361541748) sl(PR=0.2602986628536609, Dice=0.09772120714432354, str=10.314299583435059) area=10.85cm2 j=0 f=0 jac=0 t=67.7s
+  [6-seed  slab_local] cov=0.2038 d_med=79.95423958746335um s0(PR=0.23511490844260202, Dice=0.037562786634636386, str=2.8797855377197266) sl(PR=0.2408060365304104, Dice=0.06269993602047345, str=5.930234432220459) area=11.89cm2 j=0 f=0 jac=0 t=269.0s

@@ -1,0 +1,85 @@
+CHECKED vec3_triangle_ineq
+    proved          ux : real, uy : real, uz : real, vx : real, vy : real, vz : real  |-  sqrt((ux + vx)^2 + (uy + vy)^2 + (uz + vz)^2) <= sqrt(ux^2 + uy^2 + uz^2) + sqrt(vx^2 + vy^2 + vz^2)
+CHECKED sqrt_le_sq
+    proved          s : real, k : real, 0 <= s, 0 <= k, sqrt(s) <= k  |-  s <= k^2
+CHECKED lipschitz_edge_3d_bound
+    proved          px : real, py : real, pz : real, qx : real, qy : real, qz : real, npx : real, npy : real, npz : real, nqx : real, nqy : real, nqz : real, dp : real, dq : real, h : real, L : real, R : real, kappa : real, 0 <= L, 0 <= R, 0 <= kappa, sqrt((px - qx)^2 + (py - qy)^2 + (pz - qz)^2) <= h, npx^2 + npy^2 + npz^2 = 1, sqrt((npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2) <= kappa, abs(dq) <= R, abs(dp - dq) <= L  |-  sqrt((px + dp*npx - (qx + dq*nqx))^2 + (py + dp*npy - (qy + dq*nqy))^2 + (pz + dp*npz - (qz + dq*nqz))^2) <= h + L + R*kappa
+    time            301 ms; `have` steps make the search shorter
+CHECKED zero_sheet_jump_guarantee
+    proved          edge_len : real, h : real, L : real, R : real, kappa : real, jump_thresh : real, edge_len <= h + L + R*kappa, h + L + R*kappa <= jump_thresh  |-  edge_len <= jump_thresh
+CHECKED edge_projection_feasible_and_mean_preserving
+    proved          du : real, dv : real, L : real, delta : real, du_new : real, dv_new : real, 0 <= L, delta = dv - du - L, du_new = du + delta/2, dv_new = dv - delta/2  |-  dv_new - du_new = L and du_new + dv_new = du + dv and abs(dv_new - du_new) = L
+CHECKED edge_projection_fejer_monotone
+    proved          du : real, dv : real, su : real, sv : real, L : real, delta : real, du_new : real, dv_new : real, delta = dv - du - L, 0 < delta, sv - su <= L, du_new = du + delta/2, dv_new = dv - delta/2  |-  (du_new - su)^2 + (dv_new - sv)^2 <= (du - su)^2 + (dv - sv)^2 - (delta^2)/2
+CHECKED box_projection_fejer_monotone
+    proved          d : real, lo : real, hi : real, d_star : real, d_proj : real, lo <= d_star and d_star <= hi, d_proj = min(max(d, lo), hi)  |-  (d_proj - d_star)^2 + (d - d_proj)^2 <= (d - d_star)^2
+CHECKED multilayer_non_crossing_separation
+    proved          g0 : real, d0 : real, d1 : real, u0 : real, l1 : real, s_min : real, d0 <= u0, l1 <= d1, s_min <= g0 + l1 - u0, 0 < s_min  |-  s_min <= g0 + d1 - d0 and 0 < g0 + d1 - d0
+CHECKED multilayer_isotonic_clamp_fejer
+    proved          g0 : real, d0 : real, d1 : real, s0 : real, s1 : real, s_min : real, delta : real, d0_new : real, d1_new : real, delta = s_min - (g0 + d1 - d0), 0 < delta, s_min <= g0 + s1 - s0, d0_new = d0 - delta/2, d1_new = d1 + delta/2  |-  g0 + d1_new - d0_new = s_min and (d0_new - s0)^2 + (d1_new - s1)^2 <= (d0 - s0)^2 + (d1 - s1)^2 - (delta^2)/2
+CHECKED dp_lipschitz_path_bound
+    proved          k : int -> int, dk : nat, m : nat, dt : posreal, forall i = 0 to m - 1, abs(k(i + 1) - k(i)) <= dk  |-  abs((k(m) - k(0))*dt) <= m*dk*dt
+CHECKED scale_invariant_um_discretization
+    proved          L_um : posreal, v_um : posreal, dt_vox : posreal, dk : int, dk = floor(L_um/(v_um*dt_vox))  |-  dk*dt_vox*v_um <= L_um and L_um < (dk + 1)*dt_vox*v_um
+CHECKED sde_isometry_lower_bound
+    proved          s1 : posreal, s2 : posreal  |-  4 <= s1^2 + 1/s1^2 + s2^2 + 1/s2^2
+CHECKED focal_caustic_non_folding
+    proved          d : real, kappa : real, gamma : real, 0 < gamma and gamma < 1, kappa < 0 -> d*-kappa <= 1 - gamma, 0 < kappa -> -(1 - gamma) <= d*kappa  |-  gamma <= 1 + d*kappa and 0 < 1 + d*kappa
+CHECKED abs_sq_le
+    proved          x : real, M : real, 0 <= M, abs(x) <= M  |-  x^2 <= M^2
+CHECKED abs_prod_le
+    proved          x : real, y : real, Mx : real, My : real, abs(x) <= Mx, abs(y) <= My  |-  x*y <= Mx*My
+CHECKED orthogonal_normal_edge_bound
+    proved          px : real, py : real, pz : real, qx : real, qy : real, qz : real, npx : real, npy : real, npz : real, nqx : real, nqy : real, nqz : real, dp : real, dq : real, h : real, L : real, R : real, kappa : real, tau : real, B : real, 0 <= L, 0 <= R, 0 <= kappa, 0 <= B, (px - qx)^2 + (py - qy)^2 + (pz - qz)^2 <= h^2, npx^2 + npy^2 + npz^2 = 1, abs((px - qx)*npx + (py - qy)*npy + (pz - qz)*npz) <= tau, sqrt((npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2) <= kappa, abs(dq) <= R, abs(dp - dq) <= L, h^2 + 2*tau*L + L^2 <= B^2  |-  sqrt((px + dp*npx - (qx + dq*nqx))^2 + (py + dp*npy - (qy + dq*nqy))^2 + (pz + dp*npz - (qz + dq*nqz))^2) <= B + R*kappa
+    time            244 ms; `have` steps make the search shorter
+CHECKED tiled_blend_preserves_box_bounds
+    proved          w1 : real, w2 : real, w3 : real, w4 : real, d1 : real, d2 : real, d3 : real, d4 : real, lo : real, hi : real, 0 <= w1, 0 <= w2, 0 <= w3, 0 <= w4, w1 + w2 + w3 + w4 = 1, lo <= d1 and d1 <= hi, lo <= d2 and d2 <= hi, lo <= d3 and d3 <= hi, lo <= d4 and d4 <= hi  |-  lo <= w1*d1 + w2*d2 + w3*d3 + w4*d4 and w1*d1 + w2*d2 + w3*d3 + w4*d4 <= hi
+CHECKED tiled_seam_projection_certifies_global_lipschitz
+    proved          px : real, py : real, pz : real, qx : real, qy : real, qz : real, npx : real, npy : real, npz : real, nqx : real, nqy : real, nqz : real, dp : real, dq : real, h : real, L : real, R : real, kappa : real, tau : real, B : real, jump_thresh : real, 0 <= L, 0 <= R, 0 <= kappa, 0 <= B, (px - qx)^2 + (py - qy)^2 + (pz - qz)^2 <= h^2, npx^2 + npy^2 + npz^2 = 1, abs((px - qx)*npx + (py - qy)*npy + (pz - qz)*npz) <= tau, sqrt((npx - nqx)^2 + (npy - nqy)^2 + (npz - nqz)^2) <= kappa, abs(dq) <= R, abs(dp - dq) <= L, h^2 + 2*tau*L + L^2 <= B^2, B + R*kappa <= jump_thresh  |-  sqrt((px + dp*npx - (qx + dq*nqx))^2 + (py + dp*npy - (qy + dq*nqy))^2 + (pz + dp*npz - (qz + dq*nqz))^2) <= jump_thresh
+    time            221 ms; `have` steps make the search shorter
+CHECKED affine_z_transfer_reach_bound
+    proved          a : posreal, b : real, z_orig : real, z_true : real, z_hat : real, eps : real, delta_sheet : real, R_reach : real, z_hat = (z_orig - b)/a, abs(z_orig - (a*z_true + b)) <= eps, eps/a + delta_sheet <= R_reach  |-  abs(z_hat - z_true) <= eps/a and abs(z_hat - z_true) + delta_sheet <= R_reach
+CHECKED foliation_strict_ordering_invariant
+    proved          k : int -> int, dk_min : nat, M : nat, dt : posreal, s_min : posreal, forall i = 0 to M - 1, dk_min <= k(i + 1) - k(i), s_min <= dk_min*dt  |-  M*s_min <= (k(M) - k(0))*dt and (1 <= M -> k(0)*dt < k(M)*dt)
+CHECKED foliation_pitch_delamination_rejection
+    proved          t_cur : real, t_next : real, Lambda : real, alpha : real, s_min : real, delta_delam : real, 0 < Lambda, 0 < alpha and alpha < 1, alpha*Lambda <= s_min, delta_delam < alpha*Lambda, s_min <= t_next - t_cur  |-  t_cur + delta_delam < t_next and 0 < s_min - delta_delam and s_min - delta_delam <= t_next - (t_cur + delta_delam) and delta_delam < Lambda
+CHECKED front_march_step_non_reversing
+    proved          ux : real, uy : real, uz : real, vx : real, vy : real, vz : real, h : real, c_min : real, ux^2 + uy^2 + uz^2 = 1, vx^2 + vy^2 + vz^2 = 1, 0 < h, 0 < c_min and c_min <= 1, c_min <= ux*vx + uy*vy + uz*vz  |-  h*c_min <= h*(ux*vx + uy*vy + uz*vz) and 0 < h*(ux*vx + uy*vy + uz*vz) and (h*vx - h*ux)^2 + (h*vy - h*uy)^2 + (h*vz - h*uz)^2 <= 2*h^2*(1 - c_min)
+CHECKED foliation_multilayer_edge_and_separation_joint
+    proved          t0u : real, t0v : real, t1u : real, t1v : real, L : real, s_min : real, alpha : real, 0 < s_min, 0 <= alpha and alpha <= 1, abs(t0u - t0v) <= L, abs(t1u - t1v) <= L, s_min <= t1u - t0u, s_min <= t1v - t0v  |-  s_min <= (1 - alpha)*t1u + alpha*t1v - ((1 - alpha)*t0u + alpha*t0v) and 0 < (1 - alpha)*t1u + alpha*t1v - ((1 - alpha)*t0u + alpha*t0v) and abs(t1u - t0u - (t1v - t0v)) <= 2*L
+CHECKED curved_recenter_cumulative_separation
+    proved          dx : real, dy : real, dz : real, nx : real, ny : real, nz : real, L : real, s_min : real, c_ray : real, nx^2 + ny^2 + nz^2 = 1, 0 < s_min, s_min <= L, 0 < c_ray and c_ray <= 1, L*c_ray <= dx*nx + dy*ny + dz*nz  |-  s_min*c_ray <= sqrt(dx^2 + dy^2 + dz^2) and L*c_ray <= sqrt(dx^2 + dy^2 + dz^2) and 0 < sqrt(dx^2 + dy^2 + dz^2)
+CHECKED wavefront_multi_neighbor_convex_hull_bound
+    proved          w1 : real, w2 : real, w3 : real, w4 : real, eps : real, e1x : real, e1y : real, e1z : real, e2x : real, e2y : real, e2z : real, e3x : real, e3y : real, e3z : real, e4x : real, e4y : real, e4z : real, cx : real, cy : real, cz : real, 0 <= w1, 0 <= w2, 0 <= w3, 0 <= w4, w1 + w2 + w3 + w4 = 1, 0 <= eps, sqrt(e1x^2 + e1y^2 + e1z^2) <= eps, sqrt(e2x^2 + e2y^2 + e2z^2) <= eps, sqrt(e3x^2 + e3y^2 + e3z^2) <= eps, sqrt(e4x^2 + e4y^2 + e4z^2) <= eps, cx = w1*e1x + w2*e2x + w3*e3x + w4*e4x, cy = w1*e1y + w2*e2y + w3*e3y + w4*e4y, cz = w1*e1z + w2*e2z + w3*e3z + w4*e4z  |-  sqrt(cx^2 + cy^2 + cz^2) <= eps and cx^2 + cy^2 + cz^2 <= w1*(e1x^2 + e1y^2 + e1z^2) + w2*(e2x^2 + e2y^2 + e2z^2) + w3*(e3x^2 + e3y^2 + e3z^2) + w4*(e4x^2 + e4y^2 + e4z^2)
+    time            247 ms; `have` steps make the search shorter
+CHECKED diffeomorphic_flow_jacobian_positive
+    proved          dx : real, dy : real, dz : real, dtx : real, dty : real, dtz : real, ds : real, L_t : real, gamma_flow : real, 0 < gamma_flow and gamma_flow <= 1, sqrt(dtx^2 + dty^2 + dtz^2) <= L_t*sqrt(dx^2 + dy^2 + dz^2), abs(ds)*L_t <= 1 - gamma_flow  |-  gamma_flow*sqrt(dx^2 + dy^2 + dz^2) <= sqrt((dx + ds*dtx)^2 + (dy + ds*dty)^2 + (dz + ds*dtz)^2) and sqrt((dx + ds*dtx)^2 + (dy + ds*dty)^2 + (dz + ds*dtz)^2) <= (2 - gamma_flow)*sqrt(dx^2 + dy^2 + dz^2) and (0 < sqrt(dx^2 + dy^2 + dz^2) -> 0 < sqrt((dx + ds*dtx)^2 + (dy + ds*dty)^2 + (dz + ds*dtz)^2))
+CHECKED subharmonic_positive_penalty_unbiased
+    proved          w_sub : real, r_half : real, pen : real, A : real, sigma : real, N : real, 0 < w_sub, pen = w_sub*max(0, r_half), 0 < sigma, 1 <= N  |-  (r_half <= 0 -> pen = 0) and (0 < r_half -> 0 < pen and pen = w_sub*r_half) and 0 <= pen and (A^2)/sigma^2 <= N*((A^2)/sigma^2)
+CHECKED recto_slab_no_crosswrap_bleed
+    proved          t0 : real, t1 : real, delta0 : real, delta1 : real, h_slab : real, s_min : real, alpha : real, 0 < s_min, 0 <= alpha and alpha < 1/2, s_min <= t1 - t0, abs(delta0) + h_slab <= alpha*s_min, abs(delta1) + h_slab <= alpha*s_min  |-  (1 - 2*alpha)*s_min <= t1 + delta1 - h_slab - (t0 + delta0 + h_slab) and 0 < (1 - 2*alpha)*s_min and t0 + delta0 + h_slab < t1 + delta1 - h_slab
+CHECKED phase_levelset_strict_separation
+    proved          g_min : real, g_max : real, s0 : real, s1 : real, W0 : real, W1 : real, 0 < g_min, g_min <= g_max, W1 - W0 = 1, g_min*(s1 - s0) <= W1 - W0, W1 - W0 <= g_max*(s1 - s0)  |-  1/g_max <= s1 - s0 and s1 - s0 <= 1/g_min and 0 < s1 - s0
+CHECKED mass_metric_air_gap_invariance
+    proved          m : real, eps_air : real, M_0 : real, M_min : real, L_air : real, nu : real, dW_air : real, p_clean : real, m_ct : real, nu_sp : real, nu_ct : real, g : real, nu_eff : real, lo : real, hi : real, 0 <= m and m <= eps_air, 0 < M_min, M_min <= M_0, 0 <= L_air, nu = m/M_0, dW_air = nu*L_air, 0 <= g and g <= 1, nu_sp = p_clean/M_0, nu_ct = m_ct/M_0, lo <= nu_sp and nu_sp <= hi, lo <= nu_ct and nu_ct <= hi, nu_eff = g*nu_sp + (1 - g)*nu_ct  |-  0 <= dW_air and dW_air <= eps_air/M_min*L_air and (eps_air = 0 -> dW_air = 0) and lo <= nu_eff and nu_eff <= hi and (p_clean = 0 and m_ct = 0 -> nu_eff = 0)
+CHECKED multiscale_coarse_to_fine_error_contraction
+    proved          p_coarse : real, p_fine : real, p_inv : real, r : real, e_coarse : real, e_fine : real, eta : real, 1 <= r, p_fine = r*p_coarse + (r - 1)/2, p_inv = (p_fine - (r - 1)/2)/r, 0 <= eta and eta < 1, abs(e_fine) <= eta*abs(e_coarse)  |-  p_inv = p_coarse and abs(e_fine) <= abs(e_coarse) and (0 < abs(e_coarse) -> abs(e_fine) < abs(e_coarse))
+CHECKED atlas_phase_locked_seam_bounds
+    proved          w1 : real, w2 : real, W1 : real, W2 : real, W_seed : real, W_blend : real, d1 : real, d2 : real, d_blend : real, tol : real, R : real, 0 <= w1, 0 <= w2, w1 + w2 = 1, abs(W1 - W_seed) <= tol, abs(W2 - W_seed) <= tol, abs(d1) <= R, abs(d2) <= R, W_blend = w1*W1 + w2*W2, d_blend = w1*d1 + w2*d2  |-  abs(W_blend - W_seed) <= tol and abs(d_blend) <= R
+CHECKED slab_phase_stitch_gauge_consistency
+    proved          s_k : real, dW_k : real, W_raw : real, W_prev : real, W_aligned : real, W_blend : real, w : real, eps_s : real, s_k^2 = 1, W_aligned = s_k*W_raw + dW_k, abs(W_aligned - W_prev) <= eps_s, 0 <= w and w <= 1, W_blend = (1 - w)*W_prev + w*W_aligned  |-  abs(W_blend - W_prev) <= eps_s and (s_k = 1 or s_k = -1) and s_k*(W_aligned - dW_k) = W_raw
+CHECKED nyquist_phase_lock_alias_free_bound
+    proved          h : real, Lambda : real, alpha : real, 0 < h, 0 < Lambda, 0 < alpha and alpha < 1/2, h <= alpha*Lambda  |-  0 < h/Lambda and h/Lambda <= alpha and h/Lambda < 1/2 and 0 < 1/2 - h/Lambda
+CHECKED run_level_sp_consensus_convexity_and_zero_halo
+    proved          g : real, m_ct : real, p_clean : real, M_0 : real, nu_sp : real, nu_ct : real, nu_eff : real, lo : real, hi : real, 0 <= g and g <= 1, 0 < M_0, m_ct = 0 -> p_clean = 0, nu_sp = p_clean/M_0, nu_ct = m_ct/M_0, lo <= nu_sp and nu_sp <= hi, lo <= nu_ct and nu_ct <= hi, nu_eff = g*nu_sp + (1 - g)*nu_ct  |-  lo <= nu_eff and nu_eff <= hi and (m_ct = 0 -> nu_eff = 0) and (g = 1 -> nu_eff = nu_sp) and (g = 0 -> nu_eff = nu_ct)
+CHECKED viterbi_phase_anchored_strict_wrap_ordering
+    proved          s : int -> real, M : nat, s_min : posreal, forall i = 0 to M - 1, s_min <= s(i + 1) - s(i)  |-  s(0) + M*s_min <= s(M) and (1 <= M -> 0 < s(M) - s(0))
+CHECKED isosurface_distinct_levelsets_strictly_disjoint
+    proved          dx : real, dy : real, dz : real, Wx : real, Wy : real, G_max : real, 0 < G_max, 1 <= abs(Wy - Wx), abs(Wy - Wx) <= G_max*sqrt(dx^2 + dy^2 + dz^2)  |-  1/G_max <= sqrt(dx^2 + dy^2 + dz^2) and 0 < sqrt(dx^2 + dy^2 + dz^2)
+CHECKED arclength_reparam_isometry_bound
+    proved          a1 : real, a2 : real, b1 : real, b2 : real, tau : real, beta : real, detJ : real, sde_J : real, a1 = 1, a2 = 0, b1 = tau, b2 = 1, 0 <= beta, abs(tau) <= beta, detJ = a1*b2 - b1*a2, sde_J = a1^2 + a2^2 + b1^2 + b2^2 + ((b2/detJ)^2 + (-b1/detJ)^2 + (-a2/detJ)^2 + (a1/detJ)^2)  |-  detJ = 1 and 0 < detJ and sde_J = 4 + 2*tau^2 and sde_J <= 4 + 2*beta^2 and (tau = 0 -> sde_J = 4)
+CHECKED c99_structure_tensor_eigen_symmetry_psd
+    proved          w1 : real, w2 : real, g1x : real, g1y : real, g1z : real, g2x : real, g2y : real, g2z : real, vx : real, vy : real, vz : real, jxx : real, jyy : real, jzz : real, jxy : real, jxz : real, jyz : real, jyx : real, jzx : real, jzy : real, quad : real, trJ : real, 0 <= w1, 0 <= w2, jxx = w1*g1x*g1x + w2*g2x*g2x, jyy = w1*g1y*g1y + w2*g2y*g2y, jzz = w1*g1z*g1z + w2*g2z*g2z, jxy = w1*g1x*g1y + w2*g2x*g2y, jyx = w1*g1y*g1x + w2*g2y*g2x, jxz = w1*g1x*g1z + w2*g2x*g2z, jzx = w1*g1z*g1x + w2*g2z*g2x, jyz = w1*g1y*g1z + w2*g2y*g2z, jzy = w1*g1z*g1y + w2*g2z*g2y, quad = vx*(jxx*vx + jxy*vy + jxz*vz) + vy*(jyx*vx + jyy*vy + jyz*vz) + vz*(jzx*vx + jzy*vy + jzz*vz), trJ = jxx + jyy + jzz  |-  jxy = jyx and jxz = jzx and jyz = jzy and 0 <= quad and 0 <= trJ
+CHECKED multiscroll_area_additivity_nonnegative
+    proved          A1 : real, A2 : real, A3 : real, A4 : real, A_tot : real, 0 <= A1, 0 <= A2, 0 <= A3, 0 <= A4, A_tot = A1 + A2 + A3 + A4  |-  0 <= A_tot and A1 <= A_tot and A2 <= A_tot and A3 <= A_tot and A4 <= A_tot and (0 < A1 -> 0 < A_tot) and (0 < A2 -> 0 < A_tot) and (0 < A3 -> 0 < A_tot) and (0 < A4 -> 0 < A_tot)
+40 checked, 0 failed (library 29579 us, claims 1609944 us)

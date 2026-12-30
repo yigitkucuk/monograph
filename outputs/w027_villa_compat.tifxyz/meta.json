@@ -1,0 +1,232 @@
+{
+  "uuid": "1f1a317a-fcc9-49b3-a23c-e363e57bf895",
+  "name": "w027_villa_compat.tifxyz",
+  "type": "seg",
+  "format": "tifxyz",
+  "base_shape_zyx": [
+    76953,
+    26511,
+    26511
+  ],
+  "scale": [
+    0.25316455696202533,
+    0.25316455696202533
+  ],
+  "bbox": [
+    [
+      12027.57421875,
+      15279.1640625,
+      16040.2255859375
+    ],
+    [
+      12527.5361328125,
+      15481.47265625,
+      16474.962890625
+    ]
+  ],
+  "extra_channels": [
+    {
+      "name": "snap_state",
+      "file": "snap_state.tif",
+      "dtype": "uint8",
+      "range": [
+        0,
+        3
+      ]
+    }
+  ],
+  "offset_ct_snap": {
+    "tool": "recto_snap_villa_compat",
+    "version": "2.0.0",
+    "villa_compat_version": "0.2.0rc7",
+    "report_schema": 2,
+    "verdict": 1,
+    "accepted": true,
+    "exit_code": 0,
+    "delivery_basis": "air_gap",
+    "winding_verified": false,
+    "registration_verified": false,
+    "refusal_reason": null,
+    "vertices_in_domain": 14006,
+    "delivered": 13911,
+    "anchored": 3603,
+    "lifted": 10308,
+    "recovered": 0,
+    "marched": 0,
+    "not_delivered": 95,
+    "grid_step_in": 78.4549329442214,
+    "grid_subdivision": 20,
+    "grid_step_out": 3.9227466472110697,
+    "ct": "s3://vesuvius-challenge-open-data/[private-locator]",
+    "ct_identity": {
+      "location": "s3://vesuvius-challenge-open-data/[private-locator]",
+      "shape_zyx": [
+        76953,
+        26511,
+        26511
+      ],
+      "chunks_zyx": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "uint8",
+      "crop_sha256": "44597d084f63c5ceea01732097527302b98abefcd3f10d29df0887ea26c2ff7b",
+      "raw_crop_bytes": 209715200,
+      "checked_against": [
+        "--start",
+        "--fit"
+      ]
+    },
+    "ct_crop_origin_xyz": [
+      11904,
+      15104,
+      15872
+    ],
+    "ct_crop_shape_zyx": [
+      640,
+      512,
+      640
+    ],
+    "requested_roi_xyz": [
+      [
+        12025.289,
+        15121.054,
+        15915.914
+      ],
+      [
+        12531.616,
+        15587.34,
+        16474.97
+      ]
+    ],
+    "paper_threshold": 78.5,
+    "median_fit_normal_move_vox": 78.46,
+    "valid_rays": 13379,
+    "start_vertices_on_paper": 13978,
+    "sde_p95": 4.544274690730098,
+    "long_edges": 0,
+    "min_separation_vox": 51.38086068563928,
+    "min_separation_um": 123.26268478484863,
+    "geometry": {
+      "valid_neighbor_pairs": 27507,
+      "neighbor_pairs_gt_8_vox": 0,
+      "long_edges": 0,
+      "long_edge_threshold_vox": 8.0,
+      "max_neighbor_distance_vox": 7.451842319628349,
+      "sde_p95": 4.544274690730098
+    },
+    "mesh_integrity": {
+      "policy": "same-index inherited",
+      "input_delivered": 13911,
+      "withheld_support_or_material": 0,
+      "input_edge_violations": 0,
+      "input_face_violations": 0,
+      "geometry_moves": 0,
+      "retained_moved_vertices": 0,
+      "withheld_geometry": 0,
+      "withheld_before_readmission": 0,
+      "readmitted_geometry": 0,
+      "readmitted_without_primitive": 0,
+      "coupled_moves": 0,
+      "coupled_repaired_edges": 0,
+      "coupled_repaired_faces": 0,
+      "coupled_material_vetoes": 0,
+      "coupled_subvoxel_face_vetoes": 0,
+      "final_delivered": 13911,
+      "edge_violations_after": 0,
+      "face_violations_after": 0,
+      "dark_after": 0,
+      "available": true,
+      "reference_stage": "recto_snap_float32_output"
+    },
+    "evidence": {
+      "fit_move_vox": 78.46,
+      "gap_vote_counts": [
+        148,
+        12528,
+        703
+      ],
+      "gap_votes_cast": 13379,
+      "gap_vote_reason": "one-gap class passed the vote; vote counts (0/1/2+) = 148/12528/703 for 13379 valid projected rays; one-gap lead +88.38 percentage points, accept_margin_share requires more than 5 percentage points",
+      "sampled_gap_counts": [
+        148,
+        12690,
+        541
+      ],
+      "forward_gap_samples": 13379,
+      "one_gap_share": 0.9364,
+      "no_gap_share": 0.0111,
+      "double_share": 0.0525,
+      "acceptance_margin": 0.8838,
+      "final_eligible_vertices": 14006,
+      "final_candidate_vertices": 13911,
+      "final_candidate_fraction": 0.993217,
+      "minimum_delivered_fraction": 0.55,
+      "paper_threshold": 78.5,
+      "winding_identity": "unverified",
+      "native_material": {
+        "paper_threshold_uint8": 80.0,
+        "engine_threshold_float64": 78.5,
+        "input_delivered": 13980,
+        "invalid_support_or_roi": 0,
+        "dark_uint8_before": 255,
+        "required_reseat": 255,
+        "reseated_by_radius_vox": {
+          "0.125": 43,
+          "0.25": 23,
+          "0.5": 45,
+          "0.75": 26,
+          "1.0": 19,
+          "1.5": 23,
+          "2.0": 7
+        },
+        "withheld_no_threshold": 0,
+        "withheld_material": 69,
+        "final_delivered": 13911,
+        "dark_uint8_after": 0,
+        "available": true
+      },
+      "mesh_integrity": {
+        "policy": "same-index inherited",
+        "input_delivered": 13911,
+        "withheld_support_or_material": 0,
+        "input_edge_violations": 0,
+        "input_face_violations": 0,
+        "geometry_moves": 0,
+        "retained_moved_vertices": 0,
+        "withheld_geometry": 0,
+        "withheld_before_readmission": 0,
+        "readmitted_geometry": 0,
+        "readmitted_without_primitive": 0,
+        "coupled_moves": 0,
+        "coupled_repaired_edges": 0,
+        "coupled_repaired_faces": 0,
+        "coupled_material_vetoes": 0,
+        "coupled_subvoxel_face_vetoes": 0,
+        "final_delivered": 13911,
+        "edge_violations_after": 0,
+        "face_violations_after": 0,
+        "dark_after": 0,
+        "available": true,
+        "reference_stage": "recto_snap_float32_output"
+      },
+      "intensity_recipe": "native CT at exported float32 XYZ; recto_snap + villa material/geometry guards"
+    },
+    "interpretation": "provisional CT ridge placement; gap counts do not identify a winding",
+    "start": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/villa/lasagna/tests/data/offset_ct_snap/pherc0139_lot4_23_w027/start.tifxyz",
+    "fit": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/villa/lasagna/tests/data/offset_ct_snap/pherc0139_lot4_23_w027/fit.tifxyz",
+    "offset": 1.0,
+    "sources": {
+      "start_uuid": "w027_start",
+      "fit_uuid": "47419e82-4511-4ed5-9624-c6ae353682a0"
+    },
+    "seconds": 1.734,
+    "artifact_array_sha256": {
+      "x.tif": "abf712276c8aa0596588be096c5dce84571a9dcd6949d77af751173c64d07e0b",
+      "y.tif": "d5efc55e0adefe37f3fc0d1949d42b072f590a5991b8b687b5db3bb8b8bc4fa7",
+      "z.tif": "5259d0f48e4c123cfbff75512794be4c15a427cdd7bce8824cf6d1a36608753f",
+      "snap_state.tif": "56164a7a259c7f714f7f6472a106738c93b9c2332aaf7e54b51dbd6dd6cdb76a"
+    }
+  }
+}

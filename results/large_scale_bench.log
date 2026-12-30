@@ -1,0 +1,21 @@
+Native C99 core available: True
+
+=== LARGE-SCALE SEGMENT: PHerc1447_w062_large (PHerc1447, 8.640 um, patch=40x40) ===
+  Dense grid: 391x391 = 152,881 verts, step=1.990 vox, area=44.92 mm^2
+  Reserved-region check PASSED: z=[11860, 12714)
+  Loaded CT crop (854, 231, 908) (179.1 MB) in 0.14s
+  raw_tifxyz            :   0.00s (   0.0 kv/s) deliv=1.0000 cov=0.7139 jumps=    0 seam_jumps=0 sde95=4.02 area=44.92mm^2 py_peak=0MB
+  villa_scaled          :   6.53s (  23.4 kv/s) deliv=0.9016 cov=0.9016 jumps= 9227 seam_jumps=54 sde95=6.57 area=43.65mm^2 py_peak=171MB
+  recto_snap_tiled_c99  :   1.84s (  83.1 kv/s) deliv=1.0000 cov=0.9848 jumps=    0 seam_jumps=0 sde95=4.58 area=52.18mm^2 py_peak=186MB
+  recto_snap_tiled_numpy:   9.61s (  15.9 kv/s) -> C99 speedup = 5.22x
+  VC3D .tifxyz export round-trip exact=True -> PHerc1447_w062_large.tifxyz
+
+=== LARGE-SCALE SEGMENT: PHerc0211_crop1711_large (PHerc0211, 9.362 um, patch=32x48) ===
+  Dense grid: 311x471 = 146,481 verts, step=1.994 vox, area=50.78 mm^2
+  Reserved-region check PASSED: z=[8000, 8711)
+  Loaded CT crop (711, 270, 813) (156.1 MB) in 0.16s
+  raw_tifxyz            :   0.00s (   0.0 kv/s) deliv=1.0000 cov=0.8316 jumps=    0 seam_jumps=0 sde95=4.01 area=50.78mm^2 py_peak=0MB
+  villa_scaled          :   9.97s (  14.7 kv/s) deliv=0.8395 cov=0.8394 jumps= 9860 seam_jumps=64 sde95=7.09 area=44.43mm^2 py_peak=148MB
+  recto_snap_tiled_c99  :   1.81s (  81.0 kv/s) deliv=1.0000 cov=0.9685 jumps=    0 seam_jumps=0 sde95=4.65 area=60.15mm^2 py_peak=177MB
+  recto_snap_tiled_numpy:  10.70s (  13.7 kv/s) -> C99 speedup = 5.92x
+  VC3D .tifxyz export round-trip exact=True -> PHerc0211_crop1711_large.tifxyz

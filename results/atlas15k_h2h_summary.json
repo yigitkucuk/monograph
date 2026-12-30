@@ -1,0 +1,369 @@
+{
+  "schema": "scrollfoliate_v6_atlas15k_allowed_only_h2h",
+  "generated_utc": "2026-12-27T23:20:32Z",
+  "recto_snap_version": "6.0.0",
+  "branchcut_fix_applied": true,
+  "scroll": "PHerc0125",
+  "volume_id": "20250821151825",
+  "voxel_um": 9.362,
+  "geometry_only": true,
+  "zero_ink_detection": true,
+  "reserved_guard": {
+    "allowed": true,
+    "eligible_scroll": true,
+    "scroll": "PHerc0125",
+    "volume": "20250821151825",
+    "z0": 6992,
+    "z1": 7248,
+    "reserved_range": [
+      13893,
+      20840
+    ],
+    "orig_volume_id": "20250821151825",
+    "orig_z_shape": 20840,
+    "orig_reserved_start": 13893,
+    "purpose": "eval_public",
+    "overlaps_reserved": false
+  },
+  "atlas_filter_audit": {
+    "parquet_path": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas15k/data/train-00000-of-00018.parquet",
+    "shard_rows_total": 816,
+    "shard_allowed_true_total": 606,
+    "shard_allowed_false_excluded": 210,
+    "by_scroll_and_allowed": {
+      "PHerc0009B__allowed_True": 189,
+      "PHerc0125__allowed_False": 210,
+      "PHerc0125__allowed_True": 417
+    },
+    "target_scroll": "PHerc0125",
+    "excluded_by_reserved_z_check": 0,
+    "n_patches_overlapping_box": 49,
+    "box_zyx": [
+      6992,
+      7248,
+      3313,
+      4849,
+      2892,
+      4428
+    ],
+    "margin_vox": 4,
+    "n_patches_with_nodes_in_box": 49
+  },
+  "box_l0_zyx": [
+    6992,
+    7248,
+    3313,
+    4849,
+    2892,
+    4428
+  ],
+  "export_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/v6_exports_branchcut_ab/PHerc0125_atlas15k_z6992",
+  "timing": {
+    "read_s": 3.29,
+    "solve_s": 578.4,
+    "score_s": 27.39,
+    "peak_rss_mb": 1638.5
+  },
+  "scrollfoliate_v6_bundle": {
+    "n_windings": 70,
+    "total_area_cm2": 30.57,
+    "diagnostics": {
+      "engine": "m7_manifold",
+      "n_slabs": 7,
+      "dz_stride": 8,
+      "n_manifold_nodes": 84649,
+      "n_windings_raw": 70,
+      "n_windings": 70,
+      "chirality": -1,
+      "est_pitch_vox": 13.5,
+      "total_crossings": 0,
+      "collision_rate": 0.0005,
+      "min_sep_um": 37.916100612311624,
+      "ds_node_eff": 64.0,
+      "min_chain_px_eff": 7,
+      "step_u_vox_eff": 6.6,
+      "scroll": "PHerc0125",
+      "volume_id": "20250821151825",
+      "mode": "ct_plus_m7",
+      "coord_scale_to_base": 1.0,
+      "output_voxel_um": 9.362,
+      "total_area_cm2": 30.566537133305335,
+      "mc_recounts": 5,
+      "total_f_smooth": 0,
+      "total_long_edges": 0,
+      "total_jacobian_flips": 0,
+      "geometry_only": true,
+      "ink_detection_performed": false,
+      "wall_s": 578.4009738340101,
+      "peak_ram_mb": 1638.48192
+    },
+    "mesh_geometry_eval": {
+      "n_windings": 70,
+      "grid_step_vox": 7.0,
+      "max_edge_vox": 14.0
+    }
+  },
+  "scrollfoliate_v6_atlas15k_metrics": {
+    "n_points": 11815,
+    "n_patches": 49,
+    "within_4_vox_pct": 80.82,
+    "within_4_vox_chance_pct": 49.17,
+    "within_4_vox_above_chance_pp": 31.65,
+    "ci_within_4_vox": {
+      "mean": 0.80821,
+      "ci_lo": 0.770276,
+      "ci_hi": 0.842304,
+      "n_groups": 49,
+      "n_items": 11815
+    },
+    "within_2_vox_pct": 60.14,
+    "within_2_vox_chance_pct": 24.14,
+    "within_8_vox_pct": 93.93,
+    "within_8_vox_chance_pct": 84.44,
+    "twice_of_within_4_pct": 1.33,
+    "twice_chance_pct": 0.62,
+    "median_dist_on4_vox": 1.117,
+    "moved_across_4vox_pct": {
+      "-4": 51.15,
+      "-3": 66.47,
+      "-2": 75.4,
+      "-1": 79.56,
+      "+0": 80.82,
+      "+1": 80.02,
+      "+2": 75.85,
+      "+3": 66.28,
+      "+4": 50.25
+    },
+    "patch_consistency": {
+      "n_patches_hit": 48,
+      "on_4vox_pct": 80.82,
+      "same_winding_of_on_pct": 88.44,
+      "ci_same_winding_of_on": {
+        "mean": 0.884386,
+        "ci_lo": 0.839342,
+        "ci_hi": 0.921492,
+        "n_groups": 48,
+        "n_items": 9549
+      }
+    },
+    "letter_pairs_2_to_3mm": {
+      "n_pairs": 4371,
+      "both_on_4vox_pct": 65.39,
+      "both_on_4vox_chance_pct": 23.56,
+      "kept_tenth_of_all_pct": 20.06,
+      "kept_tenth_chance_pct": 5.03,
+      "ci_kept_tenth_of_all": {
+        "mean": 0.200641,
+        "ci_lo": 0.156061,
+        "ci_hi": 0.248524,
+        "n_groups": 42,
+        "n_items": 4371
+      },
+      "kept_quarter_of_all_pct": 35.71,
+      "kept_tenth_of_both_pct": 30.69,
+      "two_sheets_of_both_pct": 22.25,
+      "two_sheets_chance_pct": 46.89
+    },
+    "letter_pairs_anisotropic_uv": {
+      "step_iso_vox": 7.0,
+      "dv_med_vox": 4.114,
+      "du_med_vox": 6.561,
+      "n_pairs": 4371,
+      "both_on_4vox_pct": 65.39,
+      "kept_tenth_of_all_pct": 50.38,
+      "kept_tenth_of_both_pct": 77.05,
+      "kept_quarter_of_all_pct": 50.45,
+      "kept_tenth_same_sheet_pct": 99.1,
+      "same_sheet_of_both_pct": 77.75
+    },
+    "shared_sheet_collision_4vox_pct": 0.875
+  },
+  "published_baselines": {
+    "source_md": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/refs/sheetwalk/docs/how_right.md",
+    "attribution_note": "In sheetwalk/docs/how_right.md line 274 ('all 10', 3,331 patches, 2,554,696 pts), 84.7% within 4 vox is sheetwalk 1.1.0 (chance 54%, 95% CI 82.5-86.3) and 70.3% within 4 vox is HerculeX (chance 43%, 95% CI 68.3-72.2).",
+    "all_10_scrolls_vs_herculex": {
+      "patches": 3331,
+      "sheetwalk_on_it_4vox_pct": 84.7,
+      "sheetwalk_chance_pct": 54.0,
+      "herculex_on_it_4vox_pct": 70.3,
+      "herculex_chance_pct": 43.0,
+      "sheetwalk_kept_tenth_all_pct": 64.9,
+      "sheetwalk_kept_tenth_chance_pct": 17.0,
+      "herculex_kept_tenth_all_pct": 43.1,
+      "herculex_kept_tenth_chance_pct": 11.0
+    },
+    "pherc0125_full_scroll_reported": {
+      "patches": 1038,
+      "sheetwalk_on_it_4vox_pct": 86.0,
+      "sheetwalk_chance_pct": 58.0,
+      "turncount_on_it_4vox_pct": 57.0,
+      "turncount_chance_pct": 36.0
+    },
+    "sheetwalk_cert_fp_calibrated_refs": {
+      "PHerc0332": {
+        "status": "ok",
+        "scroll": "PHerc0332",
+        "tool": "sheetwalk",
+        "sense": -1,
+        "umbilicus_scale": 4.0,
+        "certificate_source": "certificate.tif",
+        "mean_dr_vox": 17.16,
+        "frac_outward": 0.8385,
+        "total_pairs": 749,
+        "on_both_pairs": 259,
+        "on_both_pct": 34.58,
+        "judged_pairs": 239,
+        "right_pct": 87.45,
+        "certified_share_pct": 94.14,
+        "right_when_certified_pct": 91.11,
+        "right_when_not_certified_pct": 28.57,
+        "fp_cert_rate_pct": 66.67,
+        "ci_right": {
+          "mean": 0.874477,
+          "ci_lo": 0.809236,
+          "ci_hi": 0.920865,
+          "n_groups": 13,
+          "n_items": 239
+        }
+      },
+      "PHerc1451": {
+        "status": "ok",
+        "scroll": "PHerc1451",
+        "tool": "sheetwalk",
+        "sense": 1,
+        "umbilicus_scale": 4.0,
+        "certificate_source": "certificate.tif",
+        "mean_dr_vox": 20.91,
+        "frac_outward": 0.7438,
+        "total_pairs": 886,
+        "on_both_pairs": 476,
+        "on_both_pct": 53.72,
+        "judged_pairs": 425,
+        "right_pct": 82.82,
+        "certified_share_pct": 85.18,
+        "right_when_certified_pct": 87.85,
+        "right_when_not_certified_pct": 53.97,
+        "fp_cert_rate_pct": 60.27,
+        "ci_right": {
+          "mean": 0.828235,
+          "ci_lo": 0.764015,
+          "ci_hi": 0.882456,
+          "n_groups": 25,
+          "n_items": 425
+        }
+      },
+      "note": "ScrollFoliate v6 whole-scroll PHerc0332/PHerc1451 cert-FP awaits GCS archives via run_atlas_v6_post_eval.py --mode cert-fp."
+    }
+  },
+  "scope_caveat": "Evaluated on 1 non-reserved 256x1536x1536 PHerc0125 box from cached ATLAS-15k shard 0 (strictly 3DINK_PRIZE_ALLOWED == True, geometry_only=True). Full 10-scroll / 3,331-patch HerculeX H2H requires whole-scroll archives across those 10 scrolls.",
+  "pre_branchcut_v6_snapshot": {
+    "scrollfoliate_v6_bundle": {
+      "n_windings": 67,
+      "total_area_cm2": 30.33,
+      "diagnostics": {
+        "engine": "m7_manifold",
+        "n_slabs": 7,
+        "dz_stride": 8,
+        "n_manifold_nodes": 84657,
+        "n_windings_raw": 67,
+        "n_windings": 67,
+        "chirality": -1,
+        "est_pitch_vox": 13.5,
+        "total_crossings": 0,
+        "collision_rate": 0.0007,
+        "min_sep_um": 37.91630384940223,
+        "ds_node_eff": 64.0,
+        "min_chain_px_eff": 7,
+        "step_u_vox_eff": 6.6,
+        "scroll": "PHerc0125",
+        "volume_id": "20250821151825",
+        "mode": "ct_plus_m7",
+        "coord_scale_to_base": 1.0,
+        "output_voxel_um": 9.362,
+        "total_area_cm2": 30.32573059951037,
+        "mc_recounts": 5,
+        "total_f_smooth": 0,
+        "total_long_edges": 0,
+        "total_jacobian_flips": 0,
+        "geometry_only": true,
+        "ink_detection_performed": false,
+        "wall_s": 797.2835530420125,
+        "peak_ram_mb": 1627.291648
+      },
+      "mesh_geometry_eval": {
+        "n_windings": 67,
+        "grid_step_vox": 7.0,
+        "max_edge_vox": 14.0
+      }
+    },
+    "scrollfoliate_v6_atlas15k_metrics": {
+      "n_points": 11815,
+      "n_patches": 49,
+      "within_4_vox_pct": 79.05,
+      "within_4_vox_chance_pct": 48.73,
+      "within_4_vox_above_chance_pp": 30.33,
+      "ci_within_4_vox": {
+        "mean": 0.790521,
+        "ci_lo": 0.74839,
+        "ci_hi": 0.829055,
+        "n_groups": 49,
+        "n_items": 11815
+      },
+      "within_2_vox_pct": 58.72,
+      "within_2_vox_chance_pct": 24.24,
+      "within_8_vox_pct": 92.72,
+      "within_8_vox_chance_pct": 84.36,
+      "twice_of_within_4_pct": 1.05,
+      "twice_chance_pct": 0.99,
+      "median_dist_on4_vox": 1.128,
+      "moved_across_4vox_pct": {
+        "-4": 50.59,
+        "-3": 65.26,
+        "-2": 73.86,
+        "-1": 77.82,
+        "+0": 79.05,
+        "+1": 78.24,
+        "+2": 74.04,
+        "+3": 64.59,
+        "+4": 49.35
+      },
+      "patch_consistency": {
+        "n_patches_hit": 48,
+        "on_4vox_pct": 79.05,
+        "same_winding_of_on_pct": 83.6,
+        "ci_same_winding_of_on": {
+          "mean": 0.835974,
+          "ci_lo": 0.790569,
+          "ci_hi": 0.881531,
+          "n_groups": 48,
+          "n_items": 9340
+        }
+      },
+      "letter_pairs_2_to_3mm": {
+        "n_pairs": 4371,
+        "both_on_4vox_pct": 62.57,
+        "both_on_4vox_chance_pct": 23.36,
+        "kept_tenth_of_all_pct": 20.18,
+        "kept_tenth_chance_pct": 5.12,
+        "ci_kept_tenth_of_all": {
+          "mean": 0.201784,
+          "ci_lo": 0.151863,
+          "ci_hi": 0.256869,
+          "n_groups": 42,
+          "n_items": 4371
+        },
+        "kept_quarter_of_all_pct": 33.2,
+        "kept_tenth_of_both_pct": 32.25,
+        "two_sheets_of_both_pct": 31.85,
+        "two_sheets_chance_pct": 47.8
+      },
+      "shared_sheet_collision_4vox_pct": 0.7
+    },
+    "timing": {
+      "read_s": 1738.84,
+      "solve_s": 797.31,
+      "score_s": 29.44,
+      "peak_rss_mb": 1627.3
+    }
+  }
+}

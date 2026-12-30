@@ -1,0 +1,33 @@
+{
+  "format": "tifxyz",
+  "type": "seg",
+  "scale": [
+    0.0625,
+    0.0625
+  ],
+  "scroll": "PHercParis4",
+  "volume_id": "20260411134726",
+  "level": 2,
+  "voxel_um": 9.6,
+  "wrap_offset": -1,
+  "phase_target": 6.650278568267822,
+  "method": "shared_gauge_book_peel_v4",
+  "recto_snap_version": "4.0.0",
+  "bbox": [
+    [
+      3675.861083984375,
+      4441.3818359375,
+      14602.2900390625
+    ],
+    [
+      4333.923828125,
+      5308.02783203125,
+      15708.2109375
+    ]
+  ],
+  "shape_hw": [
+    65,
+    65
+  ],
+  "valid_count": 4104
+}

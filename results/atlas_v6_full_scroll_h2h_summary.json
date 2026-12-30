@@ -1,0 +1,872 @@
+{
+  "schema": "atlas_v6_full_scroll_h2h",
+  "generated_utc": "2026-12-28T02:35:35Z",
+  "plan": {
+    "mode": "full-scroll-h2h",
+    "p139_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v6_downloads/PHerc0139/extracted/PHerc0139",
+    "p4_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v6_downloads/PHercParis4/extracted/PHercParis4",
+    "p139_z_range": [
+      3072,
+      7936
+    ],
+    "p139_max_pts": 1000000,
+    "p4_unseen_z_ranges": [
+      [
+        13824,
+        14592
+      ],
+      [
+        15232,
+        16000
+      ]
+    ],
+    "p4_chirality_sense": "+1 (physical CCW-outward primary; legacy -1 audit also recorded)",
+    "scorers": [
+      "run_community_h2h_bench.eval_pherc0139_winding (1M exact half-node pts, 19 slabs)",
+      "run_community_h2h_bench.eval_phercparis4_unseen",
+      "KOLLEMA v1.2 touching-sheet & same-sheet pairs",
+      "PHercParis4 ink-3d r4/r6/r10 + 10-60 vox chance + 2000-resample CIs"
+    ],
+    "out": "results/atlas_v6_full_scroll_h2h_summary.json"
+  },
+  "reference_baselines_p139": {
+    "spirafolia_0.5.0": {
+      "status": "ok",
+      "tool": "foliation",
+      "surfaces_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/spirafolia/PHerc0139-z3072-7936/foliation-0.5.0-PHerc0139-z3072-7936/surfaces",
+      "input_scale": 1.0,
+      "transform_applied": false,
+      "sense": -1,
+      "n_non_contradicting": 10741804,
+      "n_points": 1000000,
+      "covered_pct": 74.82,
+      "right_of_covered_pct": 91.45,
+      "within_one_pct": 99.28,
+      "right_of_all_pct": 68.42,
+      "chance_covered_pct": null,
+      "group_shifts": {
+        "0": 26,
+        "1": 49
+      },
+      "exact_by_slab": [
+        0.76,
+        0.8,
+        0.85,
+        0.929,
+        0.945,
+        0.947,
+        0.962,
+        0.962,
+        0.962,
+        0.971,
+        0.962,
+        0.952,
+        0.952,
+        0.925,
+        0.869,
+        0.907,
+        0.901,
+        0.904,
+        0.837
+      ],
+      "ci_right_of_all": {
+        "mean": 0.684212,
+        "ci_lo": 0.645706,
+        "ci_hi": 0.718983,
+        "n_groups": 19,
+        "n_items": 1000000
+      },
+      "ci_covered": {
+        "mean": 0.748153,
+        "ci_lo": 0.724994,
+        "ci_hi": 0.768538,
+        "n_groups": 19,
+        "n_items": 1000000
+      }
+    },
+    "sheetwalk_1.1.0_r2": {
+      "status": "ok",
+      "tool": "sheetwalk",
+      "surfaces_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/sheetwalk/PHerc0139/windings",
+      "input_scale": 4.0,
+      "transform_applied": true,
+      "sense": -1,
+      "n_non_contradicting": 10741804,
+      "n_points": 1000000,
+      "covered_pct": 76.55,
+      "right_of_covered_pct": 90.54,
+      "within_one_pct": 99.24,
+      "right_of_all_pct": 69.3,
+      "chance_covered_pct": null,
+      "group_shifts": {
+        "0": 25,
+        "1": 48
+      },
+      "exact_by_slab": [
+        0.763,
+        0.8,
+        0.852,
+        0.92,
+        0.916,
+        0.942,
+        0.959,
+        0.962,
+        0.962,
+        0.966,
+        0.955,
+        0.953,
+        0.939,
+        0.906,
+        0.866,
+        0.897,
+        0.874,
+        0.884,
+        0.815
+      ],
+      "ci_right_of_all": {
+        "mean": 0.693031,
+        "ci_lo": 0.656437,
+        "ci_hi": 0.725789,
+        "n_groups": 19,
+        "n_items": 1000000
+      },
+      "ci_covered": {
+        "mean": 0.765453,
+        "ci_lo": 0.745659,
+        "ci_hi": 0.784136,
+        "n_groups": 19,
+        "n_items": 1000000
+      }
+    },
+    "published_targets": {
+      "spirafolia_0.5.0": {
+        "points": 748199,
+        "covered_pct": 74.82,
+        "right_of_covered_pct": 91.45,
+        "within_one_pct": 99.28,
+        "right_of_all_pct": 68.43,
+        "source_file": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/refs/spirafolia/bench/scores_0.5/surfaces_PHerc0139_foliation_0.5.0.json"
+      },
+      "sheetwalk_1.1.0": {
+        "points": 676736,
+        "covered_pct": 67.67,
+        "right_of_covered_pct": 88.83,
+        "within_one_pct": 99.13,
+        "right_of_all_pct": 60.11,
+        "source_file": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/refs/spirafolia/bench/scores_0.5/surfaces_PHerc0139_sheetwalk.json"
+      },
+      "turncount_run": {
+        "points": 657590,
+        "covered_pct": 65.76,
+        "right_of_covered_pct": 61.61,
+        "within_one_pct": 98.87,
+        "right_of_all_pct": 40.51,
+        "source_file": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/refs/spirafolia/bench/scores_0.5/surfaces_PHerc0139_turncount_run.json"
+      },
+      "turncount_published": {
+        "points": 652425,
+        "covered_pct": 65.24,
+        "right_of_covered_pct": 59.14,
+        "within_one_pct": 98.75,
+        "right_of_all_pct": 38.59,
+        "source_file": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/refs/spirafolia/bench/scores_0.5/surfaces_PHerc0139_published.json"
+      }
+    }
+  },
+  "reference_baselines_p4_unseen": {
+    "sheetwalk_z13824_14592": {
+      "status": "ok",
+      "tool": "sheetwalk",
+      "z_range": [
+        13824,
+        14592
+      ],
+      "surfaces_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/sheetwalk/PHercParis4/windings",
+      "strips": {
+        "n_strips": 6,
+        "n_points": 224,
+        "on_it_pct": 97.32,
+        "right_pct": 83.04,
+        "chance_on_it_pct": 60.27,
+        "ci_right": {
+          "mean": 0.830357,
+          "ci_lo": 0.715909,
+          "ci_hi": 0.888939,
+          "n_groups": 6,
+          "n_items": 224
+        }
+      },
+      "counted_rows": {
+        "n_pairs": 535,
+        "pair_right_pct": 100.0,
+        "chance_pair_right_pct": 70.0,
+        "ci_pair_right": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n_groups": 10,
+          "n_items": 535
+        },
+        "by_winding_bin_pct": {
+          "w0_40": 100.0
+        }
+      },
+      "shared_sheet_collision_pct": 11.576,
+      "verified_patches": {
+        "n_patches": 35,
+        "n_points": 15952,
+        "on_it_pct": 96.73,
+        "right_pct": 72.92,
+        "chance_on_it_pct": 52.69,
+        "ci_right": {
+          "mean": 0.729188,
+          "ci_lo": 0.663284,
+          "ci_hi": 0.823239,
+          "n_groups": 35,
+          "n_items": 15952
+        }
+      },
+      "eval_fibers": {
+        "n_fibers": 255,
+        "n_points": 47714,
+        "on_it_pct": 66.98,
+        "right_pct": 50.74,
+        "chance_on_it_pct": 57.1,
+        "ci_right": {
+          "mean": 0.50744,
+          "ci_lo": 0.482426,
+          "ci_hi": 0.529799,
+          "n_groups": 255,
+          "n_items": 47714
+        }
+      },
+      "ink3d_recall_note": "Evaluate 4/6/10-vox recall against PHercParis4 public ink-3d zarr via S3ZarrClient when --with-ink3d is passed.",
+      "ink3d_recall": {
+        "n_ink_voxels": 40000,
+        "box_l2_zyx": [
+          14112,
+          14304,
+          3575,
+          4599,
+          3575,
+          4599
+        ],
+        "recall_4vox_pct": 71.7,
+        "recall_6vox_pct": 87.03,
+        "recall_10vox_pct": 95.95,
+        "chance_4vox_pct": 52.74,
+        "chance_6vox_pct": 72.74,
+        "chance_10vox_pct": 90.41
+      }
+    },
+    "spirafolia_z13824_14592": {
+      "status": "ok",
+      "tool": "foliation",
+      "z_range": [
+        13824,
+        14592
+      ],
+      "surfaces_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/spirafolia/PHercParis4-z13824-14592",
+      "strips": {
+        "n_strips": 6,
+        "n_points": 224,
+        "on_it_pct": 100.0,
+        "right_pct": 100.0,
+        "chance_on_it_pct": 61.61,
+        "ci_right": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n_groups": 6,
+          "n_items": 224
+        }
+      },
+      "counted_rows": {
+        "n_pairs": 459,
+        "pair_right_pct": 87.15,
+        "chance_pair_right_pct": 42.86,
+        "ci_pair_right": {
+          "mean": 0.87146,
+          "ci_lo": 0.670487,
+          "ci_hi": 0.984284,
+          "n_groups": 9,
+          "n_items": 459
+        },
+        "by_winding_bin_pct": {
+          "w0_40": 87.15
+        }
+      },
+      "shared_sheet_collision_pct": 4.46,
+      "verified_patches": {
+        "n_patches": 35,
+        "n_points": 15952,
+        "on_it_pct": 92.68,
+        "right_pct": 76.17,
+        "chance_on_it_pct": 53.18,
+        "ci_right": {
+          "mean": 0.76166,
+          "ci_lo": 0.678461,
+          "ci_hi": 0.875487,
+          "n_groups": 35,
+          "n_items": 15952
+        }
+      },
+      "eval_fibers": {
+        "n_fibers": 255,
+        "n_points": 47714,
+        "on_it_pct": 68.46,
+        "right_pct": 51.88,
+        "chance_on_it_pct": 59.12,
+        "ci_right": {
+          "mean": 0.518841,
+          "ci_lo": 0.490571,
+          "ci_hi": 0.54553,
+          "n_groups": 255,
+          "n_items": 47714
+        }
+      },
+      "ink3d_recall_note": "Evaluate 4/6/10-vox recall against PHercParis4 public ink-3d zarr via S3ZarrClient when --with-ink3d is passed.",
+      "ink3d_recall": {
+        "n_ink_voxels": 40000,
+        "box_l2_zyx": [
+          14112,
+          14304,
+          3575,
+          4599,
+          3575,
+          4599
+        ],
+        "recall_4vox_pct": 70.18,
+        "recall_6vox_pct": 86.44,
+        "recall_10vox_pct": 95.28,
+        "chance_4vox_pct": 53.02,
+        "chance_6vox_pct": 73.52,
+        "chance_10vox_pct": 90.66
+      }
+    },
+    "sheetwalk_z15232_16000": {
+      "status": "ok",
+      "tool": "sheetwalk",
+      "z_range": [
+        15232,
+        16000
+      ],
+      "surfaces_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/sheetwalk/PHercParis4/windings",
+      "counted_rows": {
+        "n_pairs": 3849,
+        "pair_right_pct": 94.18,
+        "chance_pair_right_pct": 42.31,
+        "ci_pair_right": {
+          "mean": 0.941803,
+          "ci_lo": 0.722646,
+          "ci_hi": 0.987655,
+          "n_groups": 32,
+          "n_items": 3849
+        },
+        "by_winding_bin_pct": {
+          "w0_40": 93.97,
+          "w40_65": 100.0
+        }
+      },
+      "shared_sheet_collision_pct": 8.502,
+      "verified_patches": {
+        "n_patches": 22,
+        "n_points": 19380,
+        "on_it_pct": 90.55,
+        "right_pct": 74.01,
+        "chance_on_it_pct": 50.47,
+        "ci_right": {
+          "mean": 0.740144,
+          "ci_lo": 0.64129,
+          "ci_hi": 0.843209,
+          "n_groups": 22,
+          "n_items": 19380
+        }
+      },
+      "eval_fibers": {
+        "n_fibers": 216,
+        "n_points": 40628,
+        "on_it_pct": 65.77,
+        "right_pct": 52.26,
+        "chance_on_it_pct": 52.86,
+        "ci_right": {
+          "mean": 0.522595,
+          "ci_lo": 0.468971,
+          "ci_hi": 0.57226,
+          "n_groups": 216,
+          "n_items": 40628
+        }
+      },
+      "ink3d_recall_note": "Evaluate 4/6/10-vox recall against PHercParis4 public ink-3d zarr via S3ZarrClient when --with-ink3d is passed.",
+      "ink3d_recall": {
+        "n_ink_voxels": 40000,
+        "box_l2_zyx": [
+          15520,
+          15712,
+          3575,
+          4599,
+          3575,
+          4599
+        ],
+        "recall_4vox_pct": 71.6,
+        "recall_6vox_pct": 87.77,
+        "recall_10vox_pct": 97.26,
+        "chance_4vox_pct": 48.63,
+        "chance_6vox_pct": 67.29,
+        "chance_10vox_pct": 86.48
+      }
+    },
+    "spirafolia_z15232_16000": {
+      "status": "ok",
+      "tool": "foliation",
+      "z_range": [
+        15232,
+        16000
+      ],
+      "surfaces_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/spirafolia/PHercParis4-z15232-16000",
+      "counted_rows": {
+        "n_pairs": 4057,
+        "pair_right_pct": 61.82,
+        "chance_pair_right_pct": 37.04,
+        "ci_pair_right": {
+          "mean": 0.618191,
+          "ci_lo": 0.427103,
+          "ci_hi": 0.775637,
+          "n_groups": 32,
+          "n_items": 4057
+        },
+        "by_winding_bin_pct": {
+          "w0_40": 61.73,
+          "w40_65": 64.39
+        }
+      },
+      "shared_sheet_collision_pct": 7.962,
+      "verified_patches": {
+        "n_patches": 22,
+        "n_points": 19380,
+        "on_it_pct": 90.57,
+        "right_pct": 75.42,
+        "chance_on_it_pct": 49.12,
+        "ci_right": {
+          "mean": 0.75418,
+          "ci_lo": 0.625042,
+          "ci_hi": 0.880456,
+          "n_groups": 22,
+          "n_items": 19380
+        }
+      },
+      "eval_fibers": {
+        "n_fibers": 216,
+        "n_points": 40628,
+        "on_it_pct": 66.81,
+        "right_pct": 51.35,
+        "chance_on_it_pct": 53.87,
+        "ci_right": {
+          "mean": 0.513513,
+          "ci_lo": 0.481606,
+          "ci_hi": 0.5433,
+          "n_groups": 216,
+          "n_items": 40628
+        }
+      },
+      "ink3d_recall_note": "Evaluate 4/6/10-vox recall against PHercParis4 public ink-3d zarr via S3ZarrClient when --with-ink3d is passed.",
+      "ink3d_recall": {
+        "n_ink_voxels": 40000,
+        "box_l2_zyx": [
+          15520,
+          15712,
+          3575,
+          4599,
+          3575,
+          4599
+        ],
+        "recall_4vox_pct": 70.97,
+        "recall_6vox_pct": 87.77,
+        "recall_10vox_pct": 97.59,
+        "chance_4vox_pct": 48.71,
+        "chance_6vox_pct": 67.99,
+        "chance_10vox_pct": 87.61
+      }
+    }
+  },
+  "pherc0139_scrollfoliate_v6": {
+    "status": "ok",
+    "tool": "scrollfoliate",
+    "surfaces_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v6_downloads/PHerc0139/extracted/PHerc0139/windings",
+    "input_scale": 1.0,
+    "transform_applied": false,
+    "sense": -1,
+    "n_non_contradicting": 10741804,
+    "n_points": 1000000,
+    "covered_pct": 38.0,
+    "right_of_covered_pct": 29.43,
+    "within_one_pct": 45.29,
+    "right_of_all_pct": 11.18,
+    "chance_covered_pct": 17.47,
+    "group_shifts": {
+      "0": 309,
+      "1": 336
+    },
+    "exact_by_slab": [
+      0.169,
+      0.123,
+      0.264,
+      0.393,
+      0.36,
+      0.338,
+      0.347,
+      0.386,
+      0.361,
+      0.358,
+      0.451,
+      0.357,
+      0.32,
+      0.322,
+      0.24,
+      0.183,
+      0.104,
+      0.074,
+      0.08
+    ],
+    "ci_right_of_all": {
+      "mean": 0.111841,
+      "ci_lo": 0.083848,
+      "ci_hi": 0.138108,
+      "n_groups": 19,
+      "n_items": 1000000
+    },
+    "ci_covered": {
+      "mean": 0.379978,
+      "ci_lo": 0.343233,
+      "ci_hi": 0.41316,
+      "n_groups": 19,
+      "n_items": 1000000
+    }
+  },
+  "phercparis4_unseen_scrollfoliate_v6": {
+    "z13824_14592": {
+      "status": "ok",
+      "tool": "scrollfoliate",
+      "sense": 1,
+      "z_range": [
+        13824,
+        14592
+      ],
+      "surfaces_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v6_downloads/PHercParis4/extracted/PHercParis4/windings",
+      "strips": {
+        "n_strips": 6,
+        "n_points": 224,
+        "on_it_pct": 20.09,
+        "right_pct": 18.75,
+        "chance_on_it_pct": 8.93,
+        "ci_right": {
+          "mean": 0.1875,
+          "ci_lo": 0.1025,
+          "ci_hi": 0.275093,
+          "n_groups": 6,
+          "n_items": 224
+        }
+      },
+      "counted_rows": {
+        "n_pairs": 247,
+        "pair_right_pct": 15.38,
+        "chance_pair_right_pct": 0.0,
+        "ci_pair_right": {
+          "mean": 0.153846,
+          "ci_lo": 0.120218,
+          "ci_hi": 0.196588,
+          "n_groups": 10,
+          "n_items": 247
+        },
+        "by_winding_bin_pct": {
+          "w0_40": 15.38
+        }
+      },
+      "shared_sheet_collision_pct": 9.006,
+      "verified_patches": {
+        "n_patches": 35,
+        "n_points": 15952,
+        "on_it_pct": 53.91,
+        "right_pct": 36.72,
+        "chance_on_it_pct": 29.51,
+        "ci_right": {
+          "mean": 0.367227,
+          "ci_lo": 0.26546,
+          "ci_hi": 0.444096,
+          "n_groups": 35,
+          "n_items": 15952
+        }
+      },
+      "eval_fibers": {
+        "n_fibers": 255,
+        "n_points": 47714,
+        "on_it_pct": 19.73,
+        "right_pct": 11.75,
+        "chance_on_it_pct": 17.56,
+        "ci_right": {
+          "mean": 0.117471,
+          "ci_lo": 0.103287,
+          "ci_hi": 0.135232,
+          "n_groups": 255,
+          "n_items": 47714
+        }
+      },
+      "ink3d_recall_note": "Evaluate 4/6/10-vox recall against PHercParis4 public ink-3d zarr via S3ZarrClient when --with-ink3d is passed.",
+      "legacy_sense_minus1_audit": {
+        "status": "ok",
+        "tool": "scrollfoliate",
+        "sense": -1,
+        "z_range": [
+          13824,
+          14592
+        ],
+        "surfaces_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v6_downloads/PHercParis4/extracted/PHercParis4/windings",
+        "strips": {
+          "n_strips": 6,
+          "n_points": 224,
+          "on_it_pct": 20.09,
+          "right_pct": 18.75,
+          "chance_on_it_pct": 8.93,
+          "ci_right": {
+            "mean": 0.1875,
+            "ci_lo": 0.1025,
+            "ci_hi": 0.275093,
+            "n_groups": 6,
+            "n_items": 224
+          }
+        },
+        "counted_rows": {
+          "n_pairs": 247,
+          "pair_right_pct": 15.38,
+          "chance_pair_right_pct": 0.0,
+          "ci_pair_right": {
+            "mean": 0.153846,
+            "ci_lo": 0.114035,
+            "ci_hi": 0.183675,
+            "n_groups": 10,
+            "n_items": 247
+          },
+          "by_winding_bin_pct": {
+            "w0_40": 15.38
+          }
+        },
+        "shared_sheet_collision_pct": 9.006,
+        "verified_patches": {
+          "n_patches": 35,
+          "n_points": 15952,
+          "on_it_pct": 53.91,
+          "right_pct": 31.59,
+          "chance_on_it_pct": 29.51,
+          "ci_right": {
+            "mean": 0.315948,
+            "ci_lo": 0.24802,
+            "ci_hi": 0.414319,
+            "n_groups": 35,
+            "n_items": 15952
+          }
+        },
+        "eval_fibers": {
+          "n_fibers": 255,
+          "n_points": 47714,
+          "on_it_pct": 19.73,
+          "right_pct": 11.85,
+          "chance_on_it_pct": 17.56,
+          "ci_right": {
+            "mean": 0.118519,
+            "ci_lo": 0.104592,
+            "ci_hi": 0.135761,
+            "n_groups": 255,
+            "n_items": 47714
+          }
+        },
+        "ink3d_recall_note": "Evaluate 4/6/10-vox recall against PHercParis4 public ink-3d zarr via S3ZarrClient when --with-ink3d is passed."
+      },
+      "kollema_and_ink3d": {
+        "z_range": [
+          13824,
+          14592
+        ],
+        "n_surface_verts": 1346373,
+        "kollema_v1p2": {
+          "n_pairs": 50000,
+          "both_on_surface_pct": 0.54,
+          "same_sheet_correct_pct": 81.73,
+          "touching_separated_pct": 87.88,
+          "wrongly_merged_pct": 12.12
+        },
+        "ink3d_recall": {
+          "box_l2_zyx": [
+            14112,
+            14304,
+            3575,
+            4599,
+            3575,
+            4599
+          ],
+          "n_ink": 80000,
+          "r4_pct": 3.26,
+          "r6_pct": 9.94,
+          "r10_pct": 37.92,
+          "chance_r4_pct": 2.39,
+          "chance_r6_pct": 8.12,
+          "chance_r10_pct": 34.27,
+          "ci_r4": {
+            "mean": 0.032563,
+            "ci_lo": 0.028796,
+            "ci_hi": 0.035895,
+            "n_groups": 4,
+            "n_items": 80000
+          }
+        }
+      }
+    },
+    "z15232_16000": {
+      "status": "ok",
+      "tool": "scrollfoliate",
+      "sense": 1,
+      "z_range": [
+        15232,
+        16000
+      ],
+      "surfaces_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v6_downloads/PHercParis4/extracted/PHercParis4/windings",
+      "counted_rows": {
+        "n_pairs": 1039,
+        "pair_right_pct": 7.6,
+        "chance_pair_right_pct": 15.0,
+        "ci_pair_right": {
+          "mean": 0.076035,
+          "ci_lo": 0.054347,
+          "ci_hi": 0.190986,
+          "n_groups": 26,
+          "n_items": 1039
+        },
+        "by_winding_bin_pct": {
+          "w0_40": 7.6
+        }
+      },
+      "shared_sheet_collision_pct": 5.916,
+      "verified_patches": {
+        "n_patches": 22,
+        "n_points": 19380,
+        "on_it_pct": 32.39,
+        "right_pct": 25.91,
+        "chance_on_it_pct": 17.8,
+        "ci_right": {
+          "mean": 0.259133,
+          "ci_lo": 0.112127,
+          "ci_hi": 0.498786,
+          "n_groups": 22,
+          "n_items": 19380
+        }
+      },
+      "eval_fibers": {
+        "n_fibers": 216,
+        "n_points": 40628,
+        "on_it_pct": 22.28,
+        "right_pct": 12.54,
+        "chance_on_it_pct": 17.85,
+        "ci_right": {
+          "mean": 0.125357,
+          "ci_lo": 0.107675,
+          "ci_hi": 0.146085,
+          "n_groups": 216,
+          "n_items": 40628
+        }
+      },
+      "ink3d_recall_note": "Evaluate 4/6/10-vox recall against PHercParis4 public ink-3d zarr via S3ZarrClient when --with-ink3d is passed.",
+      "legacy_sense_minus1_audit": {
+        "status": "ok",
+        "tool": "scrollfoliate",
+        "sense": -1,
+        "z_range": [
+          15232,
+          16000
+        ],
+        "surfaces_dir": "/Users/yigitkucuk/Documents/marrow/.vesuvius-cache/community_eval/atlas_v6_downloads/PHercParis4/extracted/PHercParis4/windings",
+        "counted_rows": {
+          "n_pairs": 1039,
+          "pair_right_pct": 7.6,
+          "chance_pair_right_pct": 15.0,
+          "ci_pair_right": {
+            "mean": 0.076035,
+            "ci_lo": 0.054261,
+            "ci_hi": 0.191576,
+            "n_groups": 26,
+            "n_items": 1039
+          },
+          "by_winding_bin_pct": {
+            "w0_40": 7.6
+          }
+        },
+        "shared_sheet_collision_pct": 5.914,
+        "verified_patches": {
+          "n_patches": 22,
+          "n_points": 19380,
+          "on_it_pct": 32.39,
+          "right_pct": 26.02,
+          "chance_on_it_pct": 17.8,
+          "ci_right": {
+            "mean": 0.260217,
+            "ci_lo": 0.11288,
+            "ci_hi": 0.498954,
+            "n_groups": 22,
+            "n_items": 19380
+          }
+        },
+        "eval_fibers": {
+          "n_fibers": 216,
+          "n_points": 40628,
+          "on_it_pct": 22.28,
+          "right_pct": 12.59,
+          "chance_on_it_pct": 17.85,
+          "ci_right": {
+            "mean": 0.125923,
+            "ci_lo": 0.106118,
+            "ci_hi": 0.150681,
+            "n_groups": 216,
+            "n_items": 40628
+          }
+        },
+        "ink3d_recall_note": "Evaluate 4/6/10-vox recall against PHercParis4 public ink-3d zarr via S3ZarrClient when --with-ink3d is passed."
+      },
+      "kollema_and_ink3d": {
+        "z_range": [
+          15232,
+          16000
+        ],
+        "n_surface_verts": 1269096,
+        "kollema_v1p2": {
+          "n_pairs": 50000,
+          "both_on_surface_pct": 0.55,
+          "same_sheet_correct_pct": 89.42,
+          "touching_separated_pct": 88.3,
+          "wrongly_merged_pct": 11.7
+        },
+        "ink3d_recall": {
+          "box_l2_zyx": [
+            15520,
+            15712,
+            3575,
+            4599,
+            3575,
+            4599
+          ],
+          "n_ink": 80000,
+          "r4_pct": 3.09,
+          "r6_pct": 9.9,
+          "r10_pct": 38.16,
+          "chance_r4_pct": 2.17,
+          "chance_r6_pct": 7.39,
+          "chance_r10_pct": 31.39,
+          "ci_r4": {
+            "mean": 0.0309,
+            "ci_lo": 0.026465,
+            "ci_hi": 0.035255,
+            "n_groups": 4,
+            "n_items": 80000
+          }
+        }
+      }
+    }
+  }
+}

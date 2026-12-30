@@ -1,0 +1,43 @@
+
+=== INK LEGIBILITY: PO_20230702185753 (Ρ Ο) l0=[5632:8192, 10752:13312] @ 4.8 um (level 1) ===
+  Grid=(128, 128) step=10.01 l1-vox (48.0 um) sup_px=16381 stroke_px=3838
+  Loaded sparse-ribbon CT zyx=(1664, 1536, 768) org=[9088, 9600, 33536] in 0.7s
+  clean_reference               : PR=0.648 ROC=0.784 F0.5=0.725 Dice=0.606 IoU=0.435 stroke_deliv=1.000 ink_on_str= 80.0 jumps=   0 sde95=4.01 deliv=1.000
+  raw_drifted                   : PR=0.524 ROC=0.672 F0.5=0.607 Dice=0.452 IoU=0.292 stroke_deliv=1.000 ink_on_str= 49.0 jumps=   0 sde95=4.02 deliv=1.000
+  villa_scaled_on_drifted       : PR=0.490 ROC=0.697 F0.5=0.572 Dice=0.448 IoU=0.288 stroke_deliv=0.943 ink_on_str= 64.4 jumps= 239 sde95=4.52 deliv=0.926
+  recto_snap_on_drifted         : PR=0.696 ROC=0.840 F0.5=0.735 Dice=0.659 IoU=0.491 stroke_deliv=1.000 ink_on_str=110.7 jumps=   0 sde95=4.36 deliv=1.000
+  raw_sheet_switched            : PR=0.634 ROC=0.770 F0.5=0.712 Dice=0.591 IoU=0.419 stroke_deliv=1.000 ink_on_str= 77.4 jumps=   0 sde95=4.01 deliv=1.000
+  villa_scaled_on_switched      : PR=0.609 ROC=0.765 F0.5=0.675 Dice=0.565 IoU=0.394 stroke_deliv=0.941 ink_on_str= 86.2 jumps=  72 sde95=4.31 deliv=0.933
+  recto_snap_repair_on_switched : PR=0.684 ROC=0.838 F0.5=0.714 Dice=0.635 IoU=0.466 stroke_deliv=1.000 ink_on_str=106.7 jumps=   0 sde95=4.27 deliv=1.000
+
+=== INK LEGIBILITY: TH_20231016151002 (Θ Η) l0=[9728:12288, 20992:23552] @ 4.8 um (level 1) ===
+  Grid=(128, 128) step=9.90 l1-vox (47.5 um) sup_px=15673 stroke_px=3978
+  Loaded sparse-ribbon CT zyx=(1536, 1024, 1408) org=[8320, 9728, 31488] in 0.7s
+  clean_reference               : PR=0.556 ROC=0.717 F0.5=0.623 Dice=0.489 IoU=0.324 stroke_deliv=1.000 ink_on_str= 51.7 jumps=   0 sde95=4.01 deliv=1.000
+  raw_drifted                   : PR=0.512 ROC=0.676 F0.5=0.581 Dice=0.439 IoU=0.281 stroke_deliv=1.000 ink_on_str= 45.4 jumps=   0 sde95=4.04 deliv=1.000
+  villa_scaled_on_drifted       : PR=0.406 ROC=0.636 F0.5=0.447 Dice=0.385 IoU=0.238 stroke_deliv=0.871 ink_on_str= 59.9 jumps=  64 sde95=4.39 deliv=0.892
+  recto_snap_on_drifted         : PR=0.610 ROC=0.793 F0.5=0.610 Dice=0.571 IoU=0.399 stroke_deliv=1.000 ink_on_str=104.6 jumps=   0 sde95=4.39 deliv=1.000
+  raw_sheet_switched            : PR=0.512 ROC=0.700 F0.5=0.576 Dice=0.455 IoU=0.295 stroke_deliv=1.000 ink_on_str= 47.4 jumps=   0 sde95=4.02 deliv=1.000
+  villa_scaled_on_switched      : PR=0.484 ROC=0.667 F0.5=0.517 Dice=0.408 IoU=0.256 stroke_deliv=0.909 ink_on_str= 56.6 jumps=  17 sde95=4.33 deliv=0.926
+  recto_snap_repair_on_switched : PR=0.618 ROC=0.799 F0.5=0.630 Dice=0.583 IoU=0.411 stroke_deliv=1.000 ink_on_str=105.5 jumps=   0 sde95=4.34 deliv=1.000
+
+=== INK LEGIBILITY: AT_20231031143852 (Α Τ) l0=[27136:29696, 27136:29696] @ 4.8 um (level 1) ===
+  Grid=(128, 128) step=9.96 l1-vox (47.8 um) sup_px=16157 stroke_px=4499
+  Loaded sparse-ribbon CT zyx=(1536, 768, 1408) org=[8192, 5760, 16384] in 0.7s
+  clean_reference               : PR=0.652 ROC=0.713 F0.5=0.743 Dice=0.589 IoU=0.418 stroke_deliv=1.000 ink_on_str= 69.8 jumps=   0 sde95=4.01 deliv=1.000
+  raw_drifted                   : PR=0.475 ROC=0.573 F0.5=0.559 Dice=0.362 IoU=0.221 stroke_deliv=1.000 ink_on_str= 29.5 jumps=   0 sde95=4.02 deliv=1.000
+  villa_scaled_on_drifted       : PR=0.628 ROC=0.718 F0.5=0.692 Dice=0.577 IoU=0.406 stroke_deliv=0.975 ink_on_str= 84.3 jumps= 132 sde95=4.31 deliv=0.976
+  recto_snap_on_drifted         : PR=0.694 ROC=0.778 F0.5=0.732 Dice=0.640 IoU=0.471 stroke_deliv=1.000 ink_on_str=102.4 jumps=   0 sde95=4.23 deliv=1.000
+  raw_sheet_switched            : PR=0.600 ROC=0.655 F0.5=0.704 Dice=0.527 IoU=0.358 stroke_deliv=1.000 ink_on_str= 56.7 jumps=   0 sde95=4.01 deliv=1.000
+  villa_scaled_on_switched      : PR=0.698 ROC=0.760 F0.5=0.743 Dice=0.630 IoU=0.460 stroke_deliv=0.974 ink_on_str= 96.1 jumps=   0 sde95=4.17 deliv=0.977
+  recto_snap_repair_on_switched : PR=0.723 ROC=0.790 F0.5=0.757 Dice=0.660 IoU=0.493 stroke_deliv=1.000 ink_on_str=104.2 jumps=   0 sde95=4.12 deliv=1.000
+
+=== AGGREGATE INK LEGIBILITY (3 REGIONS, 6 GREEK LETTERS: Ρ Ο, Θ Η, Α Τ) ===
+  clean_reference               : PR=0.618 ROC=0.738 F0.5=0.697 Dice=0.561 IoU=0.392 str_deliv=1.000 ink_on_str= 67.2 jumps=    0 sde95=4.01 deliv=1.000
+  raw_drifted                   : PR=0.504 ROC=0.640 F0.5=0.582 Dice=0.417 IoU=0.264 str_deliv=1.000 ink_on_str= 41.3 jumps=    0 sde95=4.02 deliv=1.000
+  villa_scaled_on_drifted       : PR=0.508 ROC=0.684 F0.5=0.570 Dice=0.470 IoU=0.311 str_deliv=0.930 ink_on_str= 69.5 jumps=  435 sde95=4.41 deliv=0.931
+  recto_snap_on_drifted         : PR=0.667 ROC=0.804 F0.5=0.692 Dice=0.623 IoU=0.454 str_deliv=1.000 ink_on_str=105.9 jumps=    0 sde95=4.33 deliv=1.000
+  raw_sheet_switched            : PR=0.582 ROC=0.709 F0.5=0.664 Dice=0.524 IoU=0.357 str_deliv=1.000 ink_on_str= 60.5 jumps=    0 sde95=4.01 deliv=1.000
+  villa_scaled_on_switched      : PR=0.597 ROC=0.731 F0.5=0.645 Dice=0.534 IoU=0.370 str_deliv=0.941 ink_on_str= 79.6 jumps=   89 sde95=4.27 deliv=0.945
+  recto_snap_repair_on_switched : PR=0.675 ROC=0.809 F0.5=0.700 Dice=0.626 IoU=0.456 str_deliv=1.000 ink_on_str=105.4 jumps=    0 sde95=4.24 deliv=1.000
+  Saved ink_legibility_arrays.npz (0.42 MB)

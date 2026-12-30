@@ -1,0 +1,35 @@
+=== LOADING PHerc0139 ADJACENT WINDINGS w025..w030 ===
+  w025: shape=(1416, 1324, 3) valid=1552672
+  w026: shape=(1448, 1424, 3) valid=1770176
+  w027: shape=(1424, 1420, 3) valid=1704768
+  w028: shape=(1412, 1432, 3) valid=1711264
+  w029: shape=(1404, 1444, 3) valid=1713552
+  w030: shape=(1388, 1452, 3) valid=1718640
+
+=== PART A: 12 IND2-STYLE ADJACENT-WINDING WINDOWS ===
+  [ind01_w25_w26] sep=41.7v | VILLA_FULL R= 96.3% W= 0.1% ND= 3.6% e>8=2.81% flip=0.00% | RECTO R= 96.8% W= 0.0% ND= 0.0% e>8=0.00% flip=0.00% | inv_refused=True(exit=2)
+  [ind02_w25_w26] sep=40.1v | VILLA_FULL R= 78.4% W=15.0% ND= 6.6% e>8=10.16% flip=0.00% | RECTO R= 75.2% W= 3.4% ND= 0.0% e>8=0.00% flip=0.00% | inv_refused=True(exit=2)
+  [ind03_w25_w26] sep=41.9v | VILLA_FULL R= 98.2% W= 0.5% ND= 1.3% e>8=6.23% flip=0.00% | RECTO R= 92.9% W= 0.5% ND= 0.0% e>8=0.00% flip=0.00% | inv_refused=True(exit=2)
+  [ind04_w26_w27] sep=38.6v | VILLA_FULL R= 95.8% W= 2.9% ND= 1.3% e>8=12.83% flip=0.00% | RECTO R= 98.8% W= 0.0% ND= 0.0% e>8=0.00% flip=0.00% | inv_refused=True(exit=2)
+  [ind05_w26_w27] sep=43.1v | VILLA_FULL R= 91.9% W= 6.8% ND= 1.3% e>8=8.22% flip=0.00% | RECTO R= 78.6% W=15.8% ND= 0.0% e>8=0.00% flip=0.00% | inv_refused=True(exit=2)
+  [ind06_w26_w27] sep=43.5v | VILLA_FULL R= 57.5% W=28.4% ND=14.1% e>8=10.03% flip=0.00% | RECTO R= 55.4% W=35.6% ND= 0.0% e>8=0.00% flip=0.00% | inv_refused=True(exit=2)
+  [ind07_w27_w28] sep=42.3v | VILLA_FULL R= 94.2% W= 1.3% ND= 4.5% e>8=7.88% flip=0.00% | RECTO R= 96.8% W= 0.3% ND= 0.0% e>8=0.00% flip=0.00% | inv_refused=True(exit=2)
+  [ind08_w27_w28] sep=43.1v | VILLA_FULL R= 94.4% W= 1.6% ND= 4.0% e>8=9.70% flip=0.00% | RECTO R= 91.6% W= 3.5% ND= 0.0% e>8=0.00% flip=0.00% | inv_refused=True(exit=2)
+  [ind09_w27_w28] sep=43.5v | VILLA_FULL R= 97.5% W= 0.2% ND= 2.3% e>8=9.66% flip=0.00% | RECTO R= 97.4% W= 0.0% ND= 0.0% e>8=0.00% flip=0.00% | inv_refused=True(exit=2)
+  [ind10_w28_w29] sep=44.4v | VILLA_FULL R= 96.6% W= 0.1% ND= 3.4% e>8=12.92% flip=0.00% | RECTO R= 94.1% W= 0.4% ND= 0.0% e>8=0.00% flip=0.00% | inv_refused=True(exit=2)
+  [ind11_w28_w29] sep=41.3v | VILLA_FULL R= 90.2% W= 4.0% ND= 5.8% e>8=12.91% flip=0.00% | RECTO R= 97.6% W= 0.0% ND= 0.0% e>8=0.00% flip=0.00% | inv_refused=True(exit=2)
+  [ind12_w28_w29] sep=41.1v | VILLA_FULL R= 97.6% W= 0.0% ND= 2.4% e>8=9.47% flip=0.00% | RECTO R= 96.0% W= 1.0% ND= 0.0% e>8=0.00% flip=0.00% | inv_refused=True(exit=2)
+
+=== PART B: 4-LAYER CONSECUTIVE REAL WINDING STACK (w027..w030) ===
+  Stack CT crop zyx=(768, 640, 512) origin_xyz=[16768, 13696, 15744] layer_hw=(96, 96) total_verts=36864
+  raw_published_stack       : cross=    0 ( 0.00%) min_sep= 17.99v ( 43.2um) jumps=    0 deliv=1.0000 sde95=4.13 CT=83.7 t=0.00s
+  independent_villa_scaled  : cross= 2982 (11.13%) min_sep=-26.67v (-64.0um) jumps= 7959 deliv=0.9835 sde95=10.77 CT=140.1 t=0.35s
+  independent_recto_snap    : cross= 1120 ( 4.05%) min_sep=  -1.9v ( -4.6um) jumps=    0 deliv=1.0000 sde95=4.65 CT=134.2 t=0.43s
+  joint_recto_snap          : cross=    0 ( 0.00%) min_sep=  10.0v ( 24.0um) jumps=    0 deliv=1.0000 sde95=4.57 CT=123.3 t=0.44s
+
+=== IND2 AGGREGATE SCORECARD (12 WINDOWS) ===
+  raw_offset_fit    : Right=52.59% Wrong= 2.11% Dark=45.30% NotDeliv= 0.00% Wrong|Del= 2.11% e>8= 0.00% Fold= 0.00% Flip=0.000% SDE95= 4.00
+  villa_default     : Right=39.87% Wrong= 0.78% Dark=0.00% NotDeliv=59.35% Wrong|Del= 1.91% e>8= 9.32% Fold= 0.00% Flip=0.000% SDE95=11.11
+  villa_full        : Right=90.71% Wrong= 5.08% Dark=0.00% NotDeliv= 4.21% Wrong|Del= 5.31% e>8= 9.38% Fold= 0.00% Flip=0.000% SDE95=11.06
+  recto_snap_guided : Right=89.26% Wrong= 5.03% Dark=5.71% NotDeliv= 0.00% Wrong|Del= 5.03% e>8= 0.00% Fold= 0.00% Flip=0.000% SDE95= 4.63
+  Inverted-offset negative control: refused_cleanly=12/12

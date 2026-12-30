@@ -1,0 +1,61 @@
+{
+  "bbox": [
+    [
+      2815.92724609375,
+      2717.31640625,
+      11886.970703125
+    ],
+    [
+      3667.546875,
+      2898.698486328125,
+      12688.7646484375
+    ]
+  ],
+  "format": "tifxyz",
+  "scale": [
+    0.5,
+    0.5
+  ],
+  "type": "seg",
+  "uuid": "output_tifxyz",
+  "name": "PHerc1447_w062_large",
+  "recto_snap": {
+    "paper_threshold": 89.0,
+    "step_vox": 1.9932566341011024,
+    "dt_vox": 0.5,
+    "reach_vox": 16.5,
+    "nom_lipschitz_vox": 1.8935938023960472,
+    "max_edge_ceiling_vox": 3.9809618045439255,
+    "delivered": 152881,
+    "eligible": 152881,
+    "n_tiles": 9,
+    "tile_grid_hw": [
+      3,
+      3
+    ],
+    "tile_size": 128,
+    "halo_rows": 24,
+    "halo_cols": 24,
+    "peak_tile_crop_mb": 31.59684,
+    "seam_long_edges": 0,
+    "verified_z_range": [
+      11865,
+      12709
+    ],
+    "verified_z_range_level0": [
+      11865,
+      12709
+    ],
+    "level": 0,
+    "native_core_used": true,
+    "surf_pred_used": false,
+    "seam_proj_iters": 1,
+    "proj_iters": 1,
+    "max_lipschitz_violation_vox": 4.686202622905533e-05
+  },
+  "shape_hw": [
+    391,
+    391
+  ],
+  "valid_count": 152881
+}

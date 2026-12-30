@@ -1,0 +1,6 @@
+  raw_fit            ( 0.00s): deliv=1.0000 paper_cov=0.2356 CT= 59.2 e>8=   0 (0.0000) emax= 3.97 sde95= 4.00 flip=0 coh=0.439
+  villa_default      ( 0.69s): deliv=0.9873 paper_cov=0.9873 CT=141.8 e>8=1767 (0.0714) emax=24.32 sde95= 9.15 flip=0 coh=0.486
+  villa_full         ( 0.80s): deliv=0.9873 paper_cov=0.9873 CT=141.8 e>8=1767 (0.0714) emax=24.32 sde95= 9.15 flip=0 coh=0.486
+  recto_snap_guided  ( 0.73s): deliv=1.0000 paper_cov=0.9862 CT=138.6 e>8=   0 (0.0000) emax= 5.76 sde95= 4.54 flip=0 coh=0.511
+  villa_compat (+1): exit=0 accepted=True long_edges=0 sde95=4.544274690730098 | (-1 neg ctrl): exit=2 delivered=0
+  ROI min separation: 51.38 vox (123.3 um); median diff vs villa: 0.35 vox; roundtrip_exact=True

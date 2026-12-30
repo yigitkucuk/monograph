@@ -1,0 +1,461 @@
+{
+  "benchmark": "dec23_vctomo_pag1000_vcd3d_transfer",
+  "n_scrolls": 3,
+  "n_windows": 12,
+  "pherc0139_measured_affine_new_to_orig": {
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.99733,
+        3.096
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "fit_max_abs_resid_vox": 0.33,
+    "note": "Measured via 5-pt 3D FFT at z_orig in [3000, 18000]; not yet listed in villa issue #3139."
+  },
+  "fail_closed_guards": {
+    "reserved_z_crop_blocked": true,
+    "unregistered_alt_volume_blocked": true
+  },
+  "reserved_audits": {
+    "PHerc0211": {
+      "orig": {
+        "allowed": true,
+        "eligible_scroll": true,
+        "scroll": "PHerc0211",
+        "volume": "20250821151803",
+        "z0": 7825,
+        "z1": 8278,
+        "reserved_range": [
+          12944,
+          19416
+        ],
+        "orig_volume_id": "20250821151803",
+        "orig_z_shape": 19416,
+        "orig_reserved_start": 12944,
+        "purpose": "dec23_bench_orig",
+        "overlaps_reserved": false
+      },
+      "dec23": {
+        "allowed": true,
+        "eligible_scroll": true,
+        "scroll": "PHerc0211",
+        "volume": "20261223201402",
+        "z0": 7777,
+        "z1": 8326,
+        "reserved_range": [
+          12962,
+          19982
+        ],
+        "orig_volume_id": "20250821151803",
+        "orig_z_shape": 19416,
+        "orig_reserved_start": 12944,
+        "purpose": "dec23_bench_dec23",
+        "overlaps_reserved": false
+      }
+    },
+    "PHerc1447": {
+      "orig": {
+        "allowed": true,
+        "eligible_scroll": true,
+        "scroll": "PHerc1447",
+        "volume": "20250521151220",
+        "z0": 12751,
+        "z1": 13203,
+        "reserved_range": [
+          16198,
+          24297
+        ],
+        "orig_volume_id": "20250521151220",
+        "orig_z_shape": 24297,
+        "orig_reserved_start": 16198,
+        "purpose": "dec23_bench_orig",
+        "overlaps_reserved": false
+      },
+      "dec23": {
+        "allowed": true,
+        "eligible_scroll": true,
+        "scroll": "PHerc1447",
+        "volume": "20261223155235",
+        "z0": 12703,
+        "z1": 13251,
+        "reserved_range": [
+          16159,
+          24298
+        ],
+        "orig_volume_id": "20250521151220",
+        "orig_z_shape": 24297,
+        "orig_reserved_start": 16198,
+        "purpose": "dec23_bench_dec23",
+        "overlaps_reserved": false
+      }
+    },
+    "PHerc0139": {
+      "eligible_scroll": false,
+      "orig_z": [
+        3981,
+        4466
+      ],
+      "dec23_z": [
+        3933,
+        4514
+      ]
+    }
+  },
+  "aggregate": {
+    "unaligned_direct": {
+      "n_windows": 12,
+      "n_scrolls": 3,
+      "delivery_rate_mean": 1.0,
+      "ct_mean_mean": 85.94061088562012,
+      "full_domain_paper_coverage_mean": 0.5604296154634246,
+      "corr_vs_orig_snapped_mean": 0.05274714342049611,
+      "long_edges_total": 0,
+      "long_edge_rate_mean": 0.0,
+      "sde_auto_p95_mean": 4.001785116597116,
+      "fiber_sobel_mean": 18.3071770123713,
+      "whole_patch_sobel_mean": 16.781955554050274,
+      "paper_only_sobel_mean": 18.3071770123713,
+      "paper_interior_sobel_mean": 13.600698413556103,
+      "paper_interior_fraction": 0.30087917519949153,
+      "fiber_coherence_mean": 0.4882863717470575,
+      "runtime_s_mean": 0.0
+    },
+    "affine_only": {
+      "n_windows": 12,
+      "n_scrolls": 3,
+      "delivery_rate_mean": 1.0,
+      "ct_mean_mean": 88.45062446594238,
+      "full_domain_paper_coverage_mean": 0.5874997154110603,
+      "corr_vs_orig_snapped_mean": 0.25892085482337995,
+      "long_edges_total": 0,
+      "long_edge_rate_mean": 0.0,
+      "sde_auto_p95_mean": 4.001763829809099,
+      "fiber_sobel_mean": 18.36409554179127,
+      "whole_patch_sobel_mean": 17.333838827099314,
+      "paper_only_sobel_mean": 18.36409554179127,
+      "paper_interior_sobel_mean": 13.792324148648186,
+      "paper_interior_fraction": 0.3186568745145117,
+      "fiber_coherence_mean": 0.47442384480353894,
+      "runtime_s_mean": 0.0
+    },
+    "affine_villa_scaled": {
+      "n_windows": 12,
+      "n_scrolls": 3,
+      "delivery_rate_mean": 0.8709730665027434,
+      "ct_mean_mean": 137.34780502319336,
+      "full_domain_paper_coverage_mean": 0.8706201762174715,
+      "corr_vs_orig_snapped_mean": 0.5272954327136644,
+      "long_edges_total": 8846,
+      "long_edge_rate_mean": 0.03371683884633054,
+      "sde_auto_p95_mean": 6.69677737493254,
+      "fiber_sobel_mean": 11.715858997274081,
+      "whole_patch_sobel_mean": 11.71583006375693,
+      "paper_only_sobel_mean": 11.715858997274081,
+      "paper_interior_sobel_mean": 11.432985495060946,
+      "paper_interior_fraction": 0.5682973817139553,
+      "fiber_coherence_mean": 0.3843570430374698,
+      "runtime_s_mean": 0.1635163437507193
+    },
+    "affine_recto_snap": {
+      "n_windows": 12,
+      "n_scrolls": 3,
+      "delivery_rate_mean": 1.0,
+      "ct_mean_mean": 132.81925201416016,
+      "full_domain_paper_coverage_mean": 0.9602770757917264,
+      "corr_vs_orig_snapped_mean": 0.7144094948381604,
+      "long_edges_total": 0,
+      "long_edge_rate_mean": 0.0,
+      "sde_auto_p95_mean": 4.582780495488497,
+      "fiber_sobel_mean": 14.827412227882519,
+      "whole_patch_sobel_mean": 15.157471352506102,
+      "paper_only_sobel_mean": 14.827412227882519,
+      "paper_interior_sobel_mean": 13.405159398041752,
+      "paper_interior_fraction": 0.8454911376315231,
+      "fiber_coherence_mean": 0.4334249515475224,
+      "runtime_s_mean": 0.10334039225017477
+    },
+    "orig_recto_snap": {
+      "n_windows": 12,
+      "n_scrolls": 3,
+      "delivery_rate_mean": 1.0,
+      "ct_mean_mean": 134.53220431009927,
+      "full_domain_paper_coverage_mean": 0.9614495822234365,
+      "corr_vs_orig_snapped_mean": 1.0,
+      "long_edges_total": 0,
+      "long_edge_rate_mean": 0.0,
+      "sde_auto_p95_mean": 4.58199162965278,
+      "fiber_sobel_mean": 12.481277289259594,
+      "whole_patch_sobel_mean": 12.802504584730793,
+      "paper_only_sobel_mean": 12.481277289259594,
+      "paper_interior_sobel_mean": 11.258297533877489,
+      "paper_interior_fraction": 0.855465715698044,
+      "fiber_coherence_mean": 0.4644941809983591,
+      "runtime_s_mean": 0.10306827116680022
+    }
+  },
+  "per_scroll": {
+    "PHerc0211": {
+      "voxel_um": 9.362,
+      "orig_vol_id": "20250821151803",
+      "dec23_vol_id": "20261223201402",
+      "windows": 4,
+      "unaligned_direct": {
+        "delivery_rate_mean": 1.0,
+        "ct_mean_mean": 101.19120979309082,
+        "full_domain_paper_coverage_mean": 0.6999180383853562,
+        "corr_vs_orig_snapped_mean": 0.07319493364375473,
+        "long_edges_total": 0,
+        "long_edge_rate_mean": 0.0,
+        "sde_auto_p95_mean": 4.00146717836688,
+        "fiber_sobel_mean": 14.16531459341744,
+        "whole_patch_sobel_mean": 15.215718918879412,
+        "paper_only_sobel_mean": 14.16531459341744,
+        "paper_interior_sobel_mean": 10.535953552305397,
+        "paper_interior_fraction": 0.3627392133323918,
+        "fiber_coherence_mean": 0.47586476095240376
+      },
+      "affine_only": {
+        "delivery_rate_mean": 1.0,
+        "ct_mean_mean": 101.82578086853027,
+        "full_domain_paper_coverage_mean": 0.7121781299091592,
+        "corr_vs_orig_snapped_mean": 0.36930620769637446,
+        "long_edges_total": 0,
+        "long_edge_rate_mean": 0.0,
+        "sde_auto_p95_mean": 4.001465362988822,
+        "fiber_sobel_mean": 13.817763614483223,
+        "whole_patch_sobel_mean": 14.890437270461101,
+        "paper_only_sobel_mean": 13.817763614483223,
+        "paper_interior_sobel_mean": 10.44009780664602,
+        "paper_interior_fraction": 0.37599745780665206,
+        "fiber_coherence_mean": 0.47446517806374167
+      },
+      "affine_villa_scaled": {
+        "delivery_rate_mean": 0.8080902943787992,
+        "ct_mean_mean": 132.04272842407227,
+        "full_domain_paper_coverage_mean": 0.8079024656785738,
+        "corr_vs_orig_snapped_mean": 0.4498712097418428,
+        "long_edges_total": 4259,
+        "long_edge_rate_mean": 0.053876361560049234,
+        "sde_auto_p95_mean": 7.7683258401117685,
+        "fiber_sobel_mean": 8.945050912764584,
+        "whole_patch_sobel_mean": 8.944382143288813,
+        "paper_only_sobel_mean": 8.945050912764584,
+        "paper_interior_sobel_mean": 8.709062786627557,
+        "paper_interior_fraction": 0.4241250665127678,
+        "fiber_coherence_mean": 0.35594059523887533
+      },
+      "affine_recto_snap": {
+        "delivery_rate_mean": 1.0,
+        "ct_mean_mean": 126.231201171875,
+        "full_domain_paper_coverage_mean": 0.9590191926780958,
+        "corr_vs_orig_snapped_mean": 0.7207951280924068,
+        "long_edges_total": 0,
+        "long_edge_rate_mean": 0.0,
+        "sde_auto_p95_mean": 4.602617994028661,
+        "fiber_sobel_mean": 11.526272689990071,
+        "whole_patch_sobel_mean": 11.742276659798506,
+        "paper_only_sobel_mean": 11.526272689990071,
+        "paper_interior_sobel_mean": 10.377027708086333,
+        "paper_interior_fraction": 0.8251535908481039,
+        "fiber_coherence_mean": 0.40399488476530776
+      },
+      "orig_recto_snap": {
+        "delivery_rate_mean": 1.0,
+        "ct_mean_mean": 135.50385665893555,
+        "full_domain_paper_coverage_mean": 0.9629977460555973,
+        "corr_vs_orig_snapped_mean": 1.0,
+        "long_edges_total": 0,
+        "long_edge_rate_mean": 0.0,
+        "sde_auto_p95_mean": 4.609001597353437,
+        "fiber_sobel_mean": 9.986027571769997,
+        "whole_patch_sobel_mean": 10.195471793858692,
+        "paper_only_sobel_mean": 9.986027571769997,
+        "paper_interior_sobel_mean": 9.02828513343228,
+        "paper_interior_fraction": 0.8467798884259586,
+        "fiber_coherence_mean": 0.4462185868017558
+      }
+    },
+    "PHerc1447": {
+      "voxel_um": 8.64,
+      "orig_vol_id": "20250521151220",
+      "dec23_vol_id": "20261223155235",
+      "windows": 4,
+      "unaligned_direct": {
+        "delivery_rate_mean": 1.0,
+        "ct_mean_mean": 79.90999412536621,
+        "full_domain_paper_coverage_mean": 0.4960385219588826,
+        "corr_vs_orig_snapped_mean": 0.026374751873970616,
+        "long_edges_total": 0,
+        "long_edge_rate_mean": 0.0,
+        "sde_auto_p95_mean": 4.0023419519417756,
+        "fiber_sobel_mean": 16.481796013977824,
+        "whole_patch_sobel_mean": 13.772240561277783,
+        "paper_only_sobel_mean": 16.481796013977824,
+        "paper_interior_sobel_mean": 12.789406682057557,
+        "paper_interior_fraction": 0.32946119624320314,
+        "fiber_coherence_mean": 0.5125103517395861
+      },
+      "affine_only": {
+        "delivery_rate_mean": 1.0,
+        "ct_mean_mean": 83.55785179138184,
+        "full_domain_paper_coverage_mean": 0.5289085444983266,
+        "corr_vs_orig_snapped_mean": 0.207424321154596,
+        "long_edges_total": 0,
+        "long_edge_rate_mean": 0.0,
+        "sde_auto_p95_mean": 4.002289074490436,
+        "fiber_sobel_mean": 17.489985534311185,
+        "whole_patch_sobel_mean": 15.308520756098051,
+        "paper_only_sobel_mean": 17.489985534311185,
+        "paper_interior_sobel_mean": 13.820282857441557,
+        "paper_interior_fraction": 0.3433902972953887,
+        "fiber_coherence_mean": 0.47739328661358993
+      },
+      "affine_villa_scaled": {
+        "delivery_rate_mean": 0.9060002732053821,
+        "ct_mean_mean": 138.76691055297852,
+        "full_domain_paper_coverage_mean": 0.9059490471962297,
+        "corr_vs_orig_snapped_mean": 0.5953582623078015,
+        "long_edges_total": 1930,
+        "long_edge_rate_mean": 0.019799051798644246,
+        "sde_auto_p95_mean": 5.92133838668925,
+        "fiber_sobel_mean": 11.805892042904409,
+        "whole_patch_sobel_mean": 11.805911758086749,
+        "paper_only_sobel_mean": 11.805892042904409,
+        "paper_interior_sobel_mean": 11.501050523328914,
+        "paper_interior_fraction": 0.6554683292809586,
+        "fiber_coherence_mean": 0.3997310992084897
+      },
+      "affine_recto_snap": {
+        "delivery_rate_mean": 1.0,
+        "ct_mean_mean": 134.94223403930664,
+        "full_domain_paper_coverage_mean": 0.9715866402568131,
+        "corr_vs_orig_snapped_mean": 0.7074910298647115,
+        "long_edges_total": 0,
+        "long_edge_rate_mean": 0.0,
+        "sde_auto_p95_mean": 4.559801046086384,
+        "fiber_sobel_mean": 14.11168900435685,
+        "whole_patch_sobel_mean": 14.407371559936852,
+        "paper_only_sobel_mean": 14.11168900435685,
+        "paper_interior_sobel_mean": 13.125751827782066,
+        "paper_interior_fraction": 0.8902090247863852,
+        "fiber_coherence_mean": 0.4360364027223814
+      },
+      "orig_recto_snap": {
+        "delivery_rate_mean": 1.0,
+        "ct_mean_mean": 132.45357131958008,
+        "full_domain_paper_coverage_mean": 0.9744211460965782,
+        "corr_vs_orig_snapped_mean": 1.0,
+        "long_edges_total": 0,
+        "long_edge_rate_mean": 0.0,
+        "sde_auto_p95_mean": 4.543914650757032,
+        "fiber_sobel_mean": 11.650048903832214,
+        "whole_patch_sobel_mean": 11.889951263948422,
+        "paper_only_sobel_mean": 11.650048903832214,
+        "paper_interior_sobel_mean": 10.880812166619206,
+        "paper_interior_fraction": 0.8979238754325259,
+        "fiber_coherence_mean": 0.4583439763302183
+      }
+    },
+    "PHerc0139": {
+      "voxel_um": 9.362,
+      "orig_vol_id": "20250728140407",
+      "dec23_vol_id": "20261223220525",
+      "windows": 4,
+      "unaligned_direct": {
+        "delivery_rate_mean": 1.0,
+        "ct_mean_mean": 76.72062873840332,
+        "full_domain_paper_coverage_mean": 0.48533228604603507,
+        "corr_vs_orig_snapped_mean": 0.05867174474376301,
+        "long_edges_total": 0,
+        "long_edge_rate_mean": 0.0,
+        "sde_auto_p95_mean": 4.001546219482691,
+        "fiber_sobel_mean": 24.274420429718635,
+        "whole_patch_sobel_mean": 21.35790718199363,
+        "paper_only_sobel_mean": 24.274420429718635,
+        "paper_interior_sobel_mean": 17.47673500630535,
+        "paper_interior_fraction": 0.21043711602287973,
+        "fiber_coherence_mean": 0.47648400254918255
+      },
+      "affine_only": {
+        "delivery_rate_mean": 1.0,
+        "ct_mean_mean": 79.96824073791504,
+        "full_domain_paper_coverage_mean": 0.521412471825695,
+        "corr_vs_orig_snapped_mean": 0.2000320356191694,
+        "long_edges_total": 0,
+        "long_edge_rate_mean": 0.0,
+        "sde_auto_p95_mean": 4.0015370519480395,
+        "fiber_sobel_mean": 23.784537476579402,
+        "whole_patch_sobel_mean": 21.802558454738787,
+        "paper_only_sobel_mean": 23.784537476579402,
+        "paper_interior_sobel_mean": 17.116591781856982,
+        "paper_interior_fraction": 0.23658286844149426,
+        "fiber_coherence_mean": 0.4714130697332853
+      },
+      "affine_villa_scaled": {
+        "delivery_rate_mean": 0.8988286319240489,
+        "ct_mean_mean": 141.2337760925293,
+        "full_domain_paper_coverage_mean": 0.8980090157776108,
+        "corr_vs_orig_snapped_mean": 0.5366568260913485,
+        "long_edges_total": 2657,
+        "long_edge_rate_mean": 0.027475103180298138,
+        "sde_auto_p95_mean": 6.400667897996604,
+        "fiber_sobel_mean": 14.396634036153252,
+        "whole_patch_sobel_mean": 14.397196289895223,
+        "paper_only_sobel_mean": 14.396634036153252,
+        "paper_interior_sobel_mean": 14.088843175226366,
+        "paper_interior_fraction": 0.6252987493481394,
+        "fiber_coherence_mean": 0.39739943466504424
+      },
+      "affine_recto_snap": {
+        "delivery_rate_mean": 1.0,
+        "ct_mean_mean": 137.28432083129883,
+        "full_domain_paper_coverage_mean": 0.9502253944402704,
+        "corr_vs_orig_snapped_mean": 0.7149423265573631,
+        "long_edges_total": 0,
+        "long_edge_rate_mean": 0.0,
+        "sde_auto_p95_mean": 4.585922446350447,
+        "fiber_sobel_mean": 18.844274989300636,
+        "whole_patch_sobel_mean": 19.32276583778295,
+        "paper_only_sobel_mean": 18.844274989300636,
+        "paper_interior_sobel_mean": 16.71269865825686,
+        "paper_interior_fraction": 0.8211107972600804,
+        "fiber_coherence_mean": 0.4602435671548781
+      },
+      "orig_recto_snap": {
+        "delivery_rate_mean": 1.0,
+        "ct_mean_mean": 135.63918495178223,
+        "full_domain_paper_coverage_mean": 0.9469298545181339,
+        "corr_vs_orig_snapped_mean": 1.0,
+        "long_edges_total": 0,
+        "long_edge_rate_mean": 0.0,
+        "sde_auto_p95_mean": 4.593058640847869,
+        "fiber_sobel_mean": 15.807755392176567,
+        "whole_patch_sobel_mean": 16.32209069638526,
+        "paper_only_sobel_mean": 15.807755392176567,
+        "paper_interior_sobel_mean": 13.865795301580977,
+        "paper_interior_fraction": 0.8216933832356472,
+        "fiber_coherence_mean": 0.4889199798631032
+      }
+    }
+  }
+}
