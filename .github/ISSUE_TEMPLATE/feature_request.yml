@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose an improvement (e.g., seam uncoarsening, villa/fit_spiral interop, new CLI export)
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or bottleneck
+      description: Describe the geometry, scalability, or interoperability problem this solves.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Outline how it should integrate with recto_snap while keeping geometry_only=True fail-closed.
+    validations:
+      required: true

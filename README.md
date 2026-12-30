@@ -33,9 +33,9 @@
 **The first mathematically proved scroll unwrapper** — beating human experts **6-for-6** on reading 2,000-year-old buried Greek papyrus (**`+41.0%` more ink from `1` seed click**, `0` ink access, `0` geometric defects), automatically unrolling **all `46/46` public Herculaneum scrolls (`10.44 m²` merged v6.2; `11.00 m²` v6.0 baseline)** with **zero clicks and `0` surface folds** on **CPU-only compute (~`$0.40/hr` Spot)**, delivering major Single-Global-3D-K12 jumps over v6.1 (`PHerc0139 +61.34 pp r|c`, `PHercParis4 +30.52 pp rows / +23.17 pp ink3d r4`), and cleaning **both** `SpiraFolia` and `sheetwalk` meshes by **`-90.2%` mean halo ghosts (`32/32` turns, `p = 4.66×10⁻¹⁰`)** — using **zero neural training and zero ink signal**.
 
 <div align="center">
-  <img src="figures/fig21_unrolled_ct_papyrus_fiber_strip_v62.png" alt="Monograph v6.2 unrolled 1.0 vox/px CT papyrus-fiber strips and published PHercParis4 ink panels" width="96%" />
+  <img src="figures/readme/hero_plates.png" alt="Monograph v6.2 visual primer and 477 to 540 degree PHercParis4 Greek ink comparison" width="98%" />
   <br />
-  <sub><em>Full-resolution <code>1.0 vox/px</code> CT papyrus-fiber strips rendered natively via <code>recto-snap render-strip</code> (PHercParis4 w094 + published w096 ink panels, and geometry-only PHerc0139 w014–w016; zero ink on all 13/13 Grand Prize scrolls).</em></sub>
+  <sub><em>CT cross-section (~180 µm pitch), 540° spiral trace from 1 seed click, and 477°→540° unrolled Greek ink projection on already-published <code>PHercParis4</code> (<code>0/0/0/0</code> defects; zero ink on all 13/13 Grand Prize scrolls).</em></sub>
 </div>
 
 ---
@@ -124,7 +124,7 @@ All three engines share one zero-dependency C99+pthreads core (`recto_snap/_nati
 <sub>*Source: [human_parity_v62_summary.json](results/human_parity_v62_summary.json) & [v62_significance_summary.json](results/v62_significance_summary.json). Mean coverage `97.64%`, mean distance `25.60 µm` (`p = 0.03125` is the minimum attainable exact 2-sided Wilcoxon p-value at `n = 6`). Includes the `THHP` outlier (`PR 0.5919` vs `0.5816` human, cov `87.3%`, dist `35.0 µm`); on the `477°` passage, S2 `slab_18um` PR is `0.62992` vs `0.63002` human (`-0.00010`).*</sub>
 
 <div align="center">
-  <img src="figures/fig20_human_mesh_parity_v61.png" alt="Monograph 6/6 Human-Mesh Parity Sweep" width="94%" />
+  <img src="figures/readme/human_parity_6col.png" alt="Monograph v6.2 6/6 Human Parity paired bar charts and 2x6 Greek column grid" width="98%" />
 </div>
 
 ---
@@ -142,6 +142,12 @@ All three engines share one zero-dependency C99+pthreads core (`recto_snap/_nati
 
 <sub>*Protocol note: published `ATLAS-15k` `84.7%` (`sheetwalk`) and `70.3%` (`HerculeX`) baselines (`how_right.md` line 274) use point-to-triangle distance on ≤12 bands per scroll, whereas our evaluator uses plane-projected vertex distance on all `3DINK_PRIZE_ALLOWED == True` patches. `ATLAS-30K` shard 0 audit (`PHerc0125`: `555/555` allowed, `567` positive pairs) is positive-only (no negative touching-sheet labels; use `KOLLEMA v1.2` above).*</sub>
 
+<div align="center">
+  <img src="figures/fig21_unrolled_ct_papyrus_fiber_strip_v62.png" alt="Monograph v6.2 unrolled 1.0 vox/px CT papyrus-fiber strips and published PHercParis4 ink panels" width="96%" />
+  <br />
+  <sub><em>Full-resolution <code>1.0 vox/px</code> CT papyrus-fiber strips rendered natively via <code>recto-snap render-strip</code> (<code>PHercParis4</code> <code>w094</code> + published <code>w096</code> ink panels, and geometry-only <code>PHerc0139</code> <code>w014–w016</code>; zero ink on all 13/13 Grand Prize scrolls).</em></sub>
+</div>
+
 ---
 
 ### 3. Universal Drop-In Refiner (`recto-snap refine-external`) A/B on External Tracers
@@ -154,6 +160,10 @@ All three engines share one zero-dependency C99+pthreads core (`recto_snap/_nati
 | **Grand Pooled (Both Tools, 2 Scrolls)** | **`32`** | `60.46% → 84.41%` (**`+23.96 pp`**) | `3,281.4 → 321.9` (**`-90.19%`**) | **`103 → 0`** | **`98.53%`** | **`+3.73 / -4.67`** | **`4.66×10⁻¹⁰` (`32/32`)** |
 
 <sub>*Source: [external_refiner_spirafolia_v62_summary.json](results/external_refiner_spirafolia_v62_summary.json) & [v62_significance_summary.json](results/v62_significance_summary.json). Also eliminates `107 → 0` long edges and `35 → 0` Jacobian flips on SpiraFolia with `0` collisions added; `sheetwalk PHercParis4 w030–w038 ink3d r4 2.72% → 2.96%`. Caveats: `SpiraFolia PHercParis4 ink3d_recall` core-centered L2 box hit `4,215,319` ink voxels elsewhere with `0` within `12` L2 vox of `w088_0..w099_0` (`no_ink_near_turns`); pooled turn-level tests span `2` scrolls and may carry within-scroll autocorrelation (stratified bootstrap CIs and `2/2` scroll-level consistency reported in `v62_significance_summary.json`).*</sub>
+
+<div align="center">
+  <img src="figures/readme/collisions_and_refiner.png" alt="Monograph v6.2 shared-sheet collisions, halo ghosts removed, and 32-turn refiner dumbbell" width="98%" />
+</div>
 
 ---
 
@@ -180,6 +190,10 @@ All three engines share one zero-dependency C99+pthreads core (`recto_snap/_nati
 | **Cloud Compute Cost** | `v6.2` hero CPU fleet (`c2d-highmem` Spot, `0` GPUs) | **`~$0.40/hr` Spot (~`$1–$3` total)** | P0139 L0: `32,257 s / 79.8 GB`; P4 L2: `24,877 s / 109.7 GB` |
 | **Whole-Catalog Scale** | All public Herculaneum scrolls (`100%` `geometry_only=True`) | **`46/46` scrolls · `104,384.73 cm²` (`10.44 m²`) · `24,170` wraps** | `3.00×` `sheetvote` (`34,758 cm²`), med coll `0.18%`, `0` `f_smooth` (v6.0: `109,970 cm² / 3.16×`) |
 | **Formal & Automated Checks** | 1-command judge verifier (`./scripts/reproduce_v62.sh`) | **`18.1 s`** (`55/55` proofs, `114/114` gate, `0` `shared` imports) | Native + pure-NumPy + live `villa` interop tests |
+
+<div align="center">
+  <img src="figures/readme/atlas_and_calibration.png" alt="46/46 Public Herculaneum Atlas spectrum, confidence calibration, and C99 kernel speedups" width="98%" />
+</div>
 
 ---
 

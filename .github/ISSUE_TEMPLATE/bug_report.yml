@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a bug in recto_snap, CLI subcommands, C99 kernels, or geometry-only guards
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Concise description of the issue. Do NOT attach unpublished ink renders from any unopened Grand Prize scroll.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command / Scroll ID
+      placeholder: "recto-snap whole-scroll --scroll PHerc0139 --global-k12 ..."
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Backend
+      options:
+        - Native C99+pthreads
+        - Pure-NumPy fallback
+        - Unknown
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "OS, Python version, RAM, clang/gcc version"

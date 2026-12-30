@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+title: "Monograph: Formally Verified Single-Global-3D Min-Cut Unrolling of Carbonized Herculaneum Scrolls"
+message: "If you use Monograph (recto_snap v6.2), its refined surfaces, or the 46-scroll geometry-only Herculaneum Atlas in your research, please cite this software and dataset."
+type: software
+authors:
+  - given-names: Yigit
+    family-names: Kucuk
+version: "6.2.0"
+date-released: "2026-12-30"
+license: MIT
+repository-code: "https://github.com/yigitkucuk/monograph"
+url: "https://yigitkucuk.com/monograph/"
+abstract: >-
+  Monograph (recto_snap v6.2) is a standalone, zero-training, CPU-only C99/Python
+  virtual-unwrapping engine powered by Single-Global-3D banded cyclic Ishikawa min-cut
+  (K12), dual-witness per-vertex confidence certificates, corridor-bounded bilayer recto
+  autofocus (K15), and 55 machine-checked formal proofs (114/114 workspace gate).
+  It produces the first complete geometry-only surface map of all 46 public Herculaneum
+  scrolls (104,384.73 cm2 / 10.44 m2, 24,170 windings, f_smooth=0, 0.18% median collision),
+  beats published human meshes on 6/6 PHercParis4 Greek columns (+41.0% stroke ink,
+  p=0.03125, zero ink access), and upgrades both SpiraFolia and sheetwalk on 32/32 turns
+  (-90.2% mean halo ghosts, p=4.66e-10).
+keywords:
+  - vesuvius-challenge
+  - herculaneum
+  - virtual-unwrapping
+  - papyrology
+  - min-cut
+  - ishikawa
+  - 3d-geometry
+  - formal-verification
+  - c99
+  - tifxyz
+  - zarr
+  - computational-archaeology
+references:
+  - type: dataset
+    title: "Monograph Herculaneum Scroll Atlas (46/46 Public Scrolls, Geometry-Only)"
+    authors:
+      - given-names: Yigit
+        family-names: Kucuk
+    year: 2026
+    license: CC-BY-NC-4.0
+    url: "https://huggingface.co/datasets/yigitkucuk/monograph-herculaneum-atlas"

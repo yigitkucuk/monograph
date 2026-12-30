@@ -5,11 +5,40 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "recto-snap"
 version = "6.0.0"
-description = "ScrollFoliate v6.0 (recto_snap v6.0): standalone whole-scroll 46-scroll cylindrical/spiral unwrapping engine (whole-scroll), universal external .tifxyz refiner with halo de-ghosting & symmetric collision elimination (refine-external), 46-scroll S3 catalog (list-scrolls), C99 K12-K15 kernels (exact cyclic Ishikawa min-cut, ARAP flattening, radial-belt dual-witness CT+SP crest certification, corridor-bounded bilayer recto snap), plus direct winding-field iso-surface extraction (isosurface), O(1)-RAM multi-slab iso-surface foliation (multiscroll-iso), Hodge spiral chirality lift, C99 3D structure tensor & parallel Kruskal MST, Nyquist-safe multi-slab 3D winding phase (slab-phase), shared-gauge book-peel (book-peel), C99 multigrid winding PDE (phase3d), sparse-ribbon multiscale refinement (refine), multi-tile atlas growth (atlas), wavefront growth, bilayer auto-focus, multi-winding foliation, villa-compatible safety gate, and Dec 23 cross-reconstruction transfer for Vesuvius Challenge."
+description = "Monograph (recto_snap v6.2): standalone, formally verified (55 proofs), zero-training CPU-only C99/Python Single-Global-3D min-cut virtual unwrapping for carbonized Herculaneum scrolls — 46/46 public scrolls (10.44 m²), 6/6 human parity (+41.0% stroke ink), universal external .tifxyz refiner (32/32 wins, -90.2% halo ghosts), and ScrollPrize villa/fit_spiral.py interoperability."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
+authors = [{ name = "Yigit Kucuk" }]
+maintainers = [{ name = "Yigit Kucuk" }]
 requires-python = ">=3.10"
+keywords = [
+    "vesuvius-challenge",
+    "herculaneum",
+    "virtual-unwrapping",
+    "papyrology",
+    "min-cut",
+    "ishikawa",
+    "3d-geometry",
+    "formal-verification",
+    "c99",
+    "tifxyz",
+    "zarr",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
 dependencies = [
     "numpy>=1.24",
     "scipy>=1.10",
@@ -19,6 +48,14 @@ dependencies = [
     "requests>=2.28",
     "urllib3>=1.26",
 ]
+
+[project.urls]
+Homepage = "https://yigitkucuk.com/monograph/"
+Repository = "https://github.com/yigitkucuk/monograph"
+Dataset = "https://huggingface.co/datasets/yigitkucuk/monograph-herculaneum-atlas"
+Documentation = "https://github.com/yigitkucuk/monograph/blob/main/SUBMISSION_DRAFT.md"
+Issues = "https://github.com/yigitkucuk/monograph/issues"
+Changelog = "https://github.com/yigitkucuk/monograph/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 vc-delta3d = [
